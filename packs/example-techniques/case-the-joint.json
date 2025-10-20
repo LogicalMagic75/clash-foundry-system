@@ -1,0 +1,37 @@
+{
+  "_id": "casethejoint01",
+  "name": "Case the Joint",
+  "type": "technique",
+  "img": "icons/svg/eye.svg",
+  "system": {
+    "description": "Spend time observing a location to learn key details, such as guard patrol routes, number of occupants, and potential entry/exit points.",
+    "attribute": "acuity",
+    "successes": 0,
+    "techniqueType": "exhaustive",
+    "targets": "single",
+    "duration": "instant",
+    "range": "adjacent",
+    "exhaustionCost": 2,
+    "tradeoffDescription": "",
+    "effect": "Learn key details about a location",
+    "level": 0,
+    "modifiers": {
+      "appliesTo": "investigation",
+      "bonusType": "special",
+      "bonusValue": 0,
+      "grantsUpperHand": false,
+      "extraDice": 0
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "clash-system",
+    "systemVersion": "0.1.0"
+  }
+}
+

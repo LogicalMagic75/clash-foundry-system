@@ -1,0 +1,37 @@
+{
+  "_id": "banishmentritu",
+  "name": "Banishment Ritual",
+  "type": "technique",
+  "img": "icons/svg/door-exit.svg",
+  "system": {
+    "description": "Attempt to force a single extra-dimensional entity out of the current plane of existence. This is a contested CLASH using your Will against the entity's Will.",
+    "attribute": "will",
+    "successes": 0,
+    "techniqueType": "exhaustive",
+    "targets": "single",
+    "duration": "instant",
+    "range": "adjacent",
+    "exhaustionCost": 5,
+    "tradeoffDescription": "",
+    "effect": "Banish extra-dimensional entity",
+    "level": 0,
+    "modifiers": {
+      "appliesTo": "banishment",
+      "bonusType": "special",
+      "bonusValue": 0,
+      "grantsUpperHand": false,
+      "extraDice": 0
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "clash-system",
+    "systemVersion": "0.1.0"
+  }
+}
+

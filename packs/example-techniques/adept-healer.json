@@ -1,0 +1,37 @@
+{
+  "_id": "adepthealer0001",
+  "name": "Adept Healer",
+  "type": "technique",
+  "img": "icons/svg/heal.svg",
+  "system": {
+    "description": "Reduces the EXHAUSTION cost of a specific healing TECHNIQUE (e.g., \"Healing Surge\") by 1 point.",
+    "attribute": "reason",
+    "successes": 0,
+    "techniqueType": "passive",
+    "targets": "single",
+    "duration": "persistent",
+    "range": "adjacent",
+    "exhaustionCost": 0,
+    "tradeoffDescription": "",
+    "effect": "Reduces EXHAUSTION cost of healing techniques by 1",
+    "level": 0,
+    "modifiers": {
+      "appliesTo": "healing-exhaustion-reduction",
+      "bonusType": "cost-reduction",
+      "bonusValue": 1,
+      "grantsUpperHand": false,
+      "extraDice": 0
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "clash-system",
+    "systemVersion": "0.1.0"
+  }
+}
+

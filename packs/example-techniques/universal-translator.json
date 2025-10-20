@@ -1,0 +1,37 @@
+{
+  "_id": "universaltrans1",
+  "name": "Universal Translator",
+  "type": "technique",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "The character can understand and be understood in any known language.",
+    "attribute": "reason",
+    "successes": 0,
+    "techniqueType": "passive",
+    "targets": "single",
+    "duration": "persistent",
+    "range": "adjacent",
+    "exhaustionCost": 0,
+    "tradeoffDescription": "",
+    "effect": "Understand and speak all known languages",
+    "level": 0,
+    "modifiers": {
+      "appliesTo": "languages",
+      "bonusType": "special",
+      "bonusValue": 0,
+      "grantsUpperHand": false,
+      "extraDice": 0
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "clash-system",
+    "systemVersion": "0.1.0"
+  }
+}
+

@@ -1,0 +1,55 @@
+{
+  "id": "clash-system",
+  "title": "CLASH System",
+  "version": "0.2.2",
+  "compatibility": {
+    "minimum": "12",
+    "verified": "13",
+    "maximum": "14"
+  },
+  "description": "Fully-featured Foundry VTT system for the CLASH TTRPG with complete rules implementation, automatic modifier calculation, injury progression, resource management, Group CLASH, advancement system, and robust architecture.",
+  "authors": [
+    {
+      "name": "Jason & ChatGPT"
+    }
+  ],
+  "esmodules": [
+    "scripts/system.js"
+  ],
+  "styles": [
+    "styles/clash.css"
+  ],
+  "packs": [
+    {
+      "name": "example-skills",
+      "label": "Example Skills",
+      "path": "packs/example-skills",
+      "type": "Item",
+      "system": "clash-system"
+    },
+    {
+      "name": "example-techniques",
+      "label": "Example Techniques",
+      "path": "packs/example-techniques",
+      "type": "Item",
+      "system": "clash-system"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "character": {},
+      "npc": {}
+    },
+    "Item": {
+      "skill": {},
+      "technique": {}
+    }
+  },
+  "initiative": "1d20",
+  "grid": {
+    "distance": 5,
+    "units": "ft"
+  },
+  "primaryTokenAttribute": "resources.injuryPenalty",
+  "secondaryTokenAttribute": "resources.exhaustionPoints"
+}

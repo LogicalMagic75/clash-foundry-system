@@ -1,0 +1,27 @@
+{
+  "_id": "initiative00001",
+  "name": "Initiative",
+  "type": "skill",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "description": "Acting quickly when danger strikes. Could be Reaction Time, Readiness, Quick Draw, etc.",
+    "attribute": "deftness",
+    "successes": 0,
+    "type": "other",
+    "range": "adjacent",
+    "targets": "single",
+    "source": "mundane",
+    "level": 2
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "clash-system",
+    "systemVersion": "0.1.0"
+  }
+}
+

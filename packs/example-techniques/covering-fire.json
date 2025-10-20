@@ -1,0 +1,37 @@
+{
+  "_id": "coveringfire001",
+  "name": "Covering Fire",
+  "type": "technique",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "description": "Your ATTACK roll does no DAMAGE, but it grants an ally THE UPPER HAND on their next roll to move or take an ACTION.",
+    "attribute": "deftness",
+    "successes": 0,
+    "techniqueType": "trade-off",
+    "targets": "single",
+    "duration": "instant",
+    "range": "distant",
+    "exhaustionCost": 0,
+    "tradeoffDescription": "You do not deal DAMAGE with your ATTACK and are exposed until your next turn, taking a -2 penalty to DEFENSE.",
+    "effect": "Grant ally THE UPPER HAND on next action",
+    "level": 0,
+    "modifiers": {
+      "appliesTo": "support",
+      "bonusType": "special",
+      "bonusValue": 0,
+      "grantsUpperHand": false,
+      "extraDice": 0
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "clash-system",
+    "systemVersion": "0.1.0"
+  }
+}
+

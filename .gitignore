@@ -1,0 +1,26 @@
+# Node modules
+node_modules/
+
+# Foundry VTT LevelDB files (generated database internals)
+packs/**/LOCK
+packs/**/LOG
+packs/**/LOG.old
+packs/**/MANIFEST-*
+packs/**/CURRENT
+packs/**/*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary files
+*.tmp
+*.bak
+*~
+

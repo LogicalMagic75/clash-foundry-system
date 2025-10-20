@@ -1,0 +1,37 @@
+{
+  "_id": "targetreticle01",
+  "name": "Targeting Reticle",
+  "type": "technique",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "description": "Grants a +1 bonus to all ranged ATTACKs made with a specific integrated weapon system.",
+    "attribute": "deftness",
+    "successes": 0,
+    "techniqueType": "passive",
+    "targets": "single",
+    "duration": "persistent",
+    "range": "distant",
+    "exhaustionCost": 0,
+    "tradeoffDescription": "",
+    "effect": "+1 bonus to ranged attacks with specific weapon",
+    "level": 0,
+    "modifiers": {
+      "appliesTo": "ranged-attack",
+      "bonusType": "flat",
+      "bonusValue": 1,
+      "grantsUpperHand": false,
+      "extraDice": 0
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "clash-system",
+    "systemVersion": "0.1.0"
+  }
+}
+

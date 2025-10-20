@@ -1,0 +1,52 @@
+<form class="clash-sheet skill-sheet" autocomplete="off">
+  <div class="header-section">
+    <div class="header-left">
+      <div class="clash-title">
+        <h1>{{item.name}}</h1>
+        <div class="title-subtitle">Skill</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <button type="button" class="edit-btn" data-action="edit-skill">Edit Skill</button>
+    </div>
+  </div>
+
+  <section class="sheet-body">
+    <div class="skill-info-grid">
+      <div class="info-item">
+        <label>Base Attribute</label>
+        <div class="info-value">{{capitalize system.attribute}}</div>
+      </div>
+      <div class="info-item">
+        <label>Level</label>
+        <div class="info-value">{{system.level}}</div>
+      </div>
+      <div class="info-item">
+        <label>Die Size</label>
+        <div class="info-value">d{{getAttributeDie actor system.attribute}}</div>
+      </div>
+      <div class="info-item">
+        <label>Category</label>
+        <div class="info-value">{{capitalize (or system.category system.type)}}</div>
+      </div>
+      <div class="info-item">
+        <label>Range</label>
+        <div class="info-value">{{capitalize system.range}}</div>
+      </div>
+      <div class="info-item">
+        <label>Targets</label>
+        <div class="info-value">{{capitalize system.targets}}</div>
+      </div>
+      <div class="info-item">
+        <label>Source</label>
+        <div class="info-value">{{capitalize system.source}}</div>
+      </div>
+    </div>
+
+    <div class="description-section">
+      <label>Description</label>
+      <div class="description-text">{{system.description}}</div>
+    </div>
+  </section>
+</form>
+

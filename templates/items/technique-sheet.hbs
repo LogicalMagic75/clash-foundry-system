@@ -1,0 +1,109 @@
+<form class="clash-sheet technique-sheet" autocomplete="off">
+  <div class="header-section">
+    <div class="header-left">
+      <div class="clash-title">
+        <h1>{{item.name}}</h1>
+        <div class="title-subtitle">Technique</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="sheet-body">
+    <div class="form-group">
+      <label>Description</label>
+      <textarea name="system.description" rows="4" class="large-input">{{system.description}}</textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Base Attribute</label>
+        <select name="system.attribute" class="large-input">
+          <option value="force" {{#if (eq system.attribute "force")}}selected{{/if}}>Force</option>
+          <option value="resilience" {{#if (eq system.attribute "resilience")}}selected{{/if}}>Resilience</option>
+          <option value="deftness" {{#if (eq system.attribute "deftness")}}selected{{/if}}>Deftness</option>
+          <option value="reason" {{#if (eq system.attribute "reason")}}selected{{/if}}>Reason</option>
+          <option value="will" {{#if (eq system.attribute "will")}}selected{{/if}}>Will</option>
+          <option value="acuity" {{#if (eq system.attribute "acuity")}}selected{{/if}}>Acuity</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Level</label>
+        <input type="number" name="system.level" value="{{system.level}}" min="2" max="6" class="large-input"/>
+      </div>
+      <div class="form-group">
+        <label>Die Size</label>
+        <div class="die-display">
+          <span class="die-value">d{{getAttributeDie actor system.attribute}}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Category</label>
+        <select name="system.category" class="large-input">
+          <option value="attack" {{#if (eq system.category "attack")}}selected{{/if}}>Attack</option>
+          <option value="defense" {{#if (eq system.category "defense")}}selected{{/if}}>Defense</option>
+          <option value="stabilization" {{#if (eq system.category "stabilization")}}selected{{/if}}>Stabilization</option>
+          <option value="healing" {{#if (eq system.category "healing")}}selected{{/if}}>Healing</option>
+          <option value="other" {{#if (eq system.category "other")}}selected{{/if}}>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Technique Type</label>
+        <select name="system.techniqueType" id="techniqueTypeField" data-current-type="{{system.techniqueType}}" class="large-input">
+          <option value="passive" {{#if (eq system.techniqueType "passive")}}selected{{/if}}>Passive</option>
+          <option value="tradeoff" {{#if (eq system.techniqueType "tradeoff")}}selected{{/if}}>Trade-Off</option>
+          <option value="exhaustive" {{#if (eq system.techniqueType "exhaustive")}}selected{{/if}}>Exhaustive</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group" id="exhaustionCostField" style="display: none;">
+      <label>Exhaustion Cost</label>
+      <input type="number" name="system.exhaustionCost" value="{{system.exhaustionCost}}" min="0" max="12" class="large-input"/>
+    </div>
+
+    <div class="form-group" id="tradeoffField" style="display: none;">
+      <label>Trade-off Description</label>
+      <input type="text" name="system.tradeoffDescription" value="{{system.tradeoffDescription}}" placeholder="e.g., -2 to defense for 2 rounds" class="large-input"/>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Targets</label>
+        <select name="system.targets" class="large-input">
+          <option value="single" {{#if (eq system.targets "single")}}selected{{/if}}>Single</option>
+          <option value="multiple" {{#if (eq system.targets "multiple")}}selected{{/if}}>Multiple</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Duration</label>
+        <select name="system.duration" class="large-input">
+          <option value="instant" {{#if (eq system.duration "instant")}}selected{{/if}}>Instant</option>
+          <option value="persistent" {{#if (eq system.duration "persistent")}}selected{{/if}}>Persistent</option>
+          <option value="scene" {{#if (eq system.duration "scene")}}selected{{/if}}>Scene</option>
+          <option value="encounter" {{#if (eq system.duration "encounter")}}selected{{/if}}>Encounter</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Range</label>
+        <select name="system.range" class="large-input">
+          <option value="adjacent" {{#if (eq system.range "adjacent")}}selected{{/if}}>Adjacent</option>
+          <option value="distant" {{#if (eq system.range "distant")}}selected{{/if}}>Distant</option>
+          <option value="scene" {{#if (eq system.range "scene")}}selected{{/if}}>Scene-wide</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Effect</label>
+      <textarea name="system.effect" rows="4" class="large-input">{{system.effect}}</textarea>
+    </div>
+
+  </section>
+</form>
+

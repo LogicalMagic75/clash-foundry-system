@@ -1,0 +1,27 @@
+{
+  "_id": "awareness000001",
+  "name": "Awareness",
+  "type": "skill",
+  "img": "icons/svg/eye.svg",
+  "system": {
+    "description": "Noticing details and staying alert to surroundings. Could be Perception, Investigation, Alertness, etc.",
+    "attribute": "acuity",
+    "successes": 0,
+    "type": "other",
+    "range": "adjacent",
+    "targets": "single",
+    "source": "mundane",
+    "level": 2
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "clash-system",
+    "systemVersion": "0.1.0"
+  }
+}
+

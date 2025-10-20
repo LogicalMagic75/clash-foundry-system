@@ -1,0 +1,37 @@
+{
+  "_id": "overchargeshot1",
+  "name": "Overcharge Shot",
+  "type": "technique",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "description": "Gain a +4 bonus to your next energy weapon ATTACK roll.",
+    "attribute": "deftness",
+    "successes": 0,
+    "techniqueType": "trade-off",
+    "targets": "single",
+    "duration": "instant",
+    "range": "distant",
+    "exhaustionCost": 0,
+    "tradeoffDescription": "The weapon overheats and cannot be fired on your next turn.",
+    "effect": "+4 to next energy weapon attack",
+    "level": 0,
+    "modifiers": {
+      "appliesTo": "ranged-attack",
+      "bonusType": "flat",
+      "bonusValue": 4,
+      "grantsUpperHand": false,
+      "extraDice": 0
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "clash-system",
+    "systemVersion": "0.1.0"
+  }
+}
+

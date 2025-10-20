@@ -1,0 +1,37 @@
+{
+  "_id": "calculatedstrik",
+  "name": "Calculated Strike",
+  "type": "technique",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "Gain THE UPPER HAND on your next ATTACK roll.",
+    "attribute": "force",
+    "successes": 0,
+    "techniqueType": "trade-off",
+    "targets": "single",
+    "duration": "instant",
+    "range": "adjacent",
+    "exhaustionCost": 0,
+    "tradeoffDescription": "-2 penalty to your next DEFENSE roll.",
+    "effect": "THE UPPER HAND on next attack",
+    "level": 0,
+    "modifiers": {
+      "appliesTo": "attack",
+      "bonusType": "special",
+      "bonusValue": 0,
+      "grantsUpperHand": true,
+      "extraDice": 0
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "clash-system",
+    "systemVersion": "0.1.0"
+  }
+}
+

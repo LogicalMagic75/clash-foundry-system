@@ -1,0 +1,37 @@
+{
+  "_id": "desperategambl1",
+  "name": "Desperate Gamble",
+  "type": "technique",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "description": "Gain THE UPPER HAND on a roll to use an arcane object or recite a forbidden text you don't fully understand.",
+    "attribute": "reason",
+    "successes": 0,
+    "techniqueType": "trade-off",
+    "targets": "single",
+    "duration": "instant",
+    "range": "adjacent",
+    "exhaustionCost": 0,
+    "tradeoffDescription": "If you fail, the GM introduces a significant complication, such as summoning the wrong entity or taking a Moderate INJURY.",
+    "effect": "THE UPPER HAND on using unknown power source",
+    "level": 0,
+    "modifiers": {
+      "appliesTo": "arcane-use",
+      "bonusType": "special",
+      "bonusValue": 0,
+      "grantsUpperHand": true,
+      "extraDice": 0
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "clash-system",
+    "systemVersion": "0.1.0"
+  }
+}
+

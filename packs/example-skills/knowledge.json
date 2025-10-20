@@ -1,0 +1,27 @@
+{
+  "_id": "knowledge0000001",
+  "name": "Knowledge",
+  "type": "skill",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "description": "Specialized understanding of a subject. Could be History, Science, Lore, Research, etc.",
+    "attribute": "reason",
+    "successes": 0,
+    "type": "other",
+    "range": "adjacent",
+    "targets": "single",
+    "source": "mundane",
+    "level": 2
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "clash-system",
+    "systemVersion": "0.1.0"
+  }
+}
+

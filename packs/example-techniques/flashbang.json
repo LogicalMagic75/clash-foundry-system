@@ -1,0 +1,37 @@
+{
+  "_id": "flashbang000001",
+  "name": "Flashbang",
+  "type": "technique",
+  "img": "icons/svg/blind.svg",
+  "system": {
+    "description": "Disorient up to 4 targets in a room. They cannot make ATTACK rolls and have a -3 penalty to DEFENSE rolls on their next turn.",
+    "attribute": "deftness",
+    "successes": 0,
+    "techniqueType": "exhaustive",
+    "targets": "multiple",
+    "duration": "1 round",
+    "range": "distant",
+    "exhaustionCost": 2,
+    "tradeoffDescription": "",
+    "effect": "Disorient up to 4 targets",
+    "level": 0,
+    "modifiers": {
+      "appliesTo": "crowd-control",
+      "bonusType": "special",
+      "bonusValue": 0,
+      "grantsUpperHand": false,
+      "extraDice": 0
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "clash-system",
+    "systemVersion": "0.1.0"
+  }
+}
+

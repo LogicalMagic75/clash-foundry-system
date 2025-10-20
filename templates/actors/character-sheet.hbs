@@ -1,0 +1,295 @@
+<form class="clash-sheet" autocomplete="off">
+  <!-- Header Section -->
+  <div class="header-section">
+    <div class="header-left">
+      <div class="clash-title">
+        <h1>CLASH</h1>
+        <div class="title-subtitle">Roleplaying Game</div>
+      </div>
+      <div class="character-info">
+        <div class="info-row">
+          <label>NAME:</label>
+          <input type="text" name="name" value="{{actor.name}}" placeholder="Character Name" class="large-input"/>
+        </div>
+        <div class="info-row">
+          <label>CONCEPT:</label>
+          <input type="text" name="system.concept" value="{{system.concept}}" placeholder="Character Concept" class="large-input"/>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Combined Stats Section -->
+  <div class="stats-section">
+    <!-- Injury & Exhaustion -->
+    <div class="penalty-column">
+      <div class="penalty-box-compact">
+        <div class="penalty-header-compact clickable-penalty" data-action="scroll-to-injuries">INJURY PENALTY</div>
+        <div class="penalty-value-compact">{{system.resources.injuryPenalty}}</div>
+      </div>
+      <div class="penalty-box-compact">
+        <div class="penalty-header-compact">EXHAUSTION</div>
+        <div class="penalty-value-compact">{{system.resources.exhaustionPoints}} pts</div>
+        <div style="font-size: 0.7em; color: #c8d4e0; margin-top: 3px;">Penalty: -{{exhaustionPenalty system.resources.exhaustionPoints}}</div>
+      </div>
+    </div>
+
+    <!-- Attributes -->
+    <div class="attributes-column">
+      <div class="attribute-grid-compact">
+        {{#each system.attributes as |attr key|}}
+          {{#with (lookup ../slotUsage key)}}
+          <div class="attribute-block-compact">
+            <div class="attribute-name-line">
+              <h2 class="attribute-title-compact clickable-attribute" data-action="roll-untrained" data-attribute="{{key}}">{{capitalize key}}</h2>
+            </div>
+            <div class="attribute-die-line">
+              <select name="system.attributes.{{key}}.die" class="die-select-compact">
+                <option value="4" {{#if (eq attr.die 4)}}selected{{/if}}>d4</option>
+                <option value="6" {{#if (eq attr.die 6)}}selected{{/if}}>d6</option>
+                <option value="8" {{#if (eq attr.die 8)}}selected{{/if}}>d8</option>
+                <option value="10" {{#if (eq attr.die 10)}}selected{{/if}}>d10</option>
+                <option value="12" {{#if (eq attr.die 12)}}selected{{/if}}>d12</option>
+                <option value="20" {{#if (eq attr.die 20)}}selected{{/if}}>d20</option>
+              </select>
+            </div>
+            <div class="attribute-slots-line">
+              <span class="slot-counter-compact">{{used}}/{{limit}}</span>
+              <span class="slot-usage-label">skill slots</span>
+            </div>
+          </div>
+          {{/with}}
+        {{/each}}
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Slots Section for Skills & Techniques -->
+  <div class="quick-slots-section">
+    <div class="quick-slots-header">
+      <h3>Skills & Techniques</h3>
+      <div class="quick-slots-actions">
+        <button type="button" class="create-btn" data-action="create-skill">+ New Skill</button>
+        <button type="button" class="create-btn" data-action="create-technique">+ New Technique</button>
+      </div>
+    </div>
+    
+        <!-- Toggle Container -->
+        <div class="toggle-container">
+          <!-- Upper Hand Toggle -->
+          <div class="upper-hand-section">
+            <div class="upper-hand-toggle">
+              <label class="upper-hand-label">
+                <input type="checkbox" name="system.upperHand" {{#if system.upperHand}}checked{{/if}} class="upper-hand-checkbox"/>
+                <span class="upper-hand-text">🎯 UPPER HAND (+1 die)</span>
+              </label>
+              <div class="upper-hand-description">Grants +1 die to all CLASH rolls until toggled off</div>
+            </div>
+          </div>
+          
+          <!-- Group CLASH Toggle -->
+          <div class="group-clash-section">
+            <div class="group-clash-toggle">
+              <label class="group-clash-label">
+                <input type="checkbox" name="system.groupClashMode" {{#if system.groupClashMode}}checked{{/if}} class="group-clash-checkbox"/>
+                <span class="group-clash-text">👥 GROUP CLASH MODE</span>
+              </label>
+              <div class="group-clash-description">Next skill/technique click will initiate a Group CLASH</div>
+            </div>
+          </div>
+        </div>
+    <div class="quick-slots-container">
+      {{#each skills as |skill|}}
+        <div class="quick-slot skill-slot">
+          <div class="quick-slot-icon" data-action="open-item" data-item-id="{{skill._id}}" title="Open {{skill.name}}">
+            <i class="fas fa-fist-raised"></i>
+          </div>
+          <div class="quick-slot-content">
+            <div class="quick-slot-name" data-action="open-item" data-item-id="{{skill._id}}">
+              {{skill.name}}
+              {{#if (eq skill.system.targets "multiple")}}
+                <span style="color: #9b59b6; font-size: 0.85em;" title="Multi-target">👥</span>
+              {{/if}}
+            </div>
+            <div class="quick-slot-info">
+              <span style="font-size: 0.85em; color: #c8d4e0;">Level {{skill.system.level}} | {{capitalize skill.system.attribute}}</span>
+            </div>
+          </div>
+          <div class="quick-slot-actions">
+            <button type="button" class="roll-small-btn" data-action="roll-item" data-item-id="{{skill._id}}" title="Roll">🎲</button>
+            <button type="button" class="success-btn" data-action="toggle-success" data-item-id="{{skill._id}}" title="Successes: {{skill.system.successes}}">✓ {{skill.system.successes}}</button>
+            <button type="button" class="delete-small-btn" data-action="delete-item" data-item-id="{{skill._id}}" title="Delete">×</button>
+          </div>
+        </div>
+      {{/each}}
+      {{#each techniques as |technique|}}
+        <div class="quick-slot technique-slot">
+          <div class="quick-slot-icon" data-action="open-item" data-item-id="{{technique._id}}" title="Open {{technique.name}}">
+            <i class="fas fa-magic"></i>
+          </div>
+          <div class="quick-slot-content">
+            <div class="quick-slot-name" data-action="open-item" data-item-id="{{technique._id}}">
+              {{technique.name}}
+              {{#if (eq technique.system.targets "multiple")}}
+                <span style="color: #9b59b6; font-size: 0.85em;" title="Multi-target">👥</span>
+              {{/if}}
+            </div>
+            <div class="quick-slot-info">
+              <span style="font-size: 0.85em; color: #c8d4e0;">Level {{technique.system.level}} | {{capitalize technique.system.attribute}}</span>
+              {{#if (eq technique.system.techniqueType "exhaustive")}}
+                <span style="margin-left: 6px; color: #ffaa00;">⚡{{technique.system.exhaustionCost}}</span>
+              {{/if}}
+              {{#if (eq technique.system.techniqueType "tradeoff")}}
+                <span style="margin-left: 6px; color: #ff8888;" title="{{technique.system.tradeoffDescription}}">⚖️</span>
+              {{/if}}
+            </div>
+          </div>
+          <div class="quick-slot-actions">
+            <button type="button" class="roll-small-btn" data-action="roll-item" data-item-id="{{technique._id}}" title="Roll">🎲</button>
+            <button type="button" class="success-btn" data-action="toggle-success" data-item-id="{{technique._id}}" title="Successes: {{technique.system.successes}}">✓ {{technique.system.successes}}</button>
+            <button type="button" class="delete-small-btn" data-action="delete-item" data-item-id="{{technique._id}}" title="Delete">×</button>
+          </div>
+        </div>
+      {{/each}}
+    </div>
+  </div>
+
+  <!-- Active Items Section -->
+  <div class="active-items-section">
+    <h3>Active Items</h3>
+    <table class="items-table">
+      <thead>
+        <tr><th>NAME</th><th>DESC.</th></tr>
+      </thead>
+      <tbody>
+        {{#each system.activeItems as |item i|}}
+          <tr>
+            <td><input type="text" name="system.activeItems.{{i}}.name" value="{{item.name}}" placeholder="Item Name"/></td>
+            <td><input type="text" name="system.activeItems.{{i}}.description" value="{{item.description}}" placeholder="Description"/></td>
+          </tr>
+        {{/each}}
+        {{#times 3}}
+          <tr>
+            <td><input type="text" placeholder="Item Name"/></td>
+            <td><input type="text" placeholder="Description"/></td>
+          </tr>
+        {{/times}}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Progress & Breakthrough Section -->
+  <div class="breakthrough-section">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+      <h3>Progress & Breakthrough</h3>
+      <div style="display: flex; gap: 5px;">
+        <button type="button" class="clash-btn-small" data-action="display-progress" title="Show Progress Summary">📊 Progress</button>
+        <button type="button" class="clash-btn-small" data-action="attempt-breakthrough" title="Attempt Breakthrough">⭐ Breakthrough</button>
+      </div>
+    </div>
+    
+    {{#if system.progress.pendingBreakthrough}}
+      <div style="background: rgba(255, 215, 0, 0.1); border: 2px solid #ffd700; border-radius: 8px; padding: 15px; margin-bottom: 10px;">
+        <div style="color: #ffd700; font-weight: bold; margin-bottom: 8px; text-align: center;">
+          ⭐ PENDING BREAKTHROUGH
+        </div>
+        <div style="text-align: center; margin-bottom: 10px;">
+          <strong style="font-size: 1.1em;">{{system.progress.pendingBreakthrough.name}}</strong><br/>
+          <span style="color: #aaa; font-size: 0.9em;">Attribute: {{capitalize system.progress.pendingBreakthrough.attribute}}</span>
+        </div>
+        <div style="text-align: center;">
+          <button type="button" class="clash-btn-small" data-action="show-training" title="Show Training Options" style="background: #ffd700; color: #1a1a1a; font-weight: bold;">🎓 Ready for Training</button>
+        </div>
+      </div>
+    {{else}}
+      <div style="background: rgba(74, 158, 255, 0.1); border: 1px solid #4a9eff; border-radius: 4px; padding: 10px; color: #aaa; text-align: center; font-style: italic;">
+        No pending breakthrough. Earn successes and attempt a breakthrough CLASH at end of session!
+      </div>
+    {{/if}}
+    
+    <div style="margin-top: 10px;">
+      <label style="font-weight: bold; color: #c8d4e0; font-size: 0.9em;">Character Notes:</label>
+      <textarea name="system.breakthrough" placeholder="Record significant character achievements, narrative turning points, or special abilities..." style="min-height: 60px;">{{system.breakthrough}}</textarea>
+    </div>
+  </div>
+
+  <!-- Carried Items Section -->
+  <div class="carried-items-section">
+    <h3>Carried Items</h3>
+    <table class="items-table">
+      <thead>
+        <tr><th>NAME</th><th>DESCRIPTION</th></tr>
+      </thead>
+      <tbody>
+        {{#each system.carriedItems as |item i|}}
+          <tr>
+            <td><input type="text" name="system.carriedItems.{{i}}.name" value="{{item.name}}" placeholder="Item Name"/></td>
+            <td><input type="text" name="system.carriedItems.{{i}}.description" value="{{item.description}}" placeholder="Description"/></td>
+          </tr>
+        {{/each}}
+        {{#times 10}}
+          <tr>
+            <td><input type="text" placeholder="Item Name"/></td>
+            <td><input type="text" placeholder="Description"/></td>
+          </tr>
+        {{/times}}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Injuries Section -->
+  <div class="injuries-section" id="injuries-section">
+    <h3>Injuries</h3>
+    {{#if system.injuries.length}}
+      <div class="injuries-list">
+        {{#each system.injuries as |injury|}}
+          <div class="injury-item {{#if injury.stabilized}}stabilized{{/if}}">
+            <div class="injury-info">
+              <strong>{{injury.description}}</strong>
+              <div class="injury-details">
+                {{injury.severity}} ({{injury.penalty}} penalty, d{{injury.injuryDie}})
+                {{#if injury.treated}}
+                  {{#if injury.stabilized}}
+                    <span style="color: #6bb66b;">✓ Stabilized</span>
+                  {{else}}
+                    <span style="color: #cc6666;">✗ Unstabilized</span>
+                  {{/if}}
+                {{else}}
+                  <span style="color: #ffaa00;">⚠ Untreated</span>
+                {{/if}}
+              </div>
+            </div>
+            <div class="injury-actions">
+              {{#unless injury.treated}}
+                <button type="button" class="treat-btn" data-action="treat-injury" data-injury-id="{{injury.id}}" title="Treat Injury">🏥</button>
+              {{/unless}}
+              <button type="button" class="delete-small-btn" data-action="remove-injury" data-injury-id="{{injury.id}}" title="Remove">×</button>
+            </div>
+          </div>
+        {{/each}}
+      </div>
+    {{else}}
+      <p style="text-align: center; color: #c8d4e0; font-style: italic;">No injuries</p>
+    {{/if}}
+  </div>
+
+  <!-- Actions Section -->
+  <div class="actions-section">
+    <h3>Actions</h3>
+    <div class="action-buttons">
+      <button type="button" class="clash-btn" data-action="roll-clash">CLASH Roll</button>
+      <button type="button" class="clash-btn" data-action="group-clash">Group CLASH</button>
+      <button type="button" class="clash-btn" data-action="shine">SHINE</button>
+      <button type="button" class="clash-btn" data-action="shake-it-off">Shake It Off</button>
+      <button type="button" class="clash-btn" data-action="take-break">Take BREAK</button>
+      <button type="button" class="clash-btn" data-action="take-core-rest">CORE REST</button>
+      <button type="button" class="clash-btn" data-action="open-advancement">📈 Advancement</button>
+    </div>
+  </div>
+
+  <!-- Hidden fields for resources -->
+  <input type="hidden" name="system.resources.injuryPenalty" value="{{system.resources.injuryPenalty}}"/>
+  <input type="hidden" name="system.resources.exhaustionPoints" value="{{system.resources.exhaustionPoints}}"/>
+  <input type="hidden" name="system.resources.shineAvailable" value="{{system.resources.shineAvailable}}"/>
+  <input type="hidden" name="system.initiativeSkill" value="{{system.initiativeSkill}}"/>
+</form>

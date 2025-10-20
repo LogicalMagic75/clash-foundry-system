@@ -1,0 +1,27 @@
+{
+  "_id": "persuasion00001",
+  "name": "Persuasion",
+  "type": "skill",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "Influencing others through words and presence. Could be Diplomacy, Negotiation, Leadership, Charm, etc.",
+    "attribute": "will",
+    "successes": 0,
+    "type": "other",
+    "range": "adjacent",
+    "targets": "single",
+    "source": "mundane",
+    "level": 2
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "clash-system",
+    "systemVersion": "0.1.0"
+  }
+}
+

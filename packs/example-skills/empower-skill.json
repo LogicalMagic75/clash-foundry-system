@@ -1,0 +1,27 @@
+{
+  "_id": "empowerskill001",
+  "name": "Empower Skill",
+  "type": "skill",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "description": "Channeling supernatural or extraordinary power. Could be Magic, Psionics, Chi, The Force, Cybernetics, etc. Required for POWER source techniques.",
+    "attribute": "will",
+    "successes": 0,
+    "type": "other",
+    "range": "adjacent",
+    "targets": "single",
+    "source": "power",
+    "level": 2
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "clash-system",
+    "systemVersion": "0.1.0"
+  }
+}
+

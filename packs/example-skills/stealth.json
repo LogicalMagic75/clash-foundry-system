@@ -1,0 +1,27 @@
+{
+  "_id": "stealth00000001",
+  "name": "Stealth",
+  "type": "skill",
+  "img": "icons/svg/cowled.svg",
+  "system": {
+    "description": "Moving unseen and unheard. Could be Sneaking, Infiltration, Shadow Walking, etc.",
+    "attribute": "deftness",
+    "successes": 0,
+    "type": "other",
+    "range": "adjacent",
+    "targets": "single",
+    "source": "mundane",
+    "level": 2
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "clash-system",
+    "systemVersion": "0.1.0"
+  }
+}
+

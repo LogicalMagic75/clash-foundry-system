@@ -1,0 +1,195 @@
+{
+  "Actor": {
+    "types": [
+      "character",
+      "npc"
+    ],
+    "templates": {},
+    "character": {
+      "concept": "",
+      "attributes": {
+        "force": {
+          "die": 6,
+          "min": 4,
+          "max": 20,
+          "successes": 0
+        },
+        "resilience": {
+          "die": 6,
+          "min": 4,
+          "max": 20,
+          "successes": 0
+        },
+        "deftness": {
+          "die": 6,
+          "min": 4,
+          "max": 20,
+          "successes": 0
+        },
+        "reason": {
+          "die": 6,
+          "min": 4,
+          "max": 20,
+          "successes": 0
+        },
+        "will": {
+          "die": 6,
+          "min": 4,
+          "max": 20,
+          "successes": 0
+        },
+        "acuity": {
+          "die": 6,
+          "min": 4,
+          "max": 20,
+          "successes": 0
+        }
+      },
+      "activeItems": [],
+      "carriedItems": [],
+      "breakthrough": "",
+      "progress": {
+        "pendingBreakthrough": null
+      },
+      "injuries": [],
+      "resources": {
+        "injuryPenalty": 0,
+        "exhaustionPoints": 0,
+        "shineAvailable": true,
+        "breakTaken": false
+      },
+      "initiativeSkill": "deftness",
+      "upperHand": false,
+      "groupClashMode": false,
+      "activeEffects": [],
+      "incapacitated": false,
+      "incapacitationLevel": "",
+      "validation": {
+        "maxExhaustion": 12,
+        "maxInjuryPenalty": 6,
+        "incapacitationThreshold": 6
+      }
+    },
+    "npc": {
+      "attributes": {
+        "force": {
+          "die": 6,
+          "min": 4,
+          "max": 20,
+          "successes": 0
+        },
+        "resilience": {
+          "die": 6,
+          "min": 4,
+          "max": 20,
+          "successes": 0
+        },
+        "deftness": {
+          "die": 6,
+          "min": 4,
+          "max": 20,
+          "successes": 0
+        },
+        "reason": {
+          "die": 6,
+          "min": 4,
+          "max": 20,
+          "successes": 0
+        },
+        "will": {
+          "die": 6,
+          "min": 4,
+          "max": 20,
+          "successes": 0
+        },
+        "acuity": {
+          "die": 6,
+          "min": 4,
+          "max": 20,
+          "successes": 0
+        }
+      },
+      "injuries": [],
+      "progress": {
+        "pendingBreakthrough": null
+      },
+      "resources": {
+        "injuryPenalty": 0,
+        "exhaustionPoints": 0,
+        "shineAvailable": false,
+        "breakTaken": false
+      },
+      "initiativeSkill": "deftness",
+      "upperHand": false,
+      "groupClashMode": false,
+      "activeEffects": [],
+      "incapacitated": false,
+      "incapacitationLevel": "",
+      "validation": {
+        "maxExhaustion": 12,
+        "maxInjuryPenalty": 6,
+        "incapacitationThreshold": 6
+      }
+    }
+  },
+  "Item": {
+    "types": [
+      "skill",
+      "technique"
+    ],
+    "templates": {
+      "base": {
+        "description": "",
+        "attribute": "force",
+        "successes": 0
+      }
+    },
+    "skill": {
+      "templates": ["base"],
+      "category": "other",
+      "range": "adjacent",
+      "targets": "single",
+      "source": "mundane",
+      "level": 2,
+      "validation": {
+        "levelMin": 2,
+        "levelMax": 6,
+        "validCategories": ["attack", "defense", "stabilization", "healing", "initiative", "other"],
+        "validRanges": ["adjacent", "distant", "scene"],
+        "validTargets": ["single", "multiple"],
+        "validSources": ["mundane", "power"]
+      }
+    },
+    "technique": {
+      "templates": ["base"],
+      "category": "other",
+      "techniqueType": "passive",
+      "targets": "single",
+      "duration": "instant",
+      "range": "adjacent",
+      "exhaustionCost": 0,
+      "tradeoffDescription": "",
+      "effect": "",
+      "level": 2,
+      "modifiers": {
+        "appliesTo": "",
+        "bonusType": "",
+        "bonusValue": 0,
+        "grantsUpperHand": false,
+        "extraDice": 0
+      },
+      "validation": {
+        "levelMin": 1,
+        "levelMax": 6,
+        "exhaustionCostMin": 0,
+        "exhaustionCostMax": 6,
+        "validCategories": ["attack", "defense", "stabilization", "healing", "initiative", "other"],
+        "validTechniqueTypes": ["passive", "tradeoff", "exhaustive"],
+        "validRanges": ["adjacent", "distant", "scene"],
+        "validTargets": ["single", "multiple"],
+        "validDurations": ["instant", "1round", "2rounds", "3rounds", "scene"],
+        "validBonusTypes": ["bonus", "penalty", "extraDice", "upperHand"]
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "_id": "healingsurge001",
+  "name": "Healing Surge",
+  "type": "technique",
+  "img": "icons/svg/heal.svg",
+  "system": {
+    "description": "Instantly reduce a target's INJURY by one penalty level.",
+    "attribute": "will",
+    "successes": 0,
+    "techniqueType": "exhaustive",
+    "targets": "single",
+    "duration": "instant",
+    "range": "adjacent",
+    "exhaustionCost": 4,
+    "tradeoffDescription": "",
+    "effect": "Reduce target's injury by one level",
+    "level": 0,
+    "modifiers": {
+      "appliesTo": "healing",
+      "bonusType": "special",
+      "bonusValue": 0,
+      "grantsUpperHand": false,
+      "extraDice": 0
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "clash-system",
+    "systemVersion": "0.1.0"
+  }
+}
+

@@ -1,0 +1,37 @@
+{
+  "_id": "ironwill0000001",
+  "name": "Iron Will",
+  "type": "technique",
+  "img": "icons/svg/circle.svg",
+  "system": {
+    "description": "Grants a +1 bonus to resist mental effects.",
+    "attribute": "will",
+    "successes": 0,
+    "techniqueType": "passive",
+    "targets": "single",
+    "duration": "persistent",
+    "range": "adjacent",
+    "exhaustionCost": 0,
+    "tradeoffDescription": "",
+    "effect": "+1 bonus to resist mental effects",
+    "level": 0,
+    "modifiers": {
+      "appliesTo": "mental-defense",
+      "bonusType": "flat",
+      "bonusValue": 1,
+      "grantsUpperHand": false,
+      "extraDice": 0
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "clash-system",
+    "systemVersion": "0.1.0"
+  }
+}
+

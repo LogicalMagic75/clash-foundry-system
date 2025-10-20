@@ -1,0 +1,27 @@
+{
+  "_id": "intimidation0001",
+  "name": "Intimidation",
+  "type": "skill",
+  "img": "icons/svg/skull.svg",
+  "system": {
+    "description": "Frightening or coercing others through force of personality. Could be Threatening, Menacing, Interrogation, etc.",
+    "attribute": "will",
+    "successes": 0,
+    "type": "other",
+    "range": "adjacent",
+    "targets": "single",
+    "source": "mundane",
+    "level": 2
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "clash-system",
+    "systemVersion": "0.1.0"
+  }
+}
+

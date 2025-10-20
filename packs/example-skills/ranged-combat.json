@@ -1,0 +1,27 @@
+{
+  "_id": "rangedcombat001",
+  "name": "Ranged Combat",
+  "type": "skill",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "description": "Combat at a distance with projectile weapons. Could be Archery, Firearms, Energy Weapons, etc.",
+    "attribute": "deftness",
+    "successes": 0,
+    "type": "attack",
+    "range": "distant",
+    "targets": "single",
+    "source": "mundane",
+    "level": 2
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "clash-system",
+    "systemVersion": "0.1.0"
+  }
+}
+

@@ -1,0 +1,27 @@
+{
+  "_id": "blocking0000001",
+  "name": "Blocking",
+  "type": "skill",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "description": "Withstanding attacks through toughness or protective equipment. Could be Shield Use, Armor Expertise, Fortification, etc.",
+    "attribute": "resilience",
+    "successes": 0,
+    "type": "defense",
+    "range": "adjacent",
+    "targets": "single",
+    "source": "mundane",
+    "level": 2
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "clash-system",
+    "systemVersion": "0.1.0"
+  }
+}
+

@@ -1,0 +1,1600 @@
+﻿CLASH
+Opposed Roll RPG System Core Rules 
+Your Guide to Rules-Light, Story-Heavy, High-Stakes Adventure. 
+
+
+Introduction
+Welcome to CLASH, a flexible and engaging tabletop role-playing game system that emphasizes simplicity, creativity, and tactical play. Built with both Game Masters and players in mind, CLASH offers a rules light structure designed to minimize complexity while enhancing story-driven experiences. Whether you’re exploring high fantasy, hard science fiction, historical epics, or supernatural horror, CLASH empowers you to create rich, adaptable worlds and captivating narratives. 
+A System for Creative  Flexibility 
+CLASH provides just enough structure to support a variety of genres and playstyles while remaining flexible and easy to learn. By using CLASH rolls— opposed rolls that resolve actions, challenges, and combat—the system keeps gameplay fast, intuitive, and immersive. This universal mechanic frees players and GMs from remembering target difficulties and overly detailed calculations, encouraging everyone to stay focused on the unfolding story and character development. Every CLASH roll is an exciting moment: both sides are uncertain of the outcome, building anticipation and adding tension to each scene. 
+True Risks & Real Stakes 
+In CLASH, the risks are real, and the consequences significant. Character death is a possibility, and it’s designed to be meaningful. Resurrection or revival is extraordinarily rare, reserved for only the most powerful and unusual circumstances. This choice adds weight to each encounter, reminding players that their actions have genuine impact on the story and that survival is never guaranteed. Approach each CLASH with caution, for every decision could be the one that defines—or ends—your character’s story. 
+Empowering Players 
+CLASH gives players the freedom to shape their characters and determine their approach to every encounter. Each character combines ATTRIBUTES (core abilities) and SKILLS (learned proficiencies) to create a unique and balanced role in the party. The system’s moderately narrow SKILL structure allows for specialization without overwhelming complexity, while TECHNIQUES add strategic depth, enabling players to customize their abilities in creative and impactful ways. This focus on choice and agency lets every character evolve meaningfully within the story. 
+Game Master Friendly 
+For Game Masters, CLASH is built to reduce cognitive load and keep you actively engaged with the players and story. The streamlined rules minimize the need for rulebook consultation, allowing you to adapt seamlessly to player decisions. Each rule is easy to remember and flexible enough to handle varied situations without complex calculations. This means less time spent on mechanics and more time crafting an immersive and memorable narrative experience. 
+Core Mechanics that  
+Support Storytelling 
+At the core of CLASH are CLASH rolls, which drive all interactions and encounters, from social conflicts to high-stakes battles. These opposed rolls add a layer of excitement, as both players and GMs face the unknown with each CLASH, making every encounter feel like a true struggle for control and outcome. This mechanic keeps gameplay dynamic and strategic, allowing both players and GMs to shape the outcome of every scene through meaningful choices. The system’s focus on character TRAITS—ATTRIBUTES, SKILLS, and TECHNIQUES—enables creative solutions without bogging down the game, making it easy for everyone to stay engaged and invested in the story. 
+Easy to Run, Fun to Play 
+Whether you’re a seasoned GM or new to role-playing games, CLASH makes it simple to run a session that adapts to player choices, maintains narrative focus, and delivers exciting, tactical gameplay. With clear guidelines and universal mechanics, CLASH keeps everyone involved in the action, with every roll contributing to the unfolding drama. Dive into a game where each encounter feels impactful, each character has a chance to shine, and every adventure is shaped by the players and GM together. 
+ 
+1: Core Mechanics 
+At the heart of the CLASH system is the concept of a "CLASH": a moment of tension resolved by two opposed rolls. Whether it's combat, spellcasting, negotiation, or navigating a cunning trap, each CLASH represents an uncertain ACTION where both sides actively shape the outcome. 
+The CLASH 
+In these rules, a CLASH refers to a single instance of opposed rolls used to resolve an uncertain ACTION. Each CLASH involves two participants making their 
+own CLASH Rolls. Most of the time, one side will be a player rolling for their character, while the other side is represented by the GM, rolling for an NPC or another force at play in the scene. 
+To make a CLASH Roll, both parties build a SKILL DICE POOL reflecting their training, expertise, and natural abilities. This pool is built from two components: 
+◊ Number of Dice: Determined by the level of the SKILL being used. For example, a 
+character using a SKILL at level 2 rolls two 
+dice, while a level 5 SKILL rolls five. 
+◊ Die Size: Based on the ATTRIBUTE associated with the SKILL. If the SKILL relies on Force 
+and the character's Force ATTRIBUTE is d8, all dice in the pool will be d8s. 
+CLASH Roll Modifiers, such as situational advantages or penalties from injuries, are then applied to the roll to reflect the unique circumstances of the CLASH. 
+To resolve a CLASH, follow these steps: 
+1. Roll: Each side rolls their SKILL DICE POOL simultaneously. 
+2. Compare Results: The side with the higher total wins the CLASH. 
+3. Handle Ties: If both totals are identical, the roll is repeated until a clear winner is 
+determined. Ties represent the tension and 
+uncertainty of closely matched skill. 
+This mechanic creates moments of suspense as players reveal their totals, ensuring every ACTION feels impactful. 
+CLASH USING ATTRIBUTES & MODIFIERS 
+• SCENARIO: Nedra the Fighter attempts to force open a heavy stone door while her team fends off nearby enemies. 
+• DETERMINE THE SKILL DICE POOL: Nedra's Heavy Lifting SKILL is level 4, so she'll roll 4 dice. Her Force ATTRIBUTE is d10. 
+• APPLY MODIFIERS: Nedra has a Minor INJURY (-1 penalty) but is using a crowbar, so the GM grants her THE UPPER HAND (+1 die). Her final pool is 5d10. 
+• ROLL THE CLASH: Nedra rolls her 5d10 and gets a total of 28. The GM determines the door's exceptional weight is a 3d12 pool and rolls a 24. 
+• OUTCOME: Nedra's result is higher, and she successfully opens the door.
+TRAITS: ATTRIBUTES & SKILLS 
+Characters in CLASH are defined by their unique combination of ATTRIBUTES and SKILLS. Together, these TRAITS shape a character's approach to challenges and determine how they perform in CLASH rolls. 
+ATTRIBUTES 
+ATTRIBUTES represent a character's core strengths and raw potential, establishing the foundation upon which SKILLS are built. The six ATTRIBUTES are: 
+◊ FORCE (Physical Strength & Exertion): 
+Represents raw power. Used for ACTIONs like lifting heavy objects or making melee 
+ATTACKS. 
+◊ RESILIENCE (Physical Fortitude & 
+Endurance): Measures stamina and the ability to withstand DAMAGE or recover from harm. 
+◊ DEFTNESS (Agility, Finesse, & Precision): 
+Reflects coordination and fine motor skills. 
+Used for ACTIONs like dodging, ranged 
+combat, or stealth. 
+◊ REASON (Intellect & Problem-Solving): 
+Represents cognitive abilities and logical 
+analysis. Used for persuasion and wielding 
+arcane or technological powers. 
+◊ WILL (Mental Fortitude & Determination): Reflects inner strength and resistance to 
+mental influence. Used for resisting fear and channeling mystical powers. 
+8 
+◊ ACUITY (Perception & Awareness): Measures keen perception and observational skills. Used for spotting hidden objects or gaining insight into situations. 
+Each ATTRIBUTE is represented by a die size, which scales a character's ability in that area. 
+ATTRIBUTE DIE SIZES 
+• FEEBLE: d4 
+• AVERAGE: d6 
+• CAPABLE: d8 
+• EXCEPTIONAL: d10 
+• HEROIC: d12 
+• SUPERHUMAN: d20* 
+• *Superhuman abilities are reserved for end-of-game, "prestige" gameplay. See Chapter 7: Advancement 
+SKILLS 
+SKILLS are areas of specific expertise, rooted in one of the core ATTRIBUTES. They reflect learned 
+proficiencies that add depth and versatility to a character's capabilities. Every SKILL is defined by the following characteristics: 
+◊ LEVEL: Determines the number of dice rolled for the SKILL, ranging from 2 to 6. A higher 
+level indicates greater proficiency. 
+◊ BASE ATTRIBUTE: The ATTRIBUTE associated with the SKILL, which determines the die size for the roll. 
+◊ TYPE: Classifies the SKILL's function, such as ATTACK, DEFENSE, or Other. 
+◊ RANGE: Indicates whether the SKILL operates at Adjacent (melee) or Distant (ranged). 
+◊ TARGETS: Specifies if the SKILL affects a 
+Single or Multiple targets. 
+◊ SOURCE: Classifies the SKILL as MUNDANE (available to all) or POWER (requiring an 
+EMPOWER SKILL). 
+SKILL SLOTS 
+A character's capacity for SKILLS is limited by their SKILL SLOTS. 
+◊ All SKILLS, including MUNDANE, EMPOWER, and TECHNIQUES, must occupy a SKILL SLOT for their associated ATTRIBUTE. 
+◊ At Feeble (d4), an ATTRIBUTE provides four skill slots. 
+◊ Each time an ATTRIBUTE's die size increases, the number of available slots for that 
+ATTRIBUTE increases by one, to a maximum of nine. 
+◊ To gain a new skill, a character must have an empty slot for that ATTRIBUTE or choose to forget a previously learned SKILL, losing all levels in it. 
+EMPOWER SKILLS 
+An EMPOWER SKILL represents mastery of an extraordinary power, such as supernatural, psychic, or advanced technological abilities. Unlike other SKILLS used to perform ACTIONs, EMPOWER SKILLS are passive gateways. They grant access to a suite of related POWER SKILLS and TECHNIQUES, allowing a character to perform feats beyond the mundane. 
+The real strength of an EMPOWER SKILL is in the 
+WHAT IS AN EMPOWER SKILL? 
+• EXTRAORDINARY POWER: Represents advanced capabilities beyond mundane expertise. 
+• PASSIVE: It is not used to take a specific ACTION itself. 
+• UNLOCKS POWER TECHNIQUES: Provides access to unique abilities that often carry costs like EXHAUSTION. 
+• GRANTS COMBAT SKILLS: Automatically provides both an adjacent and a DISTANT POWER ATTACK SKILL. 
+• ATTRIBUTE-BASED: Linked to a core ATTRIBUTE that determines the die size for its related rolls.
+POWER TECHNIQUES it unlocks, which allow for extraordinary effects, though often at the cost of EXHAUSTION. Characters with an EMPOWER SKILL also gain access to both adjacent (melee) and distant (ranged) POWER ATTACK SKILLS, making them highly versatile. 
+Applying Modifiers in CLASH 
+In CLASH, every roll has the potential to shape the narrative, reflecting a character’s SKILL, innate ability, and the various factors influencing their performance. Modifiers, such as bonuses from TECHNIQUES, situational advantages, personal conditions and penalties like INJURY and 
+EXHAUSTION, combine to create a dynamic and engaging system. 
+Modifiers in CLASH are order-independent, meaning that enhancements, bonuses, and penalties can be applied in any order. This simplifies gameplay while ensuring modifiers reflect the narrative context. Bonuses from TECHNIQUES, items, or favorable 
+9 
+circumstances highlight preparation and intentional advantages, while penalties from injuries or 
+EXHAUSTION introduce challenges that evolve with the story. 
+  
+Modifiers in CLASHES 
+• Bonuses: Apply cumulative modifiers from items, TECHNIQUES, or situational effects. 
+• THE UPPER HAND: Grants an additional die. 
+• INJURY: Subtract penalties based on INJURY severity. 
+• EXHAUSTION: For every 3 EXHAUSTION points, subtract 1 from the roll. 
+Modifiers bring depth and nuance to every roll, shaping outcomes by accounting for both advantages and setbacks. Bonuses from TECHNIQUES or items often set the tone, giving characters an edge during pivotal moments. These enhancements might include additional dice in the SKILL DICE POOL, upgrades to die sizes, or flat bonuses that reflect preparation, specialized equipment, or advanced training. By applying these bonuses, the system emphasizes the intentional efforts and resources characters bring to the table, showcasing their strategic preparation and planning. 
+THE UPPER HAND, is a situational advantage granted by the Game Master when circumstances tilt in a character’s favor. THE UPPER HAND adds an extra die to the SKILL DICE POOL, representing favorable conditions or moments of opportunity. Whether it’s the perfect positioning in combat or an environmental factor tipping the scales, this modifier reflects the dynamic interaction between a character’s efforts and their surroundings, seamlessly integrating external factors into the roll. You can read more about the details of THE UPPER HAND later in this chapter. 
+As the story unfolds, characters may accumulate INJURY PENALTIES, which represent the lasting physical or mental toll of past challenges. These 
+penalties are cumulative, influencing each subsequent roll by reducing the character’s effectiveness. Applied after calculating the SKILL DICE POOL, INJURY PENALTIES weave seamlessly into the narrative, grounding every ACTION in the consequences of prior struggles without completely undermining a character’s ability to perform. 
+Finally, EXHAUSTION rounds out the modifiers, capturing the toll of sustained effort or repeated strain. As characters accumulate EXHAUSTION, 
+penalties begin to reflect their diminishing reserves of energy and focus. This gradual weariness adds another layer of narrative tension, reminding players and Game Masters alike of the stakes involved in pushing characters beyond their limits. Together, these modifiers ensure that every roll in CLASH is rich with 
+meaning, balancing preparation, circumstance, and consequence to create a dynamic and immersive gameplay experience. 
+  
+Setting Up a CLASH 
+Scenario: Talon the Splicer attempts to disarm a trap under pressure. 
+Step 1 - Determine the SKILL DICE POOL:Talon’s Trap Disarming SKILL is at level 3, so he rolls 3 dice. His Deftness ATTRIBUTE is d8. 
+Step 2 - Applying Modifiers:Talon has a -1 INJURY penalty but a +1 bonus from specialized tools, so his SKILL DICE POOL remains 3d8. 
+Step 3 - Rolling the CLASH:The trap’s difficulty level is Advanced, and it uses 4d8. Both Talon and the trap roll. 
+Outcome: Talon rolls 5, 7, and 6 (total 18), while the trap rolls 3, 6, 8, and 4 (total 21). The trap’s higher total means Talon fails, springing the trap.
+Modifiers in CLASH provide a clear, structured way to handle all the factors that affect each roll, making gameplay smooth and intuitive. By applying the advantages from TECHNIQUES, items, and situational bonuses, along with any penalties from injuries and EXHAUSTION, players and GMs maintain a balance between opportunity and challenge. This approach keeps rolls consistent, respects both character strengths and setbacks, and ensures that every CLASH feels fair and dynamic. 
+Special Mechanics Untrained Skill Rolls 
+Not every ACTION requires formal training. When a character attempts an ACTION without having a corresponding SKILL, they must rely entirely on their natural ATTRIBUTE. 
+◊ Untrained Actions: The player rolls a single die determined by the die size of the relevant ATTRIBUTE, reflecting the character's raw 
+ability. 
+◊ Learning New SKILLS: If the character 
+succeeds in this untrained ACTION, the GM 
+may rule that they have taken the first step 
+toward learning the associated SKILL. The 
+SKILL begins at Level 2 (two dice) and can be improved through further use and 
+advancement. 
+◊ EXAMPLE: A character with no "Stealth" 
+SKILL uses their Deftness ATTRIBUTE (d6) to sneak past a guard. After a successful roll, the GM determines that the character now has the "Stealth" SKILL at Level 2. 
+10 
+THE UPPER HAND 
+THE UPPER HAND represents a significant situational advantage, offering a tangible boost when conditions align in a character's favor. It can be granted by the Game Master due to clever preparation or environmental factors, or it may be the effect of a specific TECHNIQUE. 
+◊ When Granted: Awarded for situational 
+advantages (e.g., using the right tool for the job) or from specific TECHNIQUES. 
+◊ Effect: Add one extra die to the SKILL DICE POOL for the CLASH. 
+SHINE 
+In every session, each character has the opportunity to step into the spotlight and perform an extraordinary feat. The SHINE mechanic allows players to seize these dramatic moments and shape the narrative. 
+◊ When to Use: A player can declare they are using their SHINE after the GM calls for a CLASH, but before any dice are rolled. 
+◊ Effect: The character automatically succeeds in the CLASH, no roll required. The player must vividly describe how their character achieves this success in a way that reflects their personality, skill, or heroism. 
+◊ Limitations: 
+• Each player (and the GM) has one SHINE per session. 
+• SHINE cannot be used in a CLASH where another player has already declared their 
+own SHINE. 
+• It is best reserved for pivotal, story 
+defining moments. 
+The Group CLASH 
+A Group CLASH represents a situation where multiple characters combine their efforts toward a single goal, such as lifting a heavy boulder or holding back an advancing horde. To resolve a Group CLASH, follow these steps: 
+1. Assign the Lead: The character best suited for the task takes the Lead role. 
+2. Lead's Roll: The Lead character rolls their full SKILL DICE POOL as normal. 
+3. Supporting Rolls: All other contributing 
+characters act as Support. Each Support 
+character rolls a single die corresponding to their ATTRIBUTE for the same ATTRIBUTE 
+the Lead is using. For example, if the Lead 
+uses a Force-based SKILL, all Support 
+characters roll their Force die. 
+4. Determine Success: A Support character's roll succeeds if it meets or exceeds a cutoff value, which is half the die size of the opposing task (e.g., for a d8 task, the cutoff is 4). Each 
+successful Support roll is added to the Lead's total. 
+5. Check for Complications: If more than half of the supporting rolls fail to meet the cutoff, the GM introduces a complication, even if the 
+group's combined total is a success. 
+Complications can be minor setbacks, such as gaining EXHAUSTION or alerting nearby 
+guards. 
+GROUP CLASH 
+• SCENARIO: The crew of the Stellar Dawn must override a failing reactor. Kira, the engineer, is the Lead and uses her "Engineering" SKILL (Reason). The reactor's difficulty is 3d8. 
+• THE LEAD'S ROLL: Kira rolls her SKILL DICE POOL (4d8) and gets a total of 25. 
+• SUPPORTING ROLLS: The cutoff value is 4 (half of d8). • The captain (Average Reason, d6) rolls a 6. Success! 
+• The pilot (Feeble Reason, d4) rolls a 2. Failure. 
+• The medic (Capable Reason, d8) rolls a 7. Success! 
+• GROUP RESULT: The pooled result is 25 (Lead) + 6 + 7 = 38, exceeding the reactor’s roll. The reactor is stabilized. 
+• COMPLICATION: Since one of the three (less than half) supporting rolls failed, the complication is minor. The pilot's misstep causes a small system overload, and the crew gains 1 point of EXHAUSTION each.
+With the core mechanics of CLASH at your fingertips, you have the foundation for thrilling encounters and dynamic storytelling. These tools are designed to bring your imagination to life, crafting moments of tension and triumph with every roll. As you move forward, you’ll discover how these mechanics integrate with character creation, encounters, and storytelling to build unforgettable adventures. 
+The stage is set, and the dice are ready. It’s time to take what you’ve learned and begin crafting the world —and the heroes—that will define your journey. Let’s move from the foundation of mechanics to the heart of every game: the characters that make it all come alive. 
+11 
+2: Character Creation 
+Creating a character in CLASH enables players to bring their unique visions to life. Each step allows you to shape your character's personality, strengths, and specialized SKILLS. The process begins with a core concept, then moves to assigning ATTRIBUTES, and finishes with creating the SKILLS and TECHNIQUES that will define your character in the game. By the end, you'll have a clear, well-rounded adventurer with unique TRAITS suited for adventure. 
+  
+Joining a Game in Progress 
+If you're creating a character for a game that’s already underway— whether because your previous character died or you're joining as a new player—be sure to consult with the Game Master. They might ask you to start with additional points, skills, or techniques to ensure your character fits seamlessly into the ongoing game. 
+  
+What About Items!? 
+Starting characters are assumed to have all the basic tools and equipment needed to use their SKILLS effectively. If you have "Swordplay," you have a sword; if you have "First Aid," you have medical supplies. Specific or rare items must be acquired in-game. Items in CLASH are designed to add flavor and unique bonuses rather than being a core part of character management at creation. 
+Step 1: Character 
+Concept 
+Creating a character begins with envisioning who they are at their core—their personality, backstory, and what makes them unique. This concept is the foundation upon which your character’s abilities and ACTIONs will build. To keep it simple and focused, consider using this template: 
+"I am a(n) [Adjective] [Species]* [Noun] who [Enriching Detail].” 
+This statement allows you to quickly capture the essence of your character while leaving room for growth. For example: "I am a cunning human thief who once stole from the king's vault". 
+The "Enriching Detail" is a key element. It invites you to explore an unexpected aspect of your character’s personality, past, or goals. This might be a secret they carry, a contradiction in their personality, or a unique quirk that sets them apart. Including this detail helps create characters that are more engaging and memorable. 
+*Note: The inclusion of a character’s species is entirely optional in CLASH. Play the way that works best for your group. 
+Step 2: Allocate 
+ATTRIBUTES 
+ATTRIBUTES define your character’s natural abilities, determining the die size used in CLASH rolls. To set your starting ATTRIBUTEs: 
+◊ You have 6 points to distribute among the six ATTRIBUTES: Force, Resilience, Deftness, Reason, Will, and Acuity. 
+◊ All ATTRIBUTES start at Feeble (d4) by 
+default. 
+◊ Each point spent increases one ATTRIBUTE by one die size. 
+◊ The maximum starting ATTRIBUTE is Capable (d8). 
+  
+Attribute Allocation 
+A player spends their 6 points as follows: 
+• Force: Average (d6) (1 point spent) 
+• Resilience: Average (d6) (1 point spent) 
+• Deftness: Capable (d8) (2 points spent) 
+• Reason: Feeble (d4) (0 points spent) 
+• Will: Average (d6) (1 point spent) 
+• Acuity: Average (d6) (1 point spent)
+Step 3: Create SKILLS 
+SKILLS represent your character’s training and expertise. Ask yourself, “What can this character do? What are they good at?” At character creation, you will create six SKILLS, which all start at Level 2 (2 dice). 
+Remember that each SKILL you choose, including any EMPOWER SKILLS or TECHNIQUES, will occupy a SKILL SLOT based on its associated ATTRIBUTE. Ensure you have enough available slots for your chosen skills (see Chapter 1: SKILL SLOTS). 
+When creating SKILLS, aim for a moderately narrow scope—broad enough to cover related ACTIONs but specific enough to reflect meaningful training. For instance, while "Combat" is too broad and "Claymore" is too specific, "Swordplay" is a well balanced SKILL. 
+12 
+Character Creation at a Glance 
+Determine Concept 
+Define your character’s essence with a brief description. 
+Allocate ATTRIBUTES 
+Distribute six points across six core ATTRIBUTES to determine die sizes for CLASH rolls. 
+Create SKILLS 
+Create five SKILLS at Novice Level to represent your character’s starting skill set. 
+Create TECHNIQUES 
+Create two TECHNIQUES to enhance SKILLS or gain unique abilities.
+13 
+Recommended Starting  SKILLS  
+While not required, these SKILLS are highly recommended for a well-rounded character, especially for new players. 
+◊ ATTACK (ADJACENT): Close combat SKILLS like "Swordplay" (Force) are essential for melee confrontations. 
+◊ ATTACK (DISTANT): Ranged SKILLS such as "Archery" (Deftness) provide versatility in combat. 
+◊ DEFENSE: SKILLS like "Dodging" (Deftness) or "Blocking" (Resilience) help characters evade or withstand ATTACKS. 
+◊ INITIATIVE: SKILLS like "Reaction" 
+(Deftness) or "Readiness" (Acuity) help you act quickly. 
+◊ STABILIZATION: Medical support SKILLS like "First Aid" (Reason) or "Triage" (Acuity) can save lives. 
+The EMPOWER Option  
+Choosing an EMPOWER SKILL as one of your six starting skills grants access to extraordinary abilities like magic or psionics, including a suite of POWER SKILLS and POWER TECHNIQUES. For a full description, refer to Chapter 1: EMPOWER SKILLS. 
+Step 4: Create 
+TECHNIQUES 
+While regular SKILLS represent a character's training, TECHNIQUES are a more advanced category of SKILL that grant unique, specialized abilities. These specialized abilities can modify existing SKILLS or introduce entirely new capabilities. Every character starts with two TECHNIQUES designed during character creation. 
+TECHNIQUES fall into one of three types: 
+◊ Passive: Provide continuous benefits that are always active. 
+◊ Trade-Off: Grant powerful advantages that are balanced by corresponding drawbacks. 
+◊ Exhaustive: Deliver high-impact effects at the cost of gaining EXHAUSTION. 
+As SKILLS, TECHNIQUES can be MUNDANE 
+(representing peak physical training) or POWER (representing extraordinary abilities tied to an EMPOWER SKILL). For detailed guidelines on creating balanced TECHNIQUES, refer to Chapter 5: 
+TECHNIQUES. 
+  
+Mundane vs. Power Techniques 
+• Rowan the Scout uses MUNDANE TECHNIQUES like Quick Reflexes (+1 to dodge rolls) and Keen Eye. These provide small, consistent bonuses without a cost. 
+• Seraphine the Pyromancer uses POWER TECHNIQUES. Her Flame Burst is an EXHAUSTIVE TECHNIQUE that creates a fiery explosion but costs EXHAUSTION. Her Warmth Shield is a PASSIVE TECHNIQUE providing continuous protection at no cost.
+Work with your Game Master to ensure your chosen TECHNIQUES align with your character concept and the game's narrative balance. 
+With your concept, ATTRIBUTEs, skills, and techniques in place, your character is ready to step into the world of CLASH. These choices are just the beginning; the challenges and triumphs ahead will forge your character’s path. Next, Chapter 3 will guide you through the flow of gameplay, where your character’s traits will take center stage. 
+14 
+15
+3: Gameplay 
+In CLASH, gameplay transforms creativity into tangible outcomes, where every ACTION contributes to the story's momentum. This chapter focuses on how the rules guide the unfolding narrative, from ACTION resolution to the role of the Game Master in shaping impactful moments. Whether attempting daring feats, engaging in tense negotiations, or clashing in combat, the gameplay mechanics ensure that choices matter and the story stays dynamic. 
+Required Materials 
+To play CLASH in person, your group will need a complete set of polyhedral dice, a copy of these rules, character sheets, and writing utensils. 
+◊ 12 copies of each polyhedral die (d4, d6, d8, d10, d12, d20) 
+◊ CLASH Core Rules 
+◊ Character sheets 
+◊ Writing utensils 
+◊ (Optional: For personal use, players may wish to bring 6 copies of each die) 
+  
+That's a Lot of Dice! 
+While these numbers are ideal for all levels of play, you won't need as many for a new campaign. Starting ATTRIBUTES are capped at d8, and all SKILLS begin at level 2. This means your group can get started with just four d4s, four d6s, and four d8s. 
+If you don't have enough dice, you can roll a single die multiple times, equal to the SKILL level, to complete your pool. 
+Calling for a CLASH 
+It is the Game Master who determines when a roll is necessary, ensuring that each CLASH enhances the narrative and carries meaningful stakes. Players should focus on describing their ACTIONs and intentions; the GM decides if a roll is warranted. This approach keeps gameplay streamlined, ensuring that rolls only occur when the outcome is uncertain and the consequences are significant. 
+What Makes a CLASH Meaningful? 
+A CLASH is meaningful when: 
+• There's a genuine chance of success or failure. 
+• The outcome significantly affects the story's direction or stakes. 
+When the CLASH Is in the Shadows 
+Not all CLASHes happen in plain view. At times, the Game Master may roll for both sides of a CLASH in secret to create tension and mystery. These "hidden" CLASHes heighten the story’s intrigue, keeping players unaware of unseen dangers or forces working against them. 
+Hidden CLASHes often occur when the ACTION originates from the game world rather than a player character or when the challenge is concealed. For instance, a party might be unknowingly stalked by a predator, with the Game Master rolling the predator’s Stealth against the scout’s Acuity. The players remain unaware until the predator strikes—or until the scout detects its presence. 
+These hidden rolls allow the Game Master to maintain suspense and surprise, enriching the narrative with unexpected twists. While players may not see the mechanics behind a hidden CLASH, its outcome adds depth and intrigue to their journey. 
+Secret CLASH Guidelines 
+• The ACTION originates from the game world rather than a player. • The challenge is concealed from the characters’ perspective. 
+• The situation meets the conditions for a CLASH: uncertainty and meaningful stakes.
+Interpreting Results and Outcomes 
+In CLASH, every roll shapes the story, whether through success or failure. A CLASH isn’t just about determining if something worked; it’s about exploring what those outcomes mean in the world, how they affect the characters, and where the story goes next. The result of a roll—whether triumphant or disastrous—always drives the narrative forward in an exciting and meaningful way. 
+Success in a CLASH should feel earned and dynamic. It’s not simply about achieving a goal; it’s about how that goal was reached and what it reveals about the character. A successful roll can be an opportunity to showcase cleverness, resilience, or raw talent. Did the character outsmart a cunning foe, strike the perfect blow in combat, or charm an audience with just the right words? The details of the success breathe life 
+16 
+into the story, making the moment memorable and personal. 
+Failure, however, doesn’t mean the story stops. In CLASH, failure is a shift in direction, a branching path that opens new possibilities. When a character fails, the consequences should add texture to the narrative. Perhaps the barricade holds, but the effort exhausts the character or causes the crowbar to snap, forcing the party to find another way. Maybe the merchant refuses to trust them, but the rejection hints at a deeper secret or another avenue to achieve their goal. A failed roll doesn’t close the door—it reveals new layers of challenge or opportunity. 
+CLASH outcomes are rarely black and white; the degree of success or failure shapes how the story evolves. A narrow victory might leave complications or loose ends, while a resounding success creates a moment of pure triumph. Similarly, a minor failure could introduce a small hurdle, whereas a disastrous roll might completely alter the stakes, reshaping the characters’ approach to the challenge. By leaning into the margin between the rolls, Game Masters and players can create moments rich with drama and tension. 
+  
+Making Outcomes Meaningful 
+Success: Reveal not just what the character achieved, but how they achieved it. Success is an opportunity for character and story development. 
+Failure: Use failure to create complications, uncover new layers of the challenge, or present unexpected choices for the characters. 
+Shades of Success: Explore the difference between close calls and decisive outcomes, letting the margin of victory or failure shape the scene. 
+The key is to keep the story moving, using every roll as a chance to build momentum. Success doesn’t always make things easier, and failure doesn’t always make them harder—both should make the story more interesting. Whether the characters soar to victory or stumble along the way, the result of a CLASH becomes a stepping stone to the next exciting twist in their journey. 
+By embracing the complexity of CLASH outcomes, Game Masters and players can craft a narrative where every roll matters, whether it leads to triumph, struggle, or surprising new directions. In CLASH, the journey is as important as the result, and every outcome is a chance to deepen the story. 
+Building Drama in CLASH Rolls 
+CLASH rolls are more than just mechanics; they’re moments of narrative weight where the fate of the 
+story hangs in the balance. A well-executed CLASH can be the difference between a memorable scene and a forgettable one. Both Game Masters and players have a role in elevating these moments, infusing them with tension, stakes, and personality. 
+  
+Tips for Dramatic CLASHes 
+For GMs: Set vivid stakes by describing the environment and the urgency of the situation. Engage the players by painting a picture of the risk and reward. 
+For Players: Narrate your ACTIONs with personality. Highlight your character’s skills, fears, and motivations to make the moment memorable. 
+For Everyone: Embrace suspense. Secret rolls or multi-stage challenges can keep the tension high and the players invested.
+As the GM, your job is to set the stage before the dice hit the table. The stakes of a CLASH should always be clear to everyone at the table. Before a roll, describe the situation vividly: the hum of alien machinery, the flickering lights of a derelict space station, or the creak of floorboards in an abandoned house. Let the players feel the weight of what’s at risk, whether it’s their character’s safety, the group’s ability to progress, or a chance to unravel a dangerous mystery. 
+For example, instead of saying, “You need to roll to access the computer system,” you might say, “The terminal’s screen flickers with corrupted code as the countdown clock ticks toward zero. You have seconds to override the security protocols before the system locks down, sealing the evidence—and possibly your fate—away for good.” 
+Players bring the drama to life through their characters’ ACTIONs and intentions. Encourage players to narrate their attempts with flair and creativity. How does their character approach the challenge? What emotions drive them in this critical moment? A CLASH isn’t just about the dice—it’s about the story they tell through their efforts, whether they succeed or fail. 
+For instance, when a player declares an ACTION, they might say, “I steady my trembling hands and connect the data spike to the terminal, fingers flying over the interface as I try to keep ahead of the 
+countermeasures. Sweat beads on my forehead as I hear distant footsteps echoing down the corridor. If I don’t crack this code now, we’re out of time.” These details immerse everyone in the moment, turning a simple roll into a scene full of tension and stakes. 
+Not all CLASH rolls are created equal. Some demand immediate resolution, while others benefit from suspense. Secret rolls, for example, add mystery and tension. In a horror setting, a GM might roll for a creature’s stealth as it stalks the characters, keeping the result hidden until the perfect moment to reveal 
+17 
+its presence. The characters hear a faint scraping noise behind the door, but whether it’s a gust of wind or the claws of a lurking nightmare, they don’t know—yet. 
+Group CLASHes are another opportunity to build tension. In a mystery scenario, when a team attempts to disarm a bomb hidden in a city square, each member’s roll contributes to the effort. One character might locate the device, another might decipher the encryption, and yet another might cut the correct wire. Success builds toward a climactic resolution, while failure might introduce unexpected complications or time pressure. 
+By treating each CLASH roll as a critical beat in the narrative, you elevate the game’s stakes. Whether your characters are hacking into a rogue AI, solving a cryptic puzzle to prevent disaster, or avoiding the gaze of a monstrous predator, each roll becomes a turning point in their story. 
+Resolving Actions 
+Resolving ACTIONs in CLASH is about turning a player's intent into a meaningful outcome. This process ensures gameplay remains fluid and intuitive. The core loop follows four steps: 
+1. Declare: The player describes their character's ACTION and their intended outcome. This is the time for creative, cinematic narration. 
+2. Determine: The Game Master listens to the declaration and evaluates whether a CLASH is required based on the ACTION's uncertainty and potential impact on the story. If there are no stakes or no chance of failure, the GM can simply narrate the result. 
+3. CLASH: If a roll is warranted, the GM calls for a CLASH. The dice are rolled to determine the ACTION's success or failure. 
+4. Describe: The GM and player collaboratively narrate the results. A success achieves the intended outcome, while a failure introduces new complications or setbacks, always driving the story forward. 
+Group Actions in Gameplay 
+In collaborative challenges, the Game Master decides when a group effort is appropriate, ensuring that every ACTION serves the narrative and keeps gameplay engaging. A Group CLASH represents a moment where multiple characters pool their efforts 
+to overcome a shared obstacle. Whether repairing a starship under fire, barricading a door against an oncoming horde, or unraveling a conspiracy in the nick of time, these moments emphasize teamwork and shared stakes. 
+The Group CLASH 
+When to Use: Group CLASH rolls are for moments where teamwork is essential to overcome a significant challenge. 
+Game Master’s Role: The GM determines whether the ACTION warrants a group roll and designates the Lead character. 
+Narrative Stakes: Even with a successful group result, failed supporting rolls can introduce complications, ensuring the story remains dynamic and engaging.
+When players ask, "Can my character help?" the answer depends on the task and the context. The Game Master evaluates whether the situation warrants a group roll, considering whether 
+contributions from multiple characters make sense narratively. Not every ACTION benefits from combined effort, but for tasks where collaboration is key, the Group CLASH mechanic ensures that every character’s contribution matters. 
+The players decide which character is best suited to the task. That character takes the Lead, representing the main force driving the group’s success. Supporting characters contribute through their relevant ATTRIBUTES, with each roll either bolstering the group’s total or introducing potential complications. The success of the group depends not only on the Lead’s abilities but also on how well the supporting characters execute their roles. 
+While success or failure is determined by the pooled result, failed supporting rolls can create unexpected narrative twists. These might include minor setbacks, resource depletion, or new challenges, keeping the outcome dynamic and layered. For example, while the Lead might successfully override a failing reactor, a supporting character's misstep could cause a power surge, forcing the team to deal with new 
+complications even as they celebrate their success. 
+Creative Problem Solving and 
+Improvisation 
+In CLASH, creativity is at the heart of gameplay. The system’s flexibility encourages players to think beyond the obvious and find imaginative solutions to the challenges they face. Whether it’s using an unexpected TECHNIQUE in a tense situation or combining SKILLS in novel ways, CLASH rewards players for stepping into the unknown and 
+approaching problems with ingenuity. 
+18 
+For players, the key to creative problem-solving lies in thinking about how their characters’ SKILLS, TECHNIQUES, and resources can interact with the environment and the narrative. A player might suggest using a "Swordplay" SKILL to cut a chandelier rope during a fight, dropping it onto their foes, or leveraging a "Negotiation" TECHNIQUE to subtly turn one NPC against another in a heated debate. The best solutions are often those that surprise not only the Game Master but also the other players, creating memorable and exciting moments. 
+Encouraging Creativity 
+For Players: Think beyond what’s on your character sheet. Use your environment, your SKILLS, and your TECHNIQUES in new and exciting ways. 
+For Game Masters: Be open to player ideas, but balance creativity with challenge. Let inventive solutions shine without undercutting the game’s stakes. 
+Flexibility in Mechanics: Interpret SKILLS and TECHNIQUES broadly to accommodate imaginative ACTIONs while maintaining consistency in the rules. 
+For Game Masters, creativity means staying open to player ideas, even when they deviate from what was expected or planned. The rules in CLASH are intentionally broad, giving GMs the tools to adjudicate unusual ACTIONs without losing balance or fairness. When a player proposes a unique solution, the GM’s role is to assess whether it fits within the tone and mechanics of the game, then work with the player to determine how to resolve it. If the solution makes sense and adds to the story, the GM can call for a CLASH, interpreting the outcome in a way that feels both earned and impactful. 
+While rewarding creativity is important, maintaining balance is equally crucial. Creative solutions shouldn’t trivialize challenges or make SKILLS irrelevant. If a player’s idea is too powerful or unbalanced, consider introducing complications or consequences to maintain tension. For example, if a character uses an "Alchemy" SKILL to craft an improvised explosive, the GM might call for a CLASH roll to determine not only whether it works but also whether it has unintended effects, such as drawing attention or harming allies. 
+Flexibility also applies to the interpretation of SKILLS and TECHNIQUES. In CLASH, SKILLS are intentionally designed to have a moderately narrow focus, but they 
+leave room for creative applications. A "Deftness" SKILL like "Dodging" could be used to evade falling debris in an ancient temple, while a "Will"-based TECHNIQUE might help a character resist the overwhelming allure of a magical artifact. The system encourages players to explore the limits of what their abilities can do, while trusting the GM to set 
+reasonable boundaries. 
+At its core, creative problem-solving is about collaboration. When players and GMs work together to create and resolve unexpected scenarios, the game becomes richer, more dynamic, and more personal. CLASH thrives on the energy of surprise, turning offbeat ideas into defining moments of the story. 
+By embracing creativity and improvisation, CLASH becomes more than a game—it becomes a shared narrative where everyone has a hand in shaping the story’s direction. Let the unexpected inspire you, and see where the journey takes you. 
+Handling Downtime and Non-CLASH 
+Activities 
+Not every moment in CLASH is a high-stakes confrontation or a dramatic narrative twist. Between the intense CLASHes and gripping story arcs, characters often have time to engage in quieter, more personal pursuits. These periods, often referred to as downtime, are opportunities for players to deepen their connection to their characters, build the world around them, and prepare for the challenges ahead. 
+Downtime activities can take many forms. A character might craft equipment, research ancient texts for hidden knowledge, repair damaged items, train new SKILLS, or simply rest and recuperate. These moments allow players to explore aspects of their characters that might not come up during fast-paced gameplay, revealing personal goals, interests, and quirks. 
+For Game Masters, downtime is a chance to give the story breathing room and to focus on character development. It’s important to approach these activities with the same care and creativity as more action-driven scenes. While downtime doesn’t often require CLASH rolls, it can still be engaging and meaningful. 
+Downtime Tips for Players and GMs 
+For Players: Use downtime to explore your character’s goals, relationships, and personal growth. Share stories, make plans, and consider how your actions now might shape the story later. 
+For Game Masters: Don’t rush downtime. Let players engage with their environment and create moments of connection and reflection. Introduce optional hooks or challenges to keep things dynamic. 
+When to Roll: Reserve rolls for tasks with significant uncertainty or risk. Resolve straightforward activities narratively to maintain pacing.
+Many downtime activities can be resolved narratively, without requiring rolls. For example, if a character is repairing their weapon and there’s no time constraint or risk of failure, the Game Master might simply narrate their success, weaving it into the story. This 
+19 
+keeps the pace steady while emphasizing the character’s expertise. 
+For tasks with uncertainty or stakes—such as crafting something intricate under a tight deadline, or conducting risky experiments—a single CLASH roll might suffice to resolve the entire activity. The roll should reflect the scale and complexity of the task, with modifiers applied for preparation, tools, and environmental factors. For larger projects or endeavors spanning multiple sessions, the GM could break the task into phases, each requiring a roll and presenting new challenges or opportunities based on the outcomes. 
+Downtime doesn’t have to be passive. Encourage players to treat these moments as opportunities for roleplay and creative storytelling. Perhaps the character repairing their weapon shares a story about its significance, or the scholar researching ancient lore uncovers a clue tied to their personal backstory. Even mundane tasks can be infused with personality and narrative depth. 
+As a Game Master, consider using downtime to introduce small, optional story hooks. A merchant offers a rare item for sale, a stranger seeks assistance with a minor problem, or a discovery during research hints at a larger mystery. These elements can keep the story moving, even during quieter moments, while giving players the freedom to choose their level of engagement. 
+Downtime in CLASH isn’t just a pause between adventures; it’s a vital part of the narrative, offering characters and players alike the chance to breathe, reflect, and prepare. Whether through meaningful roleplay, ambitious projects, or subtle world building, these quieter moments help make the larger story more vibrant and immersive. Let downtime enrich your game, giving depth to your world and bringing your characters to life. 
+Luck and Randomness in CLASH Gameplay 
+In CLASH, the unpredictability of dice rolls is integral to the game’s sense of tension and drama. Every roll embodies the uncertainty of the characters' world, infusing each moment with suspense as the players and Game Master await the outcome that could shift the story’s trajectory. This element of randomness is not a hindrance but a feature that fosters creativity and adaptability. Characters may rise to greatness in moments of improbable success or face profound challenges when luck turns against them, both scenarios shaping rich storytelling opportunities. 
+Poor rolls might result in setbacks, such as a failed negotiation escalating into a standoff or a misstep in combat revealing an unexpected danger. These moments of tension deepen the narrative, allowing characters to show resilience, resourcefulness, or growth in the face of adversity. Luck in CLASH ensures that no moment is entirely predictable, turning every decision into an engaging gamble with meaningful stakes. 
+Managing Luck in CLASH 
+The Role of Dice: Randomness drives suspense and creativity, ensuring every roll matters. 
+SHINE Mechanic: Guarantee one success per session to shape key moments and bypass bad luck. 
+Collaborative Solutions: Work as a team to minimize reliance on dice rolls and explore alternative strategies. 
+Narrative Depth: Failures create opportunities for discovery, tension, and unexpected story developments. 
+Consider Luck Skills Carefully: Mechanics like rerolls can alter the tone of the game; ensure they align with the group’s desired style and genre.
+However, while randomness enhances the suspense and fluidity of the game, the inclusion of mechanics that mitigate or manipulate luck—like rerolls or "luck" SKILLS—requires careful consideration. Such mechanics can dramatically shift the tone of a game. In a lighthearted, high-adventure campaign, tools to soften randomness might amplify the sense of daring and fun. Conversely, in a gritty, high-stakes horror setting, these mechanics could undermine the tension and reduce the weight of failure. 
+To help balance randomness within the game, CLASH already includes the SHINE mechanic, offering each player and the Game Master a guaranteed moment of success per session. SHINE allows players to bypass the dice when the stakes are highest, ensuring their character’s actions have an extraordinary impact. Beyond this, the collaborative nature of CLASH empowers players to work together to devise creative solutions, lean into their character’s strengths, and drive the narrative forward—even when the dice are unkind. 
+The Game Master’s role is to embrace the 
+unpredictability of rolls while ensuring that outcomes —good or bad—serve the story. A failed roll should not halt progress but instead pivot the narrative in new and unexpected directions, introducing twists that keep the game engaging and the stakes ever present. 
+20 
+Handling the 
+Unexpected: 
+Adjudicating Edge Cases 
+In any tabletop game, no rule system can account for every possible situation. Sometimes the dice will land in uncharted territory, or players will attempt creative solutions that test the limits of the rules. These moments can challenge the Game Master but also offer opportunities for memorable storytelling and collaborative problem-solving. 
+Tips for Navigating the Unexpected 
+Preserve Flow: Make rulings quickly to keep the story moving. Revisit details later if needed. 
+Consistency Matters: Stick to your precedents. Players thrive when they can anticipate how the world operates. 
+Collaborate Respectfully: Hear player concerns but prioritize the session’s progression.
+When faced with an edge case or unclear scenario, the Game Master should prioritize the story and the spirit of the game over strict adherence to the rules. The system in CLASH is designed to be flexible, 
+encouraging the GM to make decisions that preserve the narrative’s flow and maintain fairness for all players. Adjudication should feel natural and grounded in the world you’ve created, allowing the players to remain immersed in their characters and choices. 
+At the table, the GM’s judgment is final. However, fair rulings rely on consistency. If you decide that sneaking through a laser grid relies on Acuity one session, players should expect the same ruling in a similar context later. Consistency helps to build trust between the players and the GM, ensuring that decisions feel deliberate rather than arbitrary. 
+In the rare instance that a ruling causes disagreement, the group should aim to resolve it constructively. Allow players to express concerns respectfully but avoid derailing the game over prolonged debates. Often, it’s best to make a quick ruling to keep the session moving, with the promise to revisit the issue after the game if needed. A group discussion later can refine how similar situations will be handled in the future without sacrificing the current adventure’s momentum. 
+Handling edge cases with grace reinforces the shared goal of CLASH: to create an exciting, engaging narrative. Players will appreciate a Game Master who values their input while maintaining the world’s cohesion and fairness. 
+Balancing Player Freedom and GM 
+Guidance 
+At its heart, CLASH is a collaborative game built on the balance between player agency and the Game Master's guidance. Players should feel empowered to shape the 
+narrative through meaningful choices, which fosters investment in their characters and the world. The GM, as the story’s steward, is responsible for maintaining a cohesive and compelling experience by managing the world’s logic, tone, and pacing. 
+Guiding the story doesn’t mean dictating outcomes. The GM’s role is to shape the framework within which players act. This means embracing a player’s brilliant, unforeseen solution rather than forcing a pre-planned resolution. It also means gently steering players toward creative alternatives when a proposed action threatens the game’s immersion or flow, keeping the narrative focused and engaging. 
+This dynamic thrives on trust and open 
+communication. Players should respect the GM’s decisions as efforts to enhance the shared story, while the GM must honor player creativity and allow them to explore the narrative in unexpected ways. If the balance feels off, both sides should be willing to discuss and adjust, ensuring the game remains enjoyable for everyone. 
+CLASH is fueled by the interplay between structure and spontaneity. The following chapters provide the tools to turn your decisions into dynamic moments. The mechanics for resolving ACTIONs, navigating modifiers, and handling a hidden CLASH are all designed to ensure that every roll and choice has the potential to shape your story, keeping the game exciting, strategic, and narratively rich. 
+21 
+4: Encounters, Conflicts & Combat 
+CLASH is your gateway to thrilling adventures and limitless storytelling possibilities. Enter encounters— the heart-pounding moments where challenges arise, tensions boil over, and characters are tested. This chapter equips you with the rules and guidance to make encounters exciting, impactful, and tailored to your group’s playstyle. 
+Encounter ROUNDS, TURNS, ACTIONS, and Time 
+Encounters in CLASH unfold through structured ROUNDS, with each participating character taking an ACTION on their TURN. The TURN is when the player gets to describe their character’s ACTION. In CLASH, we define ACTION as what a character does in that moment. While some RPGs rigidly tie ROUNDS, TURNS, and ACTIONS to specific quantities of in game time, CLASH embraces a more fluid approach. In this system, the passage of time during an encounter is flexible and narrative-driven. 
+Rather than adhering to a fixed measure of seconds or minutes, a ROUND or TURN represents the amount of time necessary for a meaningful exchange or ACTION. This could mean on one TURN the ACTION can be a 
+brief flurry of movement in a high-stakes combat, on another the ACTION could be a longer, deliberate exchange in a tense negotiation. This adaptability allows the Game Master to align gameplay with the story’s rhythm, prioritizing what feels natural and immersive over strict timing constraints. 
+Unless the Game Master determines otherwise, ROUNDS, TURNS, and ACTIONS are not anchored to a specific in-game duration. The ebb and flow of time in CLASH encounters is shaped by the needs of the narrative, ensuring that every moment carries weight and maintains the players’ engagement. 
+Your Turn: The Power of a Single ACTION 
+In CLASH, your TURN is your moment to shine. The rules state that on your TURN, you get to take one ACTION. This might sound simple, but it is a powerful tool for creative and heroic storytelling. Your ACTION is more than just a mechanical choice; it's a description of what your character does in that 
+moment. 
+Don't just say, "I attack the enemy." Think 
+cinematically! You are encouraged to describe a sequence of maneuvers that make up your single, heroic ACTION. Instead of saying, "I attack," you might say, "I kick a chair into the guard's path to distract him and then bring my sword down in a powerful slash!" Instead of, "I move across the room," you could narrate, "I swing on the tavern chandelier, kicking the table below to send mugs flying as I land on the other side!" 
+Your Game Master will interpret this entire creative description as your single ACTION for the turn. They will then resolve it with a single CLASH roll. To reflect the added complexity and risk of your maneuver, the GM may apply a Modifier, such as granting your opponent THE UPPER HAND on their roll. This makes your ambitious ACTION more difficult, but the potential payoff is a truly memorable and impactful success. 
+Crafting Your ACTION 
+Describe with Flair: Narrate your turn like a scene from a movie. Feel free to combine smaller movements and efforts into one cohesive description of your character's intent. 
+One Action, One CLASH: Your GM will resolve your entire description as a single ACTION with one CLASH roll. 
+Embrace the Risk: Complex ACTIONs are often harder to pull off (your opponent might get THE UPPER HAND), but they make for more memorable moments and successes!
+This principle allows you to perform exciting, multi part maneuvers without slowing down the game. It rewards your creativity and keeps the focus on the unfolding story. So be bold with your descriptions and make your ACTION count! 
+Initiative 
+Initiative establishes order amidst chaotic moments where outcomes are uncertain. In CLASH, initiative is recalibrated at the start of every round to reflect the dynamic nature of tense encounters. 
+To determine the turn order for the round, follow these steps: 
+1. Roll for Initiative: At the beginning of the 
+round, every participant makes an Initiative roll. This is typically based on an Initiative 
+SKILL, but a character lacking such a SKILL 
+22 
+makes an untrained roll using their raw 
+DEFTNESS ATTRIBUTE. 
+2. Set the Order: Arrange the results from highest to lowest. This sequence dictates the turn order for the round. 
+3. Resolve Ties: 
+• If a player and an NPC tie, the player acts first. 
+• If multiple players tie, they collaborate to decide their order. 
+• If multiple NPCs tie, the Game Master 
+decides their order. 
+Attack & Defense 
+In CLASH, the dynamic interplay of ATTACK and DEFENSE is central to resolving moments of conflict. These SKILLS embody a character's efforts to harm, outmaneuver, or overpower their opponents in any arena, from physical combat to a battle of wits. 
+The flow of an ATTACK is resolved with a single, simultaneous CLASH: 
+◊ The Attacker declares their chosen ATTACK SKILL and intent. 
+◊ The Defender selects a DEFENSE SKILL to counter or evade. 
+◊ Both sides roll their SKILL DICE POOLS at the same time. The higher total determines the victor of the CLASH. 
+This simultaneous resolution keeps the exchange fast-paced and reinforces the sense of urgency and tension in the narrative. 
+Damage and INJURY 
+When an ATTACK strikes true in CLASH, the aftermath unfolds through the mechanics of DAMAGE and INJURY, translating the success of an assault into tangible consequences for the story. Damage represents the immediate impact of the ATTACK and causes an INJURY reflecting a lasting effect on the character. These outcomes bring depth to encounters, highlighting the stakes and consequences of every CLASH. 
+The severity of an INJURY depends on how decisively the ATTACK overpowered the DEFENSE. Damage is determined by subtracting the defender's roll from 
+the ATTACKer’s roll, with the resulting difference dictating the INJURY’s magnitude. Each INJURY carries penalties that affect the character’s ability to perform in subsequent ACTIONs, representing the physical, mental, or even social toll of the ATTACK. 
+As characters take successive INJURIES, their penalties add, making challenges progressively harder to overcome. Minor injuries might slow a character down, while critical or near-fatal wounds could leave them incapacitated or even lead to their death, depending on the narrative and setting. In some genres, injuries may reflect more abstract concepts, such as mental strain in a psychological thriller or a blow to one’s reputation in a social drama. This flexibility ensures that the mechanics of DAMAGE and INJURY remain true to the tone of the story. 
+Key Points About Injuries 
+Cumulative Effects: Penalties from successive injuries add, increasing the difficulty of future ACTIONs. 
+Incapacitation or Death: Characters may become incapacitated or die when their cumulative penalty reaches -6 or higher. 
+Genre Flexibility: Injuries can represent physical, mental, or social harm, adapting to the setting's themes and narrative tone.
+Through these mechanics, DAMAGE and INJURY become vital storytelling tools, shaping the course of encounters and emphasizing the weight of every confrontation. 
+Healing Injury 
+Recovery from injuries requires a blend of time, effort, and sometimes extraordinary intervention. There are two primary methods for healing. 
+23 
+Treatment (Mundane  Healing)  
+This is the first step in recovery, which stabilizes an INJURY and allows natural healing to begin. 
+◊ A healer makes a CLASH using their relevant medical SKILL against the INJURY's severity, represented by its Injury Die. 
+◊ On a success, the INJURY is stabilized. It will then improve by one penalty level per CORE REST. 
+◊ On a failure, the INJURY is not stabilized and will worsen, increasing by one penalty level each CORE REST until it is successfully 
+treated. 
+◊ A character may only attempt to treat a specific INJURY once. 
+Powered Healing (via  TECHNIQUES)  
+Characters with EMPOWER SKILLS may use magic or advanced technology to mend wounds directly. 
+◊ This also requires a CLASH against the Injury Die. 
+◊ On a success, the INJURY penalty is 
+immediately reduced as described by the 
+specific TECHNIQUE used. 
+◊ Cost: This potent form of healing inflicts EXHAUSTION on both the healer and the 
+patient. 
+• The healer gains 3 points of EXHAUSTION per INJURY penalty level healed. 
+• The recipient gains 1 point of 
+EXHAUSTION per INJURY penalty level 
+healed. 
+• If a character heals themselves, they incur both costs. 
+Exhaustion 
+Exhaustion in CLASH captures the physical and mental toll of prolonged effort, representing the strain characters endure as they push their limits. Whether through grueling ACTIONs or the demanding use of powerful techniques, EXHAUSTION gradually erodes a character's effectiveness, adding tension to their journey and weight to their choices. 
+As EXHAUSTION builds, its effects become increasingly evident, manifesting as penalties to CLASH rolls. Every three points of EXHAUSTION impose a cumulative penalty, reflecting the mounting difficulty of maintaining peak performance. This mechanic underscores the narrative stakes of overexertion, forcing characters to weigh the costs of their ACTIONs against the urgency of their goals. 
+The progression of EXHAUSTION is measured in levels, each tied to a range of points and associated with a penalty and an Exhaustion Die. A character begins fresh and unburdened, but as EXHAUSTION climbs, they become fatigued, then weary, and eventually reach states of severe depletion. At the most extreme levels, a character may collapse, utterly drained of their ability to act effectively. 
+Exhaustion introduces a compelling layer of strategy to gameplay, encouraging players to consider their limits and pace their efforts wisely. It reflects the human (or inhuman) element of endurance, ensuring that every challenge feels grounded in the realities of struggle and perseverance. 
+Recovering from Exhaustion 
+Characters must carefully manage their energy, choosing when to push through their fatigue and when to pause and recuperate. 
+SHAKE IT OFF 
+During a tense encounter, a character can use their ACTION to momentarily set aside their weariness. 
+◊ By choosing to SHAKE IT OFF, they ignore all EXHAUSTION penalties until the end of their next TURN.
+24 
+◊ A character with strong Resilience can 
+attempt to extend this effect by making a Resilience CLASH against their current 
+Exhaustion Die. Success allows them to ignore penalties until the end of their next two 
+TURNS. 
+REST  
+Outside of immediate conflict, rest is essential for meaningful recovery. 
+◊ BREAK: Taking about an hour to rest reduces a character's accumulated EXHAUSTION points by half (rounded down), but never to fewer than 3 points. A character cannot benefit from a second BREAK until after a CORE REST or a significant change in circumstances. 
+◊ CORE REST: This is the main rest cycle for your setting (e.g., 8 hours of sleep). A CORE REST resets a character's EXHAUSTION points to zero and allows them to heal one penalty level for all treated injuries. 
+Special Encounters 
+Not every encounter in CLASH revolves around combat. Special encounters challenge characters in unexpected and creative ways, introducing scenarios where their skills, ingenuity, and teamwork are put to the test. These moments might involve dramatic escapes, navigating treacherous environments, or influencing others during high-pressure situations. Whether fleeing a collapsing building, charting a safe path through a hazardous landscape, persuading a restless crowd, or delivering a flawless performance in a high-stakes concert, these encounters add variety and depth to gameplay. 
+In such scenarios, initiative remains a useful tool for structuring turns and ensuring that every character has a chance to contribute meaningfully. Players can draw upon their TECHNIQUES and manage EXHAUSTION to enhance their ACTIONss, reflecting the physical, mental, or emotional strain of the situation. These mechanics maintain tension and encourage creative problem-solving, while also providing opportunities for individual characters to step into the spotlight and showcase their unique abilities. 
+Special encounters transform the game into a dynamic narrative where success depends on more than combat prowess, fostering immersive storytelling and player engagement. 
+Encounters bring the game to life, creating moments where characters face their greatest challenges and 
+opportunities for heroism. From the rhythm of turns and initiative to the stakes of ATTACK, DEFENSE, and INJURY, these mechanics enable dynamic, impactful scenes that define the story. Whether it’s the thrill of combat, the drama of negotiation, or the ingenuity of a daring escape, encounters transform gameplay into an unforgettable narrative experience. 
+As you craft these pivotal moments, remember that the mechanics serve the story. Every roll, decision, and consequence has the power to shape the journey, creating tension, triumph, and transformation for your players. Let encounters be the crucible where characters grow, alliances are forged, and legends are born.
+25 
+5: TECHNIQUES
+n the world of CLASH, TECHNIQUES represent the extraordinary abilities that elevate characters beyond the mundane. While SKILLS reflect proficiency in everyday ACTIONs, TECHNIQUES allow for feats of extraordinary power, strategy, or finesse. These abilities might involve magical spells, technological innovations, or advanced combat maneuvers that can change the tide of an encounter or reshape the story. 
+This chapter explores how to define and use TECHNIQUES, offering guidance on their design, balance, and application to ensure they enhance gameplay while remaining true to the spirit of the system. 
+Regular SKILL vs. TECHNIQUE 
+In CLASH, all learned proficiencies fall under the broader category of "skills," but they are 
+distinguished into Regular SKILLS and TECHNIQUES. Understanding these differences is essential for maintaining game balance. Both Regular SKILLS and TECHNIQUES occupy a SKILL SLOT. 
+◊ Targets: Regular SKILLS affect a single target; TECHNIQUES can be designed to impact 
+multiple targets. 
+◊ Duration: Regular SKILLS resolve instantly; TECHNIQUES can have lasting effects. 
+◊ Magnitude: Regular SKILLS adhere to 
+standard mechanics; TECHNIQUES can 
+modify dice rolls or core rules. 
+◊ Range: Regular SKILLS are confined to the immediate scene; TECHNIQUES can be 
+designed to reach distant locations. 
+◊ Fantasy: Regular SKILLS represent plausible ACTIONs; TECHNIQUES embrace the 
+extraordinary or impossible. 
+◊ Effort: Regular SKILLS do not incur 
+EXHAUSTION or trade-offs; TECHNIQUES may require either, reflecting their greater power. 
+Types of TECHNIQUES 
+TECHNIQUES come in three forms, each providing unique advantages. These types allow players to make strategic decisions about how to best utilize their character’s abilities. 
+◊ Passive: Provides continuous benefits without activation costs, like bonuses to DEFENSE or resistance. These represent a character's 
+inherent talents or honed advantages. 
+◊ Trade-Off: Grants a powerful advantage that is balanced by a corresponding drawback, such as increased ATTACK power at the 
+expense of DEFENSE. These reward tactical planning, forcing players to weigh risks and rewards. 
+◊ Exhaustive: Delivers a high-impact effect that increases the user's EXHAUSTION, reflecting the significant effort required to execute an extraordinary feat. 
+Passive Technique Design Guidelines 
+Passive Techniques offer continuous, inherent benefits that enhance a character's abilities without requiring activation, effort, or incurring immediate costs. They represent natural talents, honed instincts, or subtle advantages. These are the subtle, ever present advantages that flow through a character, offering continuous benefits without a moment's thought or an ounce of effort. Think of them as a warrior's natural quickness, a scholar's intuitive grasp, or a rogue's innate knack for blending into shadows. 
+At inception, a Passive Technique is a small enhancement of power, granting a minor benefit— typically a +1 bonus to a specific roll or effect. For instance, Quick Reflexes might grant +1 to DEFENSE rolls, or Iron Will, +1 to resist mental effects. This ensures a valuable, yet balanced, passive strength that complements active choices. 
+Passive Techniques also have a narrow scope at creation. They apply to a specific SKILL or a very limited set of ACTIONs, not broad ATTRIBUTEs. For example, a bonus to 'Swordplay' rolls, not all combat ACTIONs; or to 'Stealth' checks, not general agility. 
+26 
+Passive TECHNIQUE Design Considerations 
+The balance of a Passive Technique depends on its initial magnitude and scope, and how it can be improved through character advancement. 
+Initial Magnitude of Benefit: 
+• Minor Benefit: Typically grants a +1 bonus to a specific roll type. 
+• Example: "+1 bonus to DEFENSE rolls" or "+1 bonus to resist mental effects." 
+Initial Scope of Effect: 
+• Narrow Scope: Applies to a specific SKILL or a very limited category of ACTIONs/situations. Should not affect an entire ATTRIBUTE directly at creation. 
+• Example: A bonus to "Swordplay" rolls, "Stealth" checks, or "resisting fear effects." 
+Advancement Opportunities: 
+• Increasing Magnitude: A +1 bonus can be improved to a +2, or potentially grant "THE UPPER HAND" in a highly specific circumstance (GM discretion). 
+• Broadening Scope: A bonus tied to a single SKILL can expand to a related category of SKILLS (e.g., from "Swordplay" to "all melee ATTACK SKILLS") or a broader situation (e.g., "resisting all mental influences"). 
+• Cost Mitigation: Can reduce the EXHAUSTION cost or Trade-Off penalty of a specific other Technique by 1 point (to a minimum of 1 point). This is a significant advancement. 
+Example Passive TECHNIQUES 
+Quick Reflexes: 
+• Effect: Grants a +1 bonus to all DEFENSE rolls. 
+• Scope: Broad for DEFENSE, but minor magnitude. Can be advanced to +2, or to grant THE UPPER HAND against specific types of ranged ATTACKs (GM discretion). 
+Iron Will: 
+• Effect: Grants a +1 bonus to resist mental effects. 
+• Scope: Specific category of effects (mental). Can be advanced to +2, or to reduce the EXHAUSTION cost of a specific Will-based POWER TECHNIQUE by 1. 
+Keen Eye: 
+• Effect: Grants a +1 bonus to Perception CLASHES. 
+• Scope: Specific SKILL (Perception). Can be advanced to +2, or to grant THE UPPER HAND on Perception CLASHES for finding hidden objects. 
+Adept Healer: 
+• Effect: Reduces the EXHAUSTION cost of your "Healing Surge" TECHNIQUE by 1 point. 
+• Scope: Very narrow (one specific other Technique). This represents a significant investment in a passive ability focused on resource management.
+This focus ensures each technique is distinct and doesn't overshadow other skills or abilities. 
+But Passive Techniques can evolve as characters gain experience and undergo Advancement and Training. Characters can deepen their passive talents in several ways: An initial +1 bonus can become a +2, reflecting 
+deeper mastery. In rare, exceptional cases (with GM discretion), a Passive Technique might even grant 
+"THE UPPER HAND" in a highly specific 
+circumstance, signifying ultimate specialization. Alternatively, a bonus tied to a single SKILL can expand to a related category of SKILLS (e.g., from "Swordplay" to "all melee ATTACK SKILLS") or a broader situation (e.g., "resisting fear effects" to "all mental influences"). Furthermore, a Passive Technique can reduce the EXHAUSTION cost or Trade-Off penalty of a specific other Technique by 1 point (to a minimum of 1 point). This is a significant advancement, reflecting synergy between abilities. 
+Ultimately, these guidelines for Passive Techniques are designed to create clear pathways for character growth, ensuring that every inherent talent, no matter how small at first, has the potential to become a cornerstone of a hero's legend. 
+TRADE-OFF TECHNIQUE Design Guidelines 
+TRADE-OFF TECHNIQUES are a hallmark of strategic depth in CLASH, providing characters with powerful advantages balanced by meaningful penalties. They introduce tension and decision-making, forcing players to weigh the immediate benefits of a TECHNIQUE against its lingering costs. These guidelines will help players and Game Masters design TRADE-OFF TECHNIQUES that are both fair and engaging. 
+The balance of a TRADE-OFF TECHNIQUE depends on several key considerations. The magnitude of the bonus directly influences the severity of the penalty. Small bonuses, such as a slight boost to a roll or a minor narrative edge, demand only minor drawbacks. Moderate bonuses, offering more noticeable advantages, require proportional penalties that last longer or are more impactful. Significant bonuses, those that dramatically alter the outcome of an encounter, necessitate severe penalties, ensuring that their use feels both powerful and risky. 
+The scope of the effect is another crucial factor. A narrowly focused TECHNIQUE, targeting a single foe or roll, can impose a minor penalty. However, TECHNIQUES that impact multiple targets or influence a large area must come with proportionally greater costs, reflecting the increased power and complexity of their effects. 
+The duration of the bonus also shapes the nature of the penalty. Short-lived advantages, lasting only a single round, often result in swift penalties that are immediately resolved. Longer-lasting bonuses, however, must introduce penalties of similar or greater duration to maintain balance. These consequences may even linger beyond the 
+27 
+Trade-Off TECHNIQUE Design Considerations Magnitude of the Bonus 
+• Small Bonus: +1 to the next ATTACK roll. 
+• Penalty: -1 to DEFENSE for the following round. 
+• Moderate Bonus: +2 to ATTACK rolls for two rounds. 
+• Penalty: -2 to DEFENSE for the same duration. 
+• Significant Bonus: +4 to ATTACK rolls for one round. 
+• Penalty: -4 to DEFENSE for the next three rounds. 
+Effect Scope 
+• Focused Effect: Applies to one target or roll. 
+• Penalty: Minor, such as -1 to DEFENSE for one round. 
+• Widespread Effect: Impacts multiple targets. 
+• Penalty: Greater, such as -2 to DEFENSE for two rounds or restricted ACTIONs on the next turn. 
+Duration of the Bonus 
+• One Round Bonus: A short-lived advantage like +3 to the next ATTACK. • Penalty: The character cannot act on their next turn. 
+• Multiple Round Bonus: THE UPPER HAND on ATTACK rolls for three rounds. 
+• Penalty: -2 to DEFENSE rolls for four rounds. 
+Nature of the Penalty 
+• Minor Penalty: -1 to all ACTIONs on the next turn for a modest boost. 
+• Moderate Penalty: -2 to DEFENSE for two rounds for a moderate advantage. 
+• Severe Penalty: Incapacitation for one round to balance a powerful TECHNIQUE. 
+Example TRADE-OFF TECHNIQUES 
+Calculated Strike 
+• Effect: Gain THE UPPER HAND on your next ATTACK. 
+• Penalty: -2 to DEFENSE for the next round. 
+Berserk 
+• Effect: +3 to ATTACK rolls for three rounds. 
+• Penalty: -2 to DEFENSE for the same duration. 
+Shield Bash 
+• Effect: +2 to the next DEFENSE roll and knock the target back. • Penalty: -2 to the next ATTACK roll. 
+Focused Fury 
+• Effect: +4 to ATTACK rolls for one round. 
+• Penalty: -4 to DEFENSE for the next three rounds. 
+TECHNIQUE’s active effect, reflecting the strain or vulnerability left in its wake. 
+Finally, the nature of the penalty should scale with the TECHNIQUE’s bonus. Minor penalties, such as a small reduction to effectiveness, suit TECHNIQUES with modest effects. More powerful TECHNIQUES call for moderate or severe penalties, which may hinder 
+multiple ACTIONs or even incapacitate the character for a time. This alignment ensures that each TECHNIQUE feels impactful while maintaining fairness in gameplay. 
+By using these guidelines, players and Game Masters can create balanced TRADE-OFF TECHNIQUES that enhance strategic decision-making and deepen the narrative impact of the game. 
+EXHAUSTIVE TECHNIQUE Design Guidelines 
+EXHAUSTIVE TECHNIQUES allow characters to perform extraordinary feats at a cost, reflecting the strain and effort required to execute such powerful ACTIONs. These abilities push the limits of what a character can achieve, whether by affecting multiple targets, providing long-lasting effects, or 
+accomplishing fantastical feats. Players and Game Masters must balance the power of these 
+TECHNIQUES against their EXHAUSTION costs. 
+Exhaustive TECHNIQUE Design 
+Considerations 
+Number of Targets 
+• Single Target: No additional EXHAUSTION. 
+• Multiple Targets: A TECHNIQUE affects one target by default. Add 1 EXHAUSTION for every four additional targets. 
+• Example: A TECHNIQUE that affects up to 4 targets costs 1 EXHAUSTION. To affect up to 8 targets, it costs 2 EXHAUSTION, and to affect up to 12 targets, it costs 3 EXHAUSTION. 
+Duration of Effect 
+• Instantaneous Effect: No additional cost. 
+• Lasting Effect: Add 1 EXHAUSTION for every four rounds of duration. 
+• Example: A TECHNIQUE applying a buff for 5 rounds costs 2 EXHAUSTION. 
+Magnitude of Effect 
+• Small Bonus: No additional cost. 
+• Moderate Bonus: Add 1 EXHAUSTION. 
+• Significant Bonus: Add 2 EXHAUSTION or introduce a substantial trade off. 
+• Example: A TECHNIQUE granting +4 to an ATTACK roll costs 2 EXHAUSTION. 
+Range of Effect 
+• In-Scene Range: No additional cost. 
+• Extended Range: Add 1 EXHAUSTION for DISTANT or remote targets. • Example: Communicating with allies across a city costs 1 EXHAUSTION. Fantasy of Effect 
+• Plausible Action: No additional cost. 
+• Fantasy Action: Add 1 EXHAUSTION or introduce a limiting condition. 
+• Example: Casting a fireball costs 1 EXHAUSTION; freezing time costs 3 EXHAUSTION.
+28 
+Example EXHAUSTIVE TECHNIQUES 
+Rapid Shot 
+• Effect: The character makes two ranged ATTACKs in a single turn. • Cost: 1 EXHAUSTION. 
+Mass Charm 
+• Effect: Charm up to 8 targets within the scene for up to three rounds. • Cost: 3 EXHAUSTION (2 for multiple targets, 1 for duration). Fireball 
+• Effect: Launch a fireball that DAMAGEs up to 6 targets and sets them on fire for three rounds. 
+• Cost: 5 EXHAUSTION (1 for fantasy, 2 for targets, 1 for duration, 1 for magnitude). 
+Scrying 
+• Effect: View the position and ACTIONs of a character you’ve met for up to a minute. 
+• Cost: 3 EXHAUSTION (1 for range, 1 for duration, 1 for fantasy). 
+The number of targets a TECHNIQUE affects plays a significant role in determining its cost. A TECHNIQUE targeting a single enemy does not require additional EXHAUSTION, as its scope is narrow. However, as the number of targets increases, so does the cost. TECHNIQUES that affect multiple enemies reflect a broader impact and, as such, demand higher EXHAUSTION to balance their power. 
+The duration of the effect is another critical factor. Instantaneous TECHNIQUES, which resolve their effects within a single moment, generally do not incur additional costs. Conversely, TECHNIQUES with lasting effects, such as ongoing DAMAGE or persistent buffs, require higher EXHAUSTION to reflect their sustained impact. The longer the duration, the more taxing the TECHNIQUE becomes. 
+The magnitude of the effect also dictates the cost. Minor enhancements, like a small bonus to a roll, often come without additional EXHAUSTION. However, TECHNIQUES that grant substantial advantages, such as significant roll bonuses or adding dice to a pool, require higher EXHAUSTION to counterbalance their dramatic impact. 
+For TECHNIQUES with extended range, the cost increases as their effects move beyond the immediate scene. Abilities that affect DISTANT targets or communicate across vast distances demand additional EXHAUSTION. 
+Finally, the fantasy of the effect highlights the extraordinary nature of some TECHNIQUES. While plausible ACTIONs rooted in the real world incur no extra cost, fantastical abilities, such as casting fireballs or manipulating time, require added EXHAUSTION to account for their implausibility and narrative weight. 
+By following these guidelines, players and Game Masters can craft balanced and compelling EXHAUSTIVE TECHNIQUES that enrich gameplay while preserving strategic depth and fairness. 
+Special TECHNIQUES HEALING 
+Healing TECHNIQUES allow characters to recover from injuries through extraordinary means, but these powerful abilities come with significant costs. The EXHAUSTION cost for a healing TECHNIQUE is calculated as follows: 
+◊ Base Cost: 3 EXHAUSTION per INJURY 
+PENALTY LEVEL healed. 
+◊ Instantaneous Effect: Add 1 EXHAUSTION if the healing occurs instantly without a period of rest. 
+◊ Multiple Targets: The final EXHAUSTION cost is multiplied by the number of targets being healed. 
+◊ Extended Duration: For regeneration effects, the final cost is multiplied by the number of rounds the effect persists. 
+◊ Range: Add 1 EXHAUSTION for targets outside the immediate scene. 
+This strenuous cost reflects the deliberate design in CLASH that emphasizes the time and effort required for injuries to heal, adding strategic depth to recovery. 
+The Cost of Healing 
+◊ For characters dedicated to healing, consider designing a passive TECHNIQUE to mitigate the base EXHAUSTION cost, enabling them to better support their allies.
+29 
+Minion Control TECHNIQUES 
+Controlling minions allows a character to summon or command forces, but this power comes at a cost of EXHAUSTION, reflecting the strain of command. 
+◊ Summoning: The process requires a CLASH roll opposed by the minion’s Will, 
+representing the challenge of asserting 
+dominance. 
+◊ EXHAUSTION Cost: For every active minion, the controller incurs EXHAUSTION points equal to that minion’s total BUILD POINTS. This cumulative penalty applies to all of the controller's CLASH rolls. 
+◊ Loss of Control: If the controller's 
+EXHAUSTION reaches six levels (Collapsed), they lose control. Summoned creatures 
+vanish, while previously controlled entities act on their own, introducing significant risk. 
+◊ Minion ACTIONs: Minions act autonomously but follow commands. They take their turns immediately after their controller in the 
+initiative order. 
+◊ Minion Stats: Summoned minions are treated as temporary NPCs. Their stats are determined by the NPC Creation Guidelines in the Game Master Guide. 
+TECHNIQUES are at the heart of what makes CLASH encounters dynamic and engaging. They provide a framework for creativity and strategy, allowing players to push boundaries and define their characters’ roles in unique and exciting ways. By balancing power with cost, and creativity with mechanics, TECHNIQUES ensure that every ACTION carries weight and every choice has consequences. 
+As you develop and use TECHNIQUES, remember their narrative potential. Each TECHNIQUE tells a story—of a hero’s triumph, a risky gambit, or a moment of brilliance under pressure. They are more than mechanics; they are the lifeblood of cinematic moments that make CLASH a memorable experience. Use them wisely, and let their impact resonate throughout your adventures.
+30 
+31
+6: Items 
+Items in CLASH are more than tools—they are rare and impactful treasures that enhance gameplay and add depth to character progression. Each item is designed to provide meaningful benefits, allowing players to refine their abilities and tackle challenges in unique ways. By focusing on quality over quantity, the system emphasizes strategic planning and thoughtful integration of items into the story. 
+Item Basics 
+Items are designed to be meaningful without overwhelming players with inventory management. The following rules govern how they are used: 
+◊ Active Limit: A character may equip up to three active items at a time. Only the effects of these three items can be used during 
+CLASHes, combat, or SKILL checks. 
+◊ Loadout Adjustments: A character can change their active item loadout after completing a CORE REST, allowing them to adapt to 
+anticipated challenges. 
+◊ Types of Enhancements: Items can boost ATTRIBUTES, enhance SKILLS, or amplify TECHNIQUES. 
+◊ Training Tools: Some items can act as a catalyst for growth, allowing a character to begin training a SKILL or TECHNIQUE they do not yet possess, subject to GM approval. 
+Item Rarity and 
+Discovery 
+An item's rarity reflects its mechanical power, frequency of use, and narrative impact. They are classified into three levels: Common, Rare, and Legendary. 
+Common  
+Common items offer minor, straightforward benefits. They are practical tools or single-use consumables. 
+◊ Effect: Typically provide a small bonus (e.g., +1d4) or THE UPPER HAND on a single roll. 
+◊ Usage: Single-use or limited to one encounter. 
+◊ Narrative: Everyday loot, tools crafted by 
+artisans, or common alchemical potions. 
+Rare  
+Rare items provide more impactful and versatile advantages, often tied to a character's specific abilities. They represent significant rewards for player achievement. 
+◊ Effect: Can provide a moderate bonus (e.g., +1 die size or +1d6) or enhance a TECHNIQUE. 
+◊ Usage: Typically usable 2-3 times per CORE REST. 
+◊ Narrative: Mid-tier rewards found in 
+protected vaults, earned from powerful 
+factions, or tied to player progress. 
+Legendary  
+Legendary items are unique, campaign-defining artifacts with immense power and narrative weight. Their acquisition should be a major story event. 
+◊ Effect: Can grant transformative, permanent effects like a +2 die size increase, new 
+TECHNIQUES, or other game-changing 
+powers. 
+◊ Usage: Often unlimited, but balanced with specific conditions for use or an EXHAUSTION cost. 
+◊ Narrative: Major artifacts tied to a campaign's central plot, history, or prophecies. 
+Using Items in Your Game 
+Tie Items to Lore: Connect an item's backstory to the world's history, factions, or myths to increase player investment. 
+• Allow Customization: If a player forms a strong connection to an item, consider allowing them to upgrade or personalize it through quests or achievements. 
+• Add Drawbacks: To balance powerful items, consider adding a drawback. This can be a mechanical cost (+1 EXHAUSTION per use) or a narrative consequence (the item attracts unwanted attention).
+32 
+Acquiring Items 
+The discovery of an item should feel earned and significant. A sword won after defeating a legendary foe feels more impactful than one found randomly. GMs should tie the acquisition of Rare and Legendary items to the completion of quests, the solving of complex puzzles, or other major story milestones. 
+Item Examples and Effects 
+Items in CLASH are designed to provide powerful and flexible enhancements, allowing characters to expand their capabilities and adapt to the challenges they face. Each item brings its own unique effects, often synergizing with SKILLS, ATTRIBUTES, or 
+TECHNIQUES to offer significant advantages in gameplay. Here are some examples that illustrate the strategic and narrative depth these items can provide. 
+Example Items in Play 
+Blade of the Swift Strike: +1d8 to Force-based melee ATTACKs; synergizes with TECHNIQUES and aids SKILL training. 
+Amulet of Resilience: Boosts Resilience ATTRIBUTE and reduces EXHAUSTION after attuned. 
+Ring of the Observant Eye: Enhances Perception CLASHes; supports growth in Acuity and Perception SKILLS. 
+Cloak of the Shifting Shadows: Stealth bonus with limited uses; promotes SKILL development. 
+Elixir of Fortitude: Heals INJURIES and EXHAUSTION during CORE REST.
+The Blade of the Swift Strike is a weapon that empowers Force-based melee ATTACKs, granting a +1d8 bonus for swift and decisive strikes. When paired with the TECHNIQUE Calculated Strike, the blade’s synergy provides THE UPPER HAND on the first ATTACK of each combat. For characters new to melee combat, this blade can act as a mentor, offering a free SKILL die to their first Swordplay or Axe Mastery attempt, encouraging growth and mastery over time. 
+An Amulet of Resilience enhances a character’s durability by increasing their Resilience ATTRIBUTE by one die size, benefiting SKILLS like Endurance or Blocking. Its secondary effect rewards players who plan ahead; after a CORE REST, the amulet can be attuned to reduce EXHAUSTION by one point if worn continuously, making it invaluable for sustaining characters through prolonged challenges. 
+The Ring of the Observant Eye sharpens a character’s perception, granting THE UPPER HAND on all Perception CLASHes. Characters with the Keen Eye PASSIVE TECHNIQUE can unlock even greater benefits, increasing their Acuity ATTRIBUTE by one 
+die size while wearing the ring. For those without Perception as a SKILL, the ring offers an opportunity for growth, allowing them to roll an additional d4 when attempting perception-based tasks. 
+For stealth-oriented characters, the Cloak of the Shifting Shadows provides a +2d6 bonus to Stealth rolls, making it indispensable for avoiding detection in urban or wilderness settings. However, its power is limited to three uses before requiring a CORE REST to recharge. This cloak can also serve as a training tool, enabling characters without the Stealth SKILL to begin practicing with a single die, gradually developing their ability to move unseen. 
+Lastly, the Elixir of Fortitude offers immediate relief from injuries, reducing an existing INJURY level by one upon consumption. As a one-time-use item, it is removed from the loadout after use, but its value increases when used strategically. If consumed during a CORE REST, the elixir not only heals an INJURY but also restores one level of EXHAUSTION, making it a versatile and lifesaving option. 
+Using Items 
+Strategically 
+In CLASH, items are more than tools; they are critical assets that shape a character’s approach to challenges and opportunities. Selecting the right loadout is essential to maximizing their impact, requiring players to consider their immediate goals, the nature of upcoming encounters, and the unique ATTRIBUTEs of their characters. 
+Before entering an encounter, players should assess their character’s role and the challenges they anticipate. A fighter preparing to face a powerful adversary might prioritize an ATTRIBUTE booster like the Amulet of Resilience to bolster their DEFENSEs and endurance. Meanwhile, a scout venturing into unknown territory could favor stealth-enhancing items, such as the Cloak of the Shifting Shadows, to avoid detection and navigate with precision. Adapting to the environment is equally important; for instance, a character journeying through a dark forest might equip perception-based items to uncover hidden threats or opportunities. 
+Items also play a significant role in storytelling and character development, providing more than just mechanical benefits. A legendary weapon inherited by a warrior could symbolize their family’s legacy, driving their motivation to train and master its associated SKILLS. Similarly, items tied to ancient quests or rivalries might serve as plot hooks, enabling Game Masters to weave them into a character’s personal narrative. This integration deepens the 
+33 
+connection between the character and the world, enriching both role-playing and gameplay. 
+Strategic Item Use 
+Encounter Prep: Align items with your character’s role and anticipated challenges. 
+Story Integration: Use items to enhance narrative depth and character development. 
+Skill Synergy: Combine items with TECHNIQUES and SKILLS for unique gameplay advantages. 
+Training Tools: Leverage items to guide growth in new SKILLS or TECHNIQUES.
+The synergy between items, SKILLS, and 
+TECHNIQUES adds another layer of strategic depth. Items like the Blade of the Swift Strike can amplify existing TECHNIQUES, such as Calculated Strike, to create unique and powerful combat styles that define a character’s identity. Additionally, many items offer pathways for growth by acting as training tools. A character without proficiency in a particular SKILL can use an item to begin developing it, forging subtle connections between their gear and their personal journey toward mastery. 
+Items in CLASH are designed to inspire creativity, encourage character development, and enrich the strategic possibilities of gameplay. From rare treasures that reward perseverance to Legendary artifacts that unlock quests and secrets, each item serves as a bridge between the mechanics of the game and the stories players create. By carefully choosing and utilizing items, characters can overcome obstacles, define their roles, and leave a lasting mark on their world. Let these powerful objects guide your journey, not just as tools, but as symbols of growth, ambition, and adventure. 
+34 
+35
+7: Advancement 
+Advancement in CLASH represents the growth and evolution of characters as they overcome challenges, refine their abilities, and uncover new opportunities. It mirrors the journey of heroes honing their craft, unlocking potential, and adapting to their ever changing world. This chapter outlines the mechanics of character progression, focusing on how SKILLS and ATTRIBUTES improve through successes and BREAKTHROUGHs, and the role of training in achieving mastery. 
+Achieving Successes 
+In CLASH, every success is a step toward growth. When a character succeeds at a meaningful task, the player should mark a "success" next to the SKILL or TECHNIQUE used. These successes are the currency for advancement. 
+Successes can be achieved in several ways: 
+◊ With a SKILL or TECHNIQUE: Successfully using a SKILL or TECHNIQUE during play marks a success. 
+◊ With an Untrained ACTION: When a character succeeds on a roll using only a raw 
+ATTRIBUTE, it counts as a success for the SKILL they acquire as a result. 
+◊ Using SHINE: When a player uses their SHINE 
+2. Player's Roll: The player rolls their 
+character’s current SKILL dice pool for that SKILL. 
+3. GM's Roll: The GM rolls a matching skill pool. 
+4. Achieve Breakthrough: If the player’s roll exceeds the Game Master’s, the 
+BREAKTHROUGH is achieved. Ties are 
+rerolled. 
+A character can only pursue one active 
+BREAKTHROUGH at a time. While players may roll for multiple SKILLS at the session’s end, they must choose only one successful BREAKTHROUGH to keep and pursue through training. 
+Training 
+After achieving a BREAKTHROUGH, a character must undergo training to solidify their growth. This represents the effort and mentorship required to transform potential into true expertise. Training typically involves seeking out a trainer in the game world, who may require payment, the completion of a quest, or a period of downtime. (See Chapter 8: Trainer Guidelines for Advancement). 
+Once training is complete, the player chooses one of the following advancements: 
+to guarantee success in a CLASH, it also 
+counts as a success for the associated SKILL or TECHNIQUE. 
+Having a 
+Breakthrough 
+At the end of each session, characters have the opportunity to turn their accumulated successes into a BREAKTHROUGH. This represents a moment of significant insight or a leap forward in proficiency. 
+To attempt a BREAKTHROUGH for a specific SKILL, follow these steps: 
+1. Declare the Attempt: The player chooses a SKILL that has at least one marked success from the session. 
+◊ Increase an 
+ATTRIBUTE:Increase the die size of the ATTRIBUTElinkedto theBREAKTHROUGH SKILL. 
+◊ Increase a SKILL Level: Increase the level of the 
+BREAKTHROUGH SKILL by one. 
+◊ AcquireaNewSKILL orTECHNIQUE: Gain a new SKILL or 
+TECHNIQUE 
+associatedwiththe sameATTRIBUTEas theBREAKTHROUGH SKILL,providedyou have anopenSKILL SLOT. 
+SKILL Progression Level Die Rolled Untrained 1 
+Novice 2 
+Experienced 3 
+Skilled 4 
+Master 5 
+World-Class 6 
+ATTRIBUTE Progression Level Die Size Feebled 4 
+Averaged 6 
+Capabled 8 
+Exceptionald 10 
+Heroicd 12 
+Superhumand 20
+36 
+Tiers of Play 
+As characters progress, their capabilities evolve across distinct tiers of play. This framework helps guide expectations for challenges and character abilities at various stages of a campaign. 
+Tier 1: Budding Talents  (Character Creation - First  Breakthroughs)  
+At this initial tier, characters are discovering their potential and establishing their fundamental skills. Challenges are typically localized. 
+◊ Attributes: Feeble (d4) to Capable (d8). 
+◊ Skills: Novice (2 dice) to Experienced (3 dice). 
+◊ Player Focus: Learning core rules, 
+establishing character identity, and gaining initial BREAKTHROUGHs. 
+◊ GM Focus: Localized threats, basic CLASH rolls, and Common items. 
+Tier 2: Seasoned  
+Adventurers (Mid-Game  Specialization)  
+Characters at this tier have gained significant experience and begun to specialize. They are capable of tackling more complex and widespread challenges. 
+◊ Attributes: Capable (d8) to Heroic (d12). ◊ Skills: Experienced (3 dice) to Skilled (4 dice). 
+◊ Player Focus: Refining existing abilities, specializing SKILLS, and exploring new 
+TECHNIQUES. 
+◊ GM Focus: Regional conflicts, more 
+formidable NPCs (Capable to Exceptional), and Rare items. 
+Tier 3: Masters of Their  Craft (Advanced  
+Proficiency)  
+At this tier, characters are highly proficient and often recognized figures who confront significant dangers. 
+◊ Attributes: Exceptional (d10) to Heroic (d12). ◊ Skills: Master (5 dice) to World-Class (6 dice). 
+◊ Player Focus: Optimizing builds, mastering complex TECHNIQUES, and addressing 
+significant global challenges. 
+◊ GM Focus: High-stakes encounters, powerful adversaries (Exceptional to Legendary), and introducing Legendary items. 
+Tier 4: Legendary and  Beyond (Prestige Gameplay) 
+This tier represents characters at the pinnacle of their potential, where Superhuman (d20) ATTRIBUTES become achievable and the challenges they face can reshape worlds. 
+◊ Attributes: Superhuman (d20) becomes achievable. 
+◊ Skills: World-Class (6 dice). 
+◊ Player Focus: Engaging in world-altering narratives, utilizing Legendary items, and defining character legacies. 
+◊ GM Focus: Epic sagas, existential threats, and full integration of Legendary items as central plot devices. 
+Advancement in CLASH is more than a mechanical progression; it is the essence of a character’s journey. Every success, BREAKTHROUGH, and moment of training reflects the hard-fought victories and personal growth that define their path. By engaging with the advancement system, players can shape their characters into heroes who not only rise to meet the game’s challenges but also evolve into fully realized figures within the story. Game Masters and players alike are encouraged to embrace the narrative opportunities that advancement presents. Training with a mentor, completing quests for mastery, or struggling with setbacks are all moments that deepen immersion and enrich the world of CLASH. As characters advance, they pave the way for bigger risks, greater rewards, and unforgettable adventures that resonate long after the game is over.
+37 
+8: Game Master Guide 
+The Game Master (GM) in CLASH serves as the storyteller and referee, creating an immersive world where players feel their choices impact the story and each roll matters. CLASH emphasizes strategic opposed rolls, or “CLASHES,” in all aspects of gameplay, from combat to negotiation. As GM, you’ll guide the story, manage the flow of gameplay, and maintain the world’s consistency, adapting challenges to players’ choices and using the system’s mechanics to enhance engagement. 
+Session Zero: Setting Up for Success 
+Session Zero is the cornerstone of a successful CLASH campaign, providing the foundation for collaboration, creativity, and alignment between the Game Master and players. It doesn’t have to be an in-person event or confined to a single session. Session Zero can unfold over days or even weeks, conducted online through platforms like email, Discord, or BlueSky. This flexibility allows participants to contribute at their convenience, fostering thoughtful discussion and thorough preparation. 
+The first step in Session Zero is deciding the genre and tone of your campaign. Whether the group envisions a high-fantasy epic, a gritty post-apocalyptic survival tale, or a suspenseful horror story, this discussion shapes expectations for both gameplay and narrative. Equally important is clarifying the type of game experience: a dungeon dive focuses on exploration and tactical combat, while a social conflict campaign emphasizes intrigue and negotiation. For campaigns blending styles—such as survival horror—aligning on the balance of elements ensures a shared vision among the group. 
+Involving players in the creation of the setting deepens their engagement and connection to the world. Encourage them to introduce elements tied to their characters’ backstories, such as a hometown, guild, or personal rival. This process works just as well online, where players can brainstorm asynchronously or exchange ideas in chat threads. When players see their contributions reflected in the setting, they feel invested in its development and their role within it. Collaborative world-building also helps weave personal character arcs into the broader narrative, creating opportunities for dynamic storytelling. 
+Character creation is another key component of Session Zero. As the Game Master, guide players to 
+craft concepts that suit the campaign’s style. The character template—“I am a(n) [Adjective] [Noun] who [Enriching Detail]”—provides a clear starting point. For example, in a survival game, a player might create a “cunning tracker who survived a harsh winter alone,” while a social conflict campaign might inspire a “charismatic merchant with a shadowy past.” 
+Encouraging Versatile Characters 
+Suggest that players consider SKILLS and TECHNIQUES outside their primary focus. A fighter with minor survival training or a diplomat with a knack for stealth can create unexpected, compelling moments in gameplay. 
+As players develop their characters, they provide invaluable material for the GM to weave into the adventure. Details like personal histories, 
+motivations, and connections to the world can inspire plotlines, NPCs, or locations that feel directly relevant to the group. Online platforms make it easy to collaborate on character concepts, with shared documents or forums allowing for iterative refinement. 
+Offer insight into which SKILLS, ATTRIBUTES, and TECHNIQUES will prove most useful for the type of game you’re running, and highlight how these mechanics align with the challenges they’ll face. By integrating player characters into the broader story, you create a campaign that feels personalized and immersive, ensuring every player feels invested in the unfolding narrative. 
+Discussing group goals and character dynamics ensures that individual motivations align with the campaign’s broader objectives. Whether the group operates as a united team or a collection of individuals with overlapping interests, this conversation can preempt misunderstandings and set the stage for meaningful collaboration—or intriguing conflict— within the story. Addressing these dynamics early lays the groundwork for immersive role-play and smoother interactions during play. 
+Practice CLASH Scenario 
+Create a simple scenario, like picking a lock or persuading a merchant, to walk through the mechanics. Highlight opportunities for creative use of SKILLS or TECHNIQUES.
+Before concluding Session Zero, introduce the core mechanics of CLASH to familiarize players with the system. Emphasize the opposed-roll framework and how it empowers creative problem-solving through SKILLS and TECHNIQUES. Practice a few sample CLASHes to demonstrate calling for rolls, handling 
+38 
+modifiers, and interpreting ties. This hands-on approach helps players build confidence and ensures everyone is prepared for the first session. 
+Session Zero is as much about building excitement as it is about preparation. By setting clear expectations, fostering collaboration, and establishing a shared vision for the story, you ensure that players feel ready to dive into the world of CLASH with enthusiasm and clarity. 
+Setting the Scene 
+Creating a vivid and immersive setting is one of the Game Master's most powerful tools for engaging players and bringing the world of CLASH to life. A well-crafted setting provides not just a backdrop for the story but a tangible sense of place that enhances the drama, stakes, and emotions of the narrative. Whether your campaign leans toward gritty horror or vibrant heroic fantasy, the details you emphasize shape the players’ experiences and anchor them in the world. 
+Start by establishing the core elements of your setting, aligning them with the campaign’s tone. In a horror game, the world might feel bleak and oppressive, with shadowy corners and eerie sounds evoking dread. By contrast, a heroic fantasy world could brim with vibrant landscapes and symbols of hope—gleaming towers, flourishing kingdoms, and magical artifacts waiting to be discovered. Consider cultural norms, key locations, and environmental challenges that will influence how players interact with and navigate the world. 
+Once the broader elements are in place, use sensory details to breathe life into individual scenes. The environment should feel immediate and tangible, with descriptions that appeal to sight, sound, smell, and touch. A bustling marketplace might feature the sharp clatter of coins, the aroma of spiced foods, and the jostling of eager crowds. A dark alley could evoke unease with its faintly dripping water, the acrid smell of rotting wood, and the cold dampness that clings to every surface. These sensory cues not only set the mood but also provide players with a clearer picture of their surroundings, guiding their actions and decisions. 
+To further enhance engagement, highlight important objects in a scene much like video games reveal interactable elements upon mouseover. Whether it’s a chest in the corner of a room or an ominous statue at the center of a courtyard, calling attention to these objects ensures players recognize their significance without disrupting immersion. As the scene unfolds, gradually “render” more details into your descriptions. Initial impressions might capture only 
+broad strokes, but as the players explore or revisit a location, the level of detail should increase, creating a richer, more vivid environment over time. Returning to familiar settings gives opportunities to develop nuanced, highly rendered descriptions, transforming those places into integral parts of the story. 
+Balancing realism and fantasy is another crucial aspect of world design. Decide where to lean into fantastical elements and where realism will heighten immersion. In a survival campaign, realistic challenges like resource scarcity or harsh weather can raise tension and reinforce the stakes. Conversely, high-fantasy settings thrive on awe-inspiring visuals and wonder, such as floating islands, enchanted forests, or cities built on the backs of massive creatures. Striking the right balance ensures the world feels both fantastical and grounded, keeping players engaged without breaking their suspension of disbelief. 
+By focusing on these techniques, you can craft a setting that captivates your players and serves as a dynamic canvas for their adventures. Every scene becomes an opportunity to deepen their connection to the world, drawing them further into the story and inspiring creative engagement. Over time, the settings you create will evolve into living, breathing parts of the narrative, inviting your players to immerse themselves fully in the world of CLASH. 
+Calling for CLASH 
+Rolls 
+CLASH rolls are the heart of CLASH's mechanics, designed to create tension and drive meaningful moments in the game. As a Game Master, knowing when and how to call for these rolls ensures that gameplay flows smoothly and players remain engaged. Not every ACTION requires a CLASH roll; the decision to roll should always be rooted in the stakes and potential impact of the outcome. 
+When to Call for a CLASH Roll 
+Ask yourself: 
+1. Is the ACTION's outcome uncertain? 
+2. Does the ACTION’s outcome have the potential to change the situation? 3. Are the stakes significant enough to warrant player investment? If the answer to all these questions is yes, it’s time to call for a CLASH.
+A CLASH roll is appropriate when the outcome of an ACTION is uncertain and its resolution could significantly alter the story or the situation. If a task has a foregone conclusion or offers no meaningful consequence for success or failure, simply narrate the result to maintain pacing. For example, unlocking a 
+39 
+mundane, non-trapped door does not require a roll, but disarming a deadly mechanism while enemies close in adds tension and stakes, making it an ideal scenario for a CLASH roll. 
+When setting up a CLASH, frame the situation clearly for the players. Highlight the stakes and risks involved so that their choices feel informed and weighty. For instance, if a character is attempting to disable a trap, describe the potential consequences of failure—such as alerting nearby enemies or triggering the device— and the benefits of success, like ensuring a safe passage for the group. 
+Managing ties in CLASH rolls is another opportunity to heighten tension. In cases where rolls result in a tie, players re-roll against the opposing force. Each tie increases suspense, providing an opportunity to narrate subtle changes in the situation. For example, during a social CLASH, a tie might indicate that the NPC is hesitant but not yet convinced, prompting the player to refine their approach. 
+When players face environmental or situational challenges rather than direct opposition, the GM must construct the opposing CLASH roll using guidelines for skill level and natural ability. The task's 
+complexity determines the dice pool size, while the required physical or mental capability dictates the die size. 
+Building Environmental Challenges Skill Level determines the number of dice rolled: 
+• Basic (1 die): Simple tasks requiring no skill. 
+• Advanced (4 dice): Complex tasks requiring significant expertise. Natural Ability determines die size: 
+• Minimal (d4): Tasks nearly anyone could attempt. 
+• Heroic (d12): Tasks demanding extraordinary ability or power. 
+For example, a simple task, such as noticing something obvious, might involve rolling two d4s, reflecting minimal skill and ability requirements. Conversely, a more specialized challenge, like decoding an ancient manuscript, could require five d10s to represent the high level of expertise and exceptional ability necessary for success. 
+Non-character CLASH rolls illustrate how to balance these elements dynamically. For instance, pushing open a stuck stone door might only require basic skill (1 die) but heroic strength (d12), making it achievable for a character with immense physical power but unnecessary technical finesse. In contrast, disarming a complex trap may demand advanced skill (4 dice) but only average dexterity (d6), balancing expertise and ability differently. 
+Through clear framing, thoughtful application of the mechanics, and effective narration, CLASH rolls can 
+maintain the momentum of your story while ensuring players feel the weight of their decisions. By tailoring the stakes and difficulty to each scenario, you can transform routine ACTIONs into compelling moments of tension and triumph. 
+Adjudicating 
+Complex ACTIONs: The "One ACTION" 
+Principle 
+A core principle of CLASH is that each character gets one ACTION on their TURN. A common challenge for Game Masters is adjudicating a player's turn when they describe a sequence of maneuvers. Players, especially those familiar with other systems, might say: 
+◊ "I attack the guard, then I kick over the 
+brazier to start a fire." 
+◊ "I want to swing on the rope across the chasm while shooting my blaster at the droid below." 
+It is critical to understand that these are descriptions of a player's intent for their single, heroic ACTION, not a request to take multiple ACTIONS. 
+The One ACTION Principle 
+• Player Describes Intent: A player narrates a sequence of maneuvers for their turn. 
+• GM Defines the ACTION: The GM frames the entire sequence as one single, complex ACTION. 
+• GM Calls for One CLASH: The entire ACTION is resolved with one opposed roll. 
+• GM Applies Modifiers: The complexity is represented by granting the opponent THE UPPER HAND or applying another appropriate penalty to the player's roll.
+The GM should not resolve these scenarios with multiple, sequential CLASHes. Doing so would break the "one ACTION per TURN" rule and bog down the game's pace. The CLASH system is designed to handle this creative flair within a single, modified roll. 
+The CLASH Method for  Complex ACTIONs 
+1. Frame the Single ACTION: The GM should consolidate the player's entire description 
+into a single, complex ACTION. For the first example, the ACTION is not "attack" and then "kick"; it is "making a chaotic attack while creating a distraction." 
+40 
+2. Call for One CLASH: The entire complex 
+maneuver is resolved with a single, opposed CLASH roll. The primary part of the ACTION determines the skills involved (e.g., 
+Swordplay vs. the guard's Defense). 
+3. Apply Modifiers for Complexity: To represent the difficulty and divided focus of the complex ACTION, the GM should apply a Modifier. The simplest and most effective way to do this is to grant the opposing force THE UPPER 
+HAND. 
+Complex Action Example in Play: 
+Player: "I want to attack the guard, then kick over the brazier to set the tapestries on fire and cover my retreat!" 
+GM: "Okay, that's a bold move. You're trying to do a lot at once. We'll resolve this as one ACTION. Make your Swordplay CLASH against the guard's Defense. However, because you're splitting your focus to kick the brazier, the guard gets THE UPPER HAND on their DEFENSE roll. If you win the CLASH, you'll land your hit and succeed at knocking over the brazier." 
+This approach keeps the game fast and narrative focused, rewards player creativity without breaking the rules, and prevents the game from getting bogged down in resolving multiple "opportunity attacks" or other reactive rolls. It reinforces that a character's TURN is their moment to perform one heroic, impactful ACTION. 
+Using Secret CLASH Rolls 
+Secret CLASH rolls are a powerful storytelling tool, allowing Game Masters to weave suspense, mystery, and hidden danger into the narrative. These rolls introduce unseen challenges or events that unfold without the players knowing the mechanics behind them, enhancing the immersive experience. However, they should be used with purpose and precision to ensure fairness and maintain player trust. 
+Key Criteria for Secret CLASH Rolls • Uncertainty: Is the outcome genuinely in question? 
+• Impact: Will the result meaningfully affect the story or gameplay? 
+• Hidden Challenge: Does concealing the roll enhance the narrative or maintain suspense? 
+If the answer to these questions is yes, a secret CLASH roll may be appropriate. 
+Secret rolls are best employed in situations where the challenge or its origin is concealed. For example, a hidden trap may activate, a stealthy predator might stalk the party, or an unseen spellcaster could manipulate events from afar. These rolls are ideal when the stakes are high, the outcome is uncertain, 
+and the results significantly impact the story. By keeping the mechanics hidden, the focus shifts to the narrative, heightening tension and encouraging players to remain alert to subtle environmental cues. 
+To execute a secret roll effectively, begin by clearly defining the two opposing forces involved. For example, a hidden trap’s technical design might oppose the party scout’s Acuity, or a stalking predator’s Stealth may challenge the party’s Perception. Roll the dice pools for both sides privately, compare the results, and narrate the outcome in a way that maintains mystery. 
+When narrating, avoid revealing specific mechanics. Instead, describe the effects in immersive detail. A failed perception roll might result in the faint rustle of leaves or an unsettling chill, while a successful roll could uncover faint claw marks or an unusual scent in the air. The aim is to convey the result’s essence without explicitly detailing the mechanics behind it. 
+While secret rolls are an excellent way to create tension, they must be balanced with transparency in intent. Players should trust that these rolls are used to enrich the story, not to arbitrarily hinder their progress. Foreshadowing hidden challenges through environmental cues or NPC dialogue can also help players feel engaged and proactive without 
+diminishing the surprise. 
+Best Practices for Secret CLASH Rolls 
+• Use Sparingly: Overusing secret rolls risks frustrating players or diminishing their sense of agency. 
+• Foreshadow Subtly: Provide clues or environmental hints that build suspense without spoiling the challenge. 
+• Ensure Logical Outcomes: Align results with the characters’ abilities and the situation's difficulty.
+Secret CLASH rolls shine in various narrative scenarios. Imagine a hidden trap in a treasure chamber, where the trapmaker’s technical expertise opposes the scout’s keen eye. If the trapmaker wins, the mechanism springs to life, catching the party off guard. If the scout succeeds, they might notice subtle scratches on the floor, warning the group in time. 
+Similarly, in a dense forest, a stalking predator’s Stealth might clash against the party’s Perception. Success for the predator could result in a sudden ambush, while a player victory might reveal pawprints or broken twigs, allowing the party to prepare. 
+Another example involves a witch casting a curse from afar. Her Spellcraft opposes the target’s Will, with success manifesting as unexplained weakness in the cursed character, while failure might mean the character feels the disturbance and resists the effect. 
+41 
+When used judiciously, secret CLASH rolls deepen the narrative by introducing unseen forces and escalating tension. They offer GMs a way to challenge players without breaking immersion, ensuring every encounter feels dynamic and meaningful. By balancing their use with narrative clues and ensuring outcomes are fair and impactful, secret rolls can transform ordinary moments into unforgettable highlights. 
+NonCLASH Rolling 
+While CLASH rolls form the backbone of the system, certain moments in gameplay benefit from simpler, non-contested rolls. These NonCLASH rolls serve to maintain pacing, introduce unpredictability, and 
+resolve scenarios where opposing forces are unnecessary. By providing efficient outcomes, they allow the Game Master to focus on storytelling and player engagement without slowing the action. 
+When to Use NonCLASH Rolls 
+• Random Outcomes: To introduce variety or unpredictability, such as the number of enemies or the contents of a chest. 
+• Environmental Effects: For external hazards like storms, collapsing ruins, or spreading fire. 
+• NPC Actions: To resolve off-screen events or interactions between non-player characters. 
+• Narrative Depth: To inspire unexpected twists or enrich world building elements. 
+NonCLASH rolls are best employed when the result doesn’t hinge on a contest between two forces but still adds value to the story. They can determine random outcomes, influence environmental elements, resolve NPC ACTIONs, or spark inspiration for the narrative. These rolls offer a flexible way to manage the game world, ensuring variety and dynamism without complicating gameplay. 
+These rolls can determine key aspects of the environment or events without direct player involvement. For instance, rolling for weather conditions might add tension during a journey, while a quick roll could decide how many rounds the party has before a crumbling building collapses. Similarly, determining loot or quest rewards adds excitement to discoveries and outcomes. 
+NonCLASH rolls are also an effective way to build tension. Rolling behind the screen without revealing the purpose can leave players guessing, their imaginations filling in the blanks. A single roll might decide if an NPC overhears the party’s plans, if an unexpected visitor arrives at their camp, or if a rival faction makes a sudden move. These moments of suspense enrich the narrative, provided they are used sparingly to avoid undermining trust. 
+Imagine the players discovering a treasure chest in an ancient crypt. A quick roll on a loot table might reveal its contents, ranging from mundane supplies to a rare 
+artifact. Or consider a crumbling ruin during an earthquake—rolling to determine how many rounds the party has before it collapses adds urgency to their escape. In a negotiation between rival factions, a single die roll could decide whether peace is brokered or conflict escalates. 
+These scenarios highlight how NonCLASH rolls resolve moments that don’t require a contested outcome but still add texture and tension to the story. 
+Best Practices for NonCLASH Rolls 
+• Keep It Quick: Use them to enhance the story without bogging down the pace. 
+• Tie Results to the Narrative: Ensure every outcome, no matter how minor, contributes meaningfully to the game world. 
+• Foreshadow When Possible: Use subtle hints to prepare players for potential surprises or events.
+By using NonCLASH rolls strategically, Game Masters can introduce elements of surprise, deepen the world’s immersion, and maintain the game’s rhythm. Whether determining the direction of a lava flow, deciding an NPC’s reaction, or rolling for random encounters, these tools provide flexibility and creativity. When tied to the narrative, every roll becomes an opportunity to enrich the players’ experience and make the game world feel dynamic and alive. 
+Running Combat 
+Encounters 
+Combat in CLASH is designed to be more than a simple exchange of attacks; it's a narrative event driven by tactical choices and meaningful consequences. As the Game Master, your role is to use the system’s mechanics as a toolbox to create memorable, fast paced, and challenging encounters. This guide builds upon the core rules of combat found in Chapter 4, focusing on why those rules exist and how to apply them to bring your encounters to life. 
+The Art of Preparation 
+Your preparation should focus on creating interesting tactical puzzles, not just balanced lists of enemies. 
+Designing Purposeful Opposition 
+The NPC Build Point system is your tool for crafting opponents who challenge players in unique ways. The goal is to move beyond simple damage-dealers and create memorable adversaries. 
+42 
+◊ Create Tactical Problems: Instead of just 
+maximizing an NPC's ATTACK SKILL, give 
+them a TECHNIQUE that changes the 
+battlefield or forces the players to adapt. A 
+simple bandit becomes far more interesting if they have the Calculated Strike TECHNIQUE, forcing a player to weigh the risk of a high 
+damage attack against leaving themselves 
+vulnerable. 
+◊ Vary the Threats: A group of identical enemies can be effective, but mixing roles makes for a more dynamic fight. Combine a sturdy, high 
+Resilience NPC with a nimble, Distant attacker and a leader who uses TECHNIQUES to 
+support their allies. This encourages players to prioritize targets and use a wider range of their own abilities. 
+Making the Environment Matter 
+The battlefield should be a resource for both sides, not just a backdrop. The mechanics for environmental interaction are designed to reward tactical thinking and player creativity. 
+◊ Incentivize Movement: Use the environment to encourage players to move and think 
+strategically. Explicitly state when a piece of cover is substantial enough to grant THE 
+UPPER HAND on a DEFENSE roll. This isn't 
+just a mechanical bonus; it's a signal to the 
+players that using their surroundings is a valid and effective strategy. 
+◊ Introduce Dynamic Hazards: An 
+environmental hazard serves as a ticking 
+clock or a shifting puzzle that can change the win condition from "defeat all enemies" to 
+"achieve the objective and escape." This is a powerful tool for preventing combat from 
+becoming a static slugfest. Use the 
+environmental challenge rules from earlier in this chapter to resolve interactions with these hazards. 
+Environmental Factors to Consider • Movement Constraints: Tight spaces, obstacles, or uneven terrain. • Strategic Advantages: High ground, cover, or choke points. 
+• Dynamic Hazards: Falling debris, spreading fire, or collapsing bridges.
+Directing the Action 
+Your primary role during combat is to manage the flow of the encounter, facilitate player creativity, and maintain narrative tension. 
+The Purpose of Dynamic Initiative 
+Rerolling initiative at the start of every ROUND is a deliberate design choice to simulate the chaos of combat and prevent static turn orders where the same characters always act first. 
+◊ Narrate the Shift: Use the changing initiative order as a narrative prompt. If the slow, 
+heavy-hitting brute suddenly rolls high, 
+describe how they see an unexpected opening. If the agile scout rolls low, narrate how they are momentarily pinned down or forced to recalculate their approach. This turns a simple mechanical step into a moment of 
+storytelling. 
+Facilitating the "One ACTION" Principle 
+The "One ACTION" principle is the heart of CLASH's cinematic feel. It encourages heroic, descriptive turns rather than a mechanical checklist. Your job is to empower this style of play. 
+◊ Say "Yes, and...": When a player describes a complex maneuver, your first instinct should be to find a way to make it work within a 
+single CLASH. The system's tool for this is applying a modifier. Granting the opponent THE UPPER HAND is the perfect way to say, "Yes, that's an awesome and ambitious idea, and it's going to be harder to pull off because of its complexity". This validates player 
+creativity while preserving mechanical 
+balance. 
+Making Consequences  Matter 
+INJURY and EXHAUSTION are your most important tools for communicating the stakes of a fight. They are designed to be narrative drivers, not just numerical penalties. 
+◊ Describe the Toll: When a character takes an INJURY, don't just state the penalty. Ask the player what that INJURY looks like. A -2 
+penalty from a "Moderate" INJURY becomes narratively significant when it's described as a deep gash in their arm that makes their 
+weapon feel heavy, or a cracked rib that makes it painful to breathe. This transforms a 
+number into a part of the story, reinforcing the gritty and consequential nature of combat. 
+◊ Show, Don't Tell, EXHAUSTION: Likewise, EXHAUSTION penalties from using powerful TECHNIQUES represent a character pushing their limits. Narrate its effects. The 
+pyromancer's hands might tremble after 
+43 
+unleashing a massive Fireball, or the psion's nose might bleed from the strain. This makes the cost of power feel real and gives weight to the player's tactical decisions. 
+By focusing on the "why" behind these mechanics, you can run combat encounters that are not only tactical and challenging but also deeply integrated into the story. Your role is to use these tools to build tension, reward creativity, and make every CLASH a memorable part of the adventure. 
+Encouraging Player Creativity 
+Creativity is a cornerstone of the CLASH system, and as the Game Master, your role is to nurture an environment where players feel empowered to think inventively and push the boundaries of their characters’ abilities. The flexibility of SKILLS, TECHNIQUES, and the SHINE mechanic is designed to encourage players to explore unique solutions and create memorable moments. 
+Players often devise solutions that go beyond the obvious applications of their SKILLS and 
+TECHNIQUES. Embrace these moments by allowing their creative ideas to take center stage, especially when their actions align with their character’s concept. A player whose character is described as having “Quick Reflexes” might attempt to dart through a collapsing structure, while another with “Iron Will” could resist the mental pull of a powerful spell. Validating these attempts not only reinforces their character's identity but also deepens their engagement with the story. 
+Validating Creative Use of SKILLS • Quick Reflexes: Navigating falling debris. 
+• Iron Will: Resisting supernatural influence. 
+• Perceptive Traits: Spotting a critical clue in an unlikely place. 
+TECHNIQUES provide opportunities for players to use their characters’ abilities in surprising and impactful ways. Encourage them to think beyond standard uses 
+of their TECHNIQUES, such as employing “Adrenaline Rush” not just for combat but to rescue an ally trapped in a precarious situation. These moments showcase the versatility of TECHNIQUES and emphasize their potential for narrative significance. 
+The SHINE mechanic is a once-per-session 
+opportunity for automatic success, offering players a chance to create truly dramatic and pivotal moments. As GM, you can help players identify when to use their 
+SHINE by pointing out high-stakes situations or opportunities for their actions to leave a lasting 
+impact. A critical battle, a daring escape, or a life altering decision are all moments where SHINE can elevate the drama and ensure their character’s influence on the story is felt. 
+Encouraging player creativity enriches the game and transforms challenges into opportunities for collaborative storytelling. By supporting inventive solutions, empowering the use of TECHNIQUES, and guiding SHINE moments, you help craft a world where players feel their ideas and actions matter. This dynamic, player-driven approach keeps the story unpredictable, engaging, and deeply rewarding. 
+Adjudicating Non Combat Encounters 
+Non-combat encounters in CLASH are rich opportunities to explore role-play, solve problems, and deepen character development. These moments allow players to employ their SKILLS and 
+TECHNIQUES in ways that shape the narrative while engaging with the world and its challenges. 
+Social interactions often rely on opposed CLASH rolls, where players use persuasion, intimidation, or negotiation to achieve their goals. As the Game Master, clarify the stakes for both sides of the interaction, ensuring the players understand what they stand to gain or lose. A tense negotiation could hinge on obtaining crucial information, while an intimidation attempt might determine whether a foe retreats or fights. By framing these exchanges with clear stakes, you heighten the dramatic tension and encourage meaningful role-play. 
+Keys to Social CLASH Success 
+• Clearly define each side’s goals. 
+• Emphasize the risks and rewards of the interaction. 
+• Allow creative approaches that align with the character's ATTRIBUTEs or TECHNIQUES.
+Puzzles and investigative scenarios thrive on player creativity and problem-solving. Design challenges that allow multiple solutions, leveraging different ATTRIBUTEs and SKILLS to accommodate a variety of playstyles. For instance, one character might analyze a puzzle with Reason, while another uncovers hidden details using Acuity. In mysteries, combine environmental clues with NPC interactions to create a layered approach to uncovering information. Gradually revealing pieces of the puzzle ensures the players remain engaged and invested in solving it. 
+Stealth and chase encounters inject excitement and tension into the narrative. These scenarios often revolve around Deftness and Acuity, with CLASH rolls 
+44 
+measuring the success of sneaking past guards or outpacing pursuers. Introduce obstacles—such as narrow passages, crowds of onlookers, or 
+environmental hazards—that test the players’ adaptability. Describe the unfolding action vividly, allowing players to visualize their progress and the stakes of their success or failure. 
+Dynamic Obstacles in Stealth and Chase Scenes 
+• Tight spaces or environmental hazards. 
+• Crowds or witnesses complicating stealth. 
+• Weather or terrain impacting chases.
+Non-combat encounters should provide players with meaningful choices that influence the story. Whether navigating a social encounter, solving a puzzle, or evading a threat, ensure the outcomes feel impactful and tied to their decisions. Reward creative problem solving and role-play, making these encounters as memorable and engaging as any combat scenario. 
+Adjudicating non-combat encounters requires a blend of structured challenges and narrative freedom. By framing social interactions with clear stakes, designing versatile puzzles, and adding tension to stealth and chase sequences, you create opportunities for players to shine outside of combat. These moments enrich the story, highlight character growth, and showcase the diversity of the CLASH system. 
+Creating NPCs 
+NPCs (Non-Player Characters) in CLASH should be designed to provide meaningful challenges, support, or narrative depth. There are two primary categories of NPCs: 
+◊ GM-Controlled NPCs: These are the allies, rivals, and background characters that 
+populate the world. 
+◊ Minions: These are typically temporary NPCs summoned or commanded by player 
+characters. 
+Both types are built using the same step-by-step process below. 
+The Build Point System: A  Step-by-Step Guide 
+Step 1: Determine Power Level 
+An NPC's power level sets its fixed Will Die and a pool of Build Points used to customize its other stats. 
+Step 2: Assign ATTRIBUTES 
+Use Build Points to increase the NPC's ATTRIBUTES (Force, Resilience, Deftness, Reason, and Acuity). 
+◊ All ATTRIBUTES start at Feeble (d4) by default. 
+◊ Each point spent increases one ATTRIBUTE by one die size. 
+◊ No ATTRIBUTE can exceed the NPC’s fixed Will Die. 
+Step 3: Assign SKILLS 
+Use Build Points to add or improve SKILLS. ◊ Add a New SKILL (Level 2): Costs 1 Build Point. 
+◊ Increase SKILL Level by 1: Costs 1 Build Point per level. 
+◊ Each SKILL occupies a SKILL SLOT for its 
+45 
+associated ATTRIBUTE. 
+Step 4: Assign TECHNIQUES 
+Use Build Points to purchase TECHNIQUES. Their cost is based on their complexity and power, following the guidelines in Chapter 5: TECHNIQUES. Each TECHNIQUE also occupies a SKILL SLOT. 
+Step 5 (Optional): Set a Duration 
+For temporary NPCs like summoned minions, you can spend Build Points to extend their presence. By default, they last for one encounter. 
+◊ Extend Duration: Costs 1 Build Point for each additional encounter.S 
+NPC Example 1: Average Bandit 
+NPC Level: Average 
+Will Die: d6 
+Build Points: 6 
+ATTRIBUTES: 
+• Force: d6 (1 point) 
+• Resilience: d6 (1 point) 
+• Deftness: d6 (1 point) 
+• Reason: d4 (default) 
+• Acuity: d6 (1 point) 
+SKILLS: 
+• ATTACK (Swordplay, Force): 2d6 (1 point to add SKILL). • DEFENSE (Dodge, Deftness): 2d6 (1 point to add SKILL). Duration: Persistent NPC. 
+Comment: The Average Bandit is a basic opponent with balanced combat SKILLS and enough resilience to make them a threat. 
+NPC Example 2: Legendary Archmage 
+NPC Level: Legendary 
+Will Die: d12 
+Build Points: 24 
+ATTRIBUTES: 
+• Force: d6 (1 point) 
+• Resilience: d8 (2 points) 
+• Deftness: d8 (2 points) 
+• Reason: d12 (4 points) 
+• Acuity: d8 (2 points) 
+SKILLS: 
+• EMPOWER (Arcane Magic, Reason): 4d12 (3 points to max out SKILL). 
+• ATTACK (Fire Bolt, Reason): 2d12 
+• DEFENSE (Magic Barrier, Reason): 3d12 (2 points to add SKILL). TECHNIQUES: 
+Summon Elemental (Exhaustive, Reason): Summon a powerful fire elemental. Costs 5 EXHAUSTION points (3 points to add TECHNIQUE). 
+Comment: The Legendary Archmage is a formidable opponent, capable of summoning powerful creatures and protecting themselves with strong magical barriers. 
+Summoned Minions 
+Minions are treated as temporary NPCs, with their stats and customization options determined by the NPC Creation Guidelines. However, summoning and controlling minions involves additional rules and considerations. For detailed information on summoning mechanics, including EXHAUSTION costs, autonomy, and controlling multiple minions, refer to the Minion Control TECHNIQUES section in the core rules. 
+Minion Example 1: Feeble Skeleton Warrior Minion Level: Feeble 
+Will Die: d4 
+Build Points: 0 
+ATTRIBUTES: 
+• All: d4 (default) 
+Duration: One combat encounter. 
+Comment: The Feeble Skeleton Warrior is a weak and expendable minion, suitable for minor threats or to overwhelm through numbers.
+46 
+Minion Example 2: Capable Wolf 
+Minion Level: Capable 
+Will Die: d8 
+Build Points: 12 
+ATTRIBUTES: 
+• Force: d8 (2 points) 
+• Deftness: d8 (2 points) 
+• Acuity: d8 (2 points) 
+SKILLS: 
+• Bite: (ATTACK, force, lvl 3): 3d8 (2 points) 
+• Dodge: (Defense, Deftness, lvl 3): 3d8 (2 points) 
+• Smell: (Sense, Acuity, lvl 2): 2d8 (1 point) 
+Duration: Two combat encounters. (1 point) 
+Comment: The Capable Wolf is a swift and robust combatant, versatile enough to fulfill both offensive and defensive roles. 
+Minion Example 3: Exceptional Fire Elemental Minion Level: Exceptional 
+Will Die: d10 
+Build Points: 18 
+ATTRIBUTES: 
+• Force: d10 (3 points) 
+• Resilience: d8 (2 points) 
+• Deftness: d8 (2 points) 
+SKILLS: 
+• Fire Blast (ATTACK, Force): 4d10 (3 points to increase SKILL Level). • Corona (Defense, Resilience): 2d8 (1 point to add SKILL) 
+• Fire Bomb (AoE TECHNIQUE, Force, Distant, up to 8 targets): 2d10 (4 points to add Exhaustive TECHNIQUE.) 
+• Duration: Four combat encounters. (3 points) 
+• Comment: The Exceptional Fire Elemental is a high-impact minion, capable of dealing devastating DAMAGE with its offensive TECHNIQUE. 
+By aligning summoning mechanics with the NPC creation system, you can scale minions to fit the narrative and gameplay needs while maintaining balance and strategic depth. 
+By thoughtfully managing minions and crafting NPCs with care, you can enrich your game world and provide players with meaningful interactions. 
+Long-Term 
+Progression and 
+Training 
+Long-term progression in CLASH is a cornerstone of the game, weaving together mechanics, narrative, and 
+character development. As characters advance through SKILL use, BREAKTHROUGHS, and in-game training, their journeys become more nuanced, reflecting both their personal growth and the unfolding story. 
+Progression begins with the use of SKILLS, where every success contributes to a character’s mastery. Players track these successes as milestones. At the end of each session, these milestones culminate in the chance for a 
+BREAKTHROUGH, representing a leap forward in proficiency or the acquisition of a new TECHNIQUE. These moments are not just mechanical; they symbolize the culmination of effort and dedication, tying the character’s advancement to their story arc. 
+Achieving a BREAKTHROUGH often introduces the need for training, where a 
+TRAINER becomes a pivotal narrative element. Locating a skilled mentor or undertaking a 
+challenging quest to uncover rare knowledge adds depth and purpose to progression. 
+Finding a Trainer 
+The difficulty of finding a trainer should match the rarity of the SKILL or TECHNIQUE being learned. 
+◊ Common Abilities: Trainers for fundamental SKILLS (e.g., "Swordplay") are likely found in populated areas and may only require a 
+modest fee or a short period of downtime. 
+◊ Rare Abilities: Trainers for potent or secret TECHNIQUES should be harder to locate, 
+potentially requiring a specific quest, a strong reputation, or a journey to a remote location to find them. 
+Trainers as Plot Hooks 
+A trainer can be the catalyst for a new adventure. Consider making them more than a simple vendor: 
+• The trainer is imprisoned and needs to be rescued. 
+• The trainer will only teach those who have proven their worth by completing a dangerous quest. 
+• The trainer is involved in a faction conflict, and accepting their tutelage means picking a side.
+The Cost of Training 
+The "cost" of training is rarely just monetary. It should reflect the trainer's personality and the value of the knowledge. GMs can mix and match from the options below: 
+47 
+◊ Monetary Payment: A small fee for minor 
+advancements, or a significant sum for a 
+major new TECHNIQUE. 
+◊ Service or Quest: The character must perform a task for the trainer, such as retrieving a lost artifact or serving as an apprentice. 
+◊ Required Components: The character must gather rare reagents or find a lost text needed for the training to begin. 
+◊ Downtime: Training always requires time, ranging from days for minor SKILL 
+improvements to weeks or even months for a complex TECHNIQUE. 
+◊ Narrative Cost: The trainer may demand a moral compromise, an oath, or allegiance to a specific faction as part of their payment. 
+Player-Driven Goals 
+Encourage players to define individual or party goals that align with the campaign’s narrative. Whether a warrior seeks to master a legendary combat style or the group strives to uncover the secrets of a lost civilization, these aspirations add structure and motivation to their actions. Goals provide a 
+framework for character decisions and progression, linking their growth to meaningful achievements. 
+Goal Setting Tips 
+• Tie personal goals to SKILL and TECHNIQUE development for individual characters. 
+• Use party goals to foster collaboration and create shared stakes. 
+• Let player-driven goals influence the campaign’s direction and challenges. 
+In CLASH, progression is not merely a mechanical process but a thread that weaves through the story. By dynamically weaving advancement into the ongoing narrative, GMs can make the journey of improving abilities as rich and engaging as the adventures themselves. Each success, BREAKTHROUGH, and training session represents a chapter in the 
+character’s journey, shaped by their experiences and choices. 
+Guiding the 
+Narrative 
+As the Game Master, you are the storyteller who weaves player choices, narrative continuity, and pacing into a seamless experience. Your role is not 
+only to create an engaging world but to ensure that the players’ actions shape and influence it, making their journey feel impactful and dynamic. 
+The narrative thrives when players are active participants in its development. By inviting them to contribute to the story, you empower them to take ownership of their characters' arcs and the world around them. Allow their choices to alter the course of events, whether it’s through decisive actions, meaningful dialogue, or unexpected alliances. Connecting plot points to character backstories enriches the experience, making every twist and turn more personal and engaging. 
+Empowering Player Choice 
+• Allow character decisions to shape the world meaningfully. • Integrate player backstories into the main plot to deepen engagement. 
+• Reward creativity and risk-taking with narrative consequences that feel earned. 
+Balancing combat, exploration, and role-play is key to maintaining a session’s momentum. Dynamic pacing ensures the game remains engaging, shifting between high-stakes moments and quieter, reflective opportunities. Combat might offer adrenaline-fueled excitement, while exploration allows for discovery, and role-play deepens character relationships. Adjusting the rhythm based on player energy levels or narrative needs can keep the experience fresh and engaging. Use lulls to build anticipation or provide moments of calm to highlight later climactic events. 
+Dynamic Pacing Tips 
+• Use narrative beats to shift between action and reflection. • Observe player engagement to adjust the intensity of scenes. 
+• Build anticipation by interspersing quiet moments with hints of impending events.
+The world of CLASH should feel alive and responsive, evolving based on the players' actions and decisions. Track key events, character choices, and significant NPC interactions to maintain coherence and ensure the world reacts organically. Consistency in the narrative reinforces immersion, showing players that their actions have lasting consequences. A character who forges an alliance with a guild may later see its members come to their aid, while an unresolved conflict with an NPC might resurface unexpectedly. 
+By carefully balancing these elements, you create a living, breathing narrative where players feel their choices truly matter. This collaborative approach ensures a richly layered experience that evolves with every session, deepening the bond between the characters and the world they inhabit. 
+48 
+Life and Death 
+In CLASH, the themes of life and death are central to creating tension and meaning within the story. As the Game Master, your role is to establish the stakes, ensuring that the possibility of death adds gravity to the characters’ decisions without undermining their agency. When handled thoughtfully, life-and-death moments become powerful storytelling opportunities that deepen immersion and emotional connection. 
+Creating suspense around the threat of death is a delicate balance. It’s essential to convey the 
+seriousness of dangerous situations without telegraphing specific outcomes. Players should feel the weight of their choices and the risks they take, knowing that triumph and loss are both possible. By framing encounters and challenges with care, you can build tension that encourages players to think strategically while still embracing bold, heroic actions. 
+Building Suspense 
+• Use environmental cues and NPC reactions to hint at the dangers ahead. • Avoid revealing too much; allow uncertainty to drive player decisions. • Reinforce the idea that every choice carries potential consequences. 
+When death occurs, it should never feel arbitrary or unfair. A character’s demise should arise naturally from the story—whether through calculated risk taking, unforeseen danger, or the culmination of a long and challenging journey. Death should be earned, reflecting the stakes of the world and the character's own actions. This ensures that loss carries weight, both narratively and emotionally, for the group. 
+The loss of a character provides an opportunity for narrative reflection and growth. Allow the surviving characters a moment to grieve, share memories, or honor their fallen companion. These scenes can strengthen the bond between the players and the story, highlighting the impact of their shared journey. A heartfelt farewell, a solemn toast, or even a vow to continue the fallen character’s mission can transform loss into a moment of profound storytelling. 
+Honoring a Fallen Hero 
+• Encourage players to narrate personal memories of the lost character. 
+• Use the moment to reinforce the stakes of the world and the party’s mission. 
+• Allow the death to influence the story’s direction, whether through inspiration or unresolved conflicts.
+While death closes one chapter, it also opens new avenues for storytelling. How do the remaining characters adapt to their loss? How does the world react to the absence of the fallen? Use these questions to propel the narrative forward, ensuring that life and 
+death remain integral to the story’s evolution. By embracing the reality of mortality in CLASH, you create a richer, more resonant world where every victory and sacrifice matters. 
+Managing Items in Your Game 
+Items are powerful storytelling tools that reward players and enrich your campaign world. While the rules for item types, rarity, and effects are detailed in Chapter 6: Items, your role as GM is to manage their introduction and integration into the story. 
+Distributing Items  
+The discovery of an item should feel earned and significant. 
+◊ Common Items: These can be distributed 
+frequently as minor loot, practical tools found in the world, or rewards from NPCs for small tasks. 
+◊ Rare Items: These should be tied to significant achievements, such as defeating a powerful foe, solving a complex puzzle, or completing a multi-session story arc. 
+◊ Legendary Items: These should be reserved for pivotal, campaign-defining moments. 
+Their acquisition should be a major adventure in itself and have a lasting impact on the 
+story. 
+Making Items Memorable 
+Emphasize Lore: Tie Rare and Legendary items to the world’s history and factions to make them feel more than just a collection of stats. 
+Allow Customization: If a player forms a strong connection to an item, consider letting them upgrade or personalize it through quests. 
+Use Drawbacks: Incorporate consequences to add narrative tension. A powerful artifact might attract unwanted attention from a rival faction or come with a moral cost. 
+By thoughtfully distributing and integrating items, you enhance both the strategic and narrative dimensions of CLASH, creating tools that are as rewarding to use as they are to discover. 
+49 
+Appendix A: Glossary 
+ACTION - What a character does during their TURN in an encounter. The in-game time an ACTION takes is flexible and narrative-driven. 
+ACUITY - A specific ATTRIBUTE related to perception and awareness. 
+ADJACENT - Refers to melee or close-range ACTIONs. 
+ATTACK - A type of SKILL used to harm, 
+outmaneuver, or overpower opponents, whether in physical, mental, or social conflicts. 
+ATTRIBUTES - Core traits representing a character’s inherent physical, mental, and perceptive abilities. 
+BREAK - A period of rest lasting about an hour that reduces a character's accumulated EXHAUSTION points by half (rounded down), to a minimum of three. 
+BREAKTHROUGH - An advancement opportunity at the end of a session, achieved by a successful CLASH roll against the GM. Achieving a BREAKTHROUGH is a prerequisite for training to improve an ATTRIBUTE or SKILL. 
+BUILD POINTS - A pool of points used during NPC creation to purchase or upgrade ATTRIBUTES, SKILLS, and TECHNIQUES. The number of points is determined by the NPC's power level. 
+CLASH - Refers to the primary game mechanic, representing an opposed roll to resolve a contest or challenge. 
+CLASH ROLL - The roll used to determine the outcome of a CLASH. 
+CORE REST - A specific downtime period allowing for full recovery from EXHAUSTION and partial healing of INJURIES. 
+DAMAGE - The effect of a successful ATTACK, determined by the difference between rolls in a CLASH. 
+DEFENSE - A type of SKILL used to resist ATTACKs in combat or other challenges. 
+DEFTNESS - A specific ATTRIBUTE related to physical agility and precision. 
+DICE LEVELS - The scaling die sizes used across the system (e.g., d4, d6, d8, etc.). 
+DISTANT - Refers to ranged or long-distance ACTIONs. 
+EMPOWER SKILL - A passive SKILL that serves as a gateway to extraordinary abilities, providing access to POWER SKILLS and POWER TECHNIQUES. It occupies a SKILL SLOT and is tied to a core ATTRIBUTE. 
+EXHAUSTION - A mechanic representing physical or mental strain, affecting dice rolls based on accumulated levels. 
+EXHAUSTION Die - The die size associated with the EXHAUSTION level. 
+EXHAUSTION Penalty - The penalty applied to rolls based on a character’s EXHAUSTION level. 
+EXHAUSTIVE TECHNIQUES - TECHNIQUES that cause EXHAUSTION when used. 
+FORCE - A specific ATTRIBUTE related to physical strength. 
+GAME MASTER (GM) - The player who serves as the storyteller, referee, and manager of the game world, its narrative, and its non-player characters (NPCs). 
+GROUP CLASH - A type of CLASH where multiple characters combine their efforts toward a single goal. A "Lead" character rolls their full SKILL DICE POOL, while supporting characters roll their associated ATTRIBUTE die to contribute. If more than half of the supporting rolls fail, complications arise, even if the group succeeds. 
+INITIATIVE - The mechanic used to determine the turn order for all participants at the start of each ROUND in a high-stakes encounter. It is determined by a CLASH roll using any relevant SKILL or the Deftness ATTRIBUTE for untrained characters. 
+INJURY - Represents physical, mental, or social harm, with penalties applied based on severity. Cumulative penalties from multiple INJURIES make future ACTIONs more difficult. 
+INJURY Die - The die size representing the severity of an INJURY. 
+INJURY Penalty - The cumulative penalty from INJURIES, affecting rolls. 
+MINION CONTROL - A mechanic related to summoning or controlling NPC allies. The character controlling minions incurs EXHAUSTION equal to
+50 
+each minion's BUILD POINTS. Control is lost if the character's EXHAUSTION level reaches "Collapsed". 
+MODIFIERS - Adjustments to dice rolls based on situational factors, TECHNIQUES, or other conditions. 
+MUNDANE SKILLS/TECHNIQUES - Skills and techniques that are non-magical or ordinary. 
+PASSIVE TECHNIQUES - TECHNIQUES that provide continuous benefits without activation costs. 
+POWER SKILLS/TECHNIQUES - Skills and techniques that involve extraordinary or supernatural effects. 
+REASON - A specific ATTRIBUTE related to intellect and logical thinking. 
+REGULAR SKILL - A learned proficiency that is straightforward, typically affects a single target, resolves instantly, and never incurs EXHAUSTION or trade-offs. Both Regular SKILLS and TECHNIQUES occupy a SKILL SLOT. 
+RESILIENCE - A specific ATTRIBUTE related to physical stamina and endurance. 
+ROUND - A unit of time during an encounter in which every participant takes a TURN. The duration of a ROUND is flexible and narrative-driven rather than tied to a specific number of seconds or minutes. 
+SHAKE IT OFF - An ACTION a character can use during an encounter to temporarily ignore all EXHAUSTION penalties. The standard effect lasts until the end of the character’s next TURN. A character can attempt to extend this effect to two TURNS by winning a Resilience CLASH against their current Exhaustion Die. However, if this CLASH is failed, the ACTION has no effect. 
+SHINE - A mechanic allowing a character to achieve automatic success in a meaningful moment. 
+SKILL DICE POOL - The dice rolled to resolve a CLASH, determined by SKILL Level (number of dice) and ATTRIBUTE Die (size of dice). 
+SKILLS - Learned proficiencies or areas of expertise linked to ATTRIBUTES. 
+SKILL SLOTS - A limit on the number of SKILLS and TECHNIQUES a character can have for each ATTRIBUTE. The number of available slots is determined by the ATTRIBUTE's die size, starting at four and increasing by one for each die size upgrade. 
+TECHNIQUES - Specialized abilities that enhance or modify SKILLS, often with specific effects or costs. 
+TRADE-OFF TECHNIQUES - TECHNIQUES offering a 
+benefit with an accompanying drawback. 
+TRAITS - Refers collectively to a character's ATTRIBUTES, SKILLS, and TECHNIQUES. 
+TRAINER - A non-player character who a player must seek out to facilitate character advancement after achieving a BREAKTHROUGH. Trainers may require payment, the completion of a quest, or a period of downtime in exchange for their guidance. 
+TREATMENT - The process of addressing INJURIES to facilitate healing. 
+TURN - The point within a ROUND where a single character takes an ACTION. Turn order is determined by initiative at the start of each round. 
+UNTRAINED SKILL ROLL - An ACTION taken by a character who lacks the corresponding SKILL. The roll consists of a single die based on the associated ATTRIBUTE's die size. 
+THE UPPER HAND - A situational advantage that adds one extra die to the SKILL DICE POOL for a CLASH. Can be granted by the GAME MASTER or specific TECHNIQUES. 
+WILL - A specific ATTRIBUTE related to mental fortitude and determination.
+51 
+Appendix B: Example SKILLS & TECHNIQUES 
+SKILLS 
+Listed here are some examples of SKILLS. The names represent possibilities for the same skill across different genres. This is a small list. The possibilities are endless!
+
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+
+
+52 
+Passive TECHNIQUES 
+(Passive TECHNIQUES offer continuous benefits that represent a character's inherent talents or honed instincts, without requiring activation or effort.) 
+◊ Quick Reflexes: Grants a +1 bonus to all DEFENSE rolls. 
+◊ Iron Will: Grants a +1 bonus to resist mental effects. 
+◊ Keen Eye: Grants a +1 bonus to Perception CLASHES. 
+◊ Adept Healer: Reduces the EXHAUSTION cost of a specific healing TECHNIQUE (e.g., "Healing Surge") by 1 point. 
+◊ Shadow Step: Grants a +1 bonus to all Stealth SKILL rolls. 
+◊ Stalwart: Grants a +1 bonus to CLASH rolls to resist being moved or knocked down. 
+◊ Targeting Reticle: Grants a +1 bonus to all ranged ATTACKs made with a specific integrated weapon system. 
+◊ Efficient Power Core: Reduces the EXHAUSTION cost of a specific TECHNIQUE powered by cybernetics (e.g., "Overcharge Blast") by 1. 
+◊ Universal Translator: The character can understand and be understood in any known language. ◊ Nerves of Steel: Grants a +1 bonus to CLASH rolls made to resist fear or supernatural dread. 
+◊ Sixth Sense: Grants a +1 bonus on Perception CLASHES to notice when something is supernaturally wrong or out of place. 
+◊ Face in the Crowd: Grants a +1 bonus on rolls to tail a suspect or remain unnoticed in an urban environment. 
+◊ Know a Guy: Once per session, you can declare you "know a guy" who can help with a specific problem. The GM determines the reliability and cost of this contact. 
+◊ True Grit: Grants a +1 bonus to CLASH rolls to resist the penalties from INJURY. 
+◊ Crack Shot: You do not suffer penalties for making a ranged ATTACK against a target that is in partial cover. ◊ Tactical Awareness: Grants a +1 bonus to Initiative rolls. 
+◊ Field Stripping: You can clear a jammed weapon or perform minor equipment repairs without needing a roll, unless under extreme pressure. 
+Trade-Off TECHNIQUES 
+(Trade-Off TECHNIQUES provide powerful advantages that are balanced by meaningful penalties, forcing players to weigh the immediate benefits against the risks.) 
+◊ Berserk 
+• Effect: +3 bonus to ATTACK rolls for the next 3 rounds. 
+• Drawback: -2 penalty to DEFENSE rolls during that time. 
+◊ Calculated Strike 
+• Effect: Gain THE UPPER HAND on your next ATTACK roll. 
+• Drawback: -2 penalty to your next DEFENSE roll.
+53 
+◊ Gambler's Shot 
+• Effect: When making a ranged ATTACK, you may remove one die from your SKILL DICE POOL before rolling. If your CLASH is successful, add the maximum value of the die you removed to the difference when calculating the INJURY's severity. 
+• Drawback: You must remove one die from your SKILL DICE POOL for the CLASH, increasing your chance of failure. 
+◊ Shield Bash 
+• Effect: Gain a +2 bonus to your next DEFENSE roll and knock the attacker back. 
+• Drawback: You receive a -2 penalty to your next ATTACK roll. 
+◊ Overcharge Shot 
+• Effect: Gain a +4 bonus to your next energy weapon ATTACK roll. 
+• Drawback: The weapon overheats and cannot be fired on your next turn. 
+◊ Suppressing Fire 
+• Effect: Your ATTACK roll does no DAMAGE, but forces up to 4 targets into cover. They must succeed on a Will CLASH against you to emerge or take an ACTION other than defending on their next turn. 
+• Drawback: You expend a significant amount of ammunition and cannot make an ATTACK roll on your next turn. 
+◊ Look Away 
+• Effect: You automatically succeed on a roll to resist a horrifying effect that requires direct eye contact. • Drawback: You are effectively blinded and cannot take targeted ACTIONs until your next turn. ◊ Desperate Gamble 
+• Effect: Gain THE UPPER HAND on a roll to use an arcane object or recite a forbidden text you don't fully understand. 
+• Drawback: If you fail, the GM introduces a significant complication, such as summoning the wrong entity or taking a Moderate INJURY. 
+◊ Fanning the Hammer 
+• Effect: Make a single ranged ATTACK CLASH against up to 3 adjacent targets with your revolver. • Drawback: Your weapon is now empty and you cannot make a DEFENSE roll until your next turn. ◊ Covering Fire 
+• Effect: Your ATTACK roll does no DAMAGE, but it grants an ally THE UPPER HAND on their next roll to move or take an ACTION. 
+• Drawback: You do not deal DAMAGE with your ATTACK and are exposed until your next turn, taking a -2 penalty to DEFENSE.
+54 
+Exhaustive TECHNIQUES 
+(Exhaustive TECHNIQUES allow for extraordinary feats, but they impose EXHAUSTION on the user.) ◊ Healing Surge 
+• Effect: Instantly reduce a target's INJURY by one penalty level. 
+• Cost: Gain 4 EXHAUSTION. 
+◊ Power Slash 
+• Effect: Make a melee ATTACK with THE UPPER HAND. 
+• Cost: Gain 2 EXHAUSTION. 
+◊ Fireball 
+• Effect: Launch a fiery explosion that DAMAGEs up to 6 targets and sets them on fire for three rounds. • Cost: 5 EXHAUSTION. 
+◊ Micro-Missile Salvo 
+• Effect: Launch a volley of micro-missiles that ATTACKs up to 4 targets. 
+• Cost: 3 EXHAUSTION. 
+◊ Banishment Ritual 
+• Effect: Attempt to force a single extra-dimensional entity out of the current plane of existence. This is a contested CLASH using your Will against the entity's Will. 
+• Cost: 5 EXHAUSTION. 
+◊ Case the Joint 
+• Effect: Spend time observing a location to learn key details, such as guard patrol routes, number of occupants, and potential entry/exit points. 
+• Cost: 2 EXHAUSTION. 
+◊ Deadeye Shot 
+• Effect: Make a single ranged ATTACK that has its DAMAGE calculation increased by +6. 
+• Cost: 3 EXHAUSTION. 
+◊ Call for Fire 
+• Effect: Designate a target for an off-map artillery strike. The ATTACK resolves at the start of the next round, hitting up to 4 targets in an area. 
+• Cost: 4 EXHAUSTION. 
+◊ Flashbang 
+• Effect: Disorient up to 4 targets in a room. They cannot make ATTACK rolls and have a -3 penalty to DEFENSE rolls on their next turn. 
+• Cost: 2 EXHAUSTION.
+55 
+Appendix C: Item Effects 
+The following list offers inspiration for item effects to use in your creations. While not exhaustive, it serves as a starting point, as item effects are limited only by your imagination. 
+Attribute Bonuses 
+Minor Enhancements: Add +1d4 to a specific ATTRIBUTE roll for one encounter (Common). 
+Moderate Enhancements: Increase an ATTRIBUTE die size (e.g., d6 → d8) for a limited duration, such as 2–3 uses per CORE REST (Rare). 
+Major Enhancements: Permanently boost an ATTRIBUTE by up to two die sizes (e.g., d6 → d10), fitting for Legendary items. 
+Skill Bonuses 
+Single Roll Advantage: Grant THE UPPER HAND on a specific SKILL roll (Common). 
+Repeated Usage: Provide +1d6 to SKILL rolls for several uses per CORE REST (Rare). 
+Broad Application: Add +1d8 to multiple SKILL rolls, affecting several related SKILLS (Legendary). Technique Amplifications 
+Unlock Basic Effects: Allow access to a minor TECHNIQUE, such as a Lesser Shield, for one encounter (Common). 
+Enhanced Abilities: Augment existing TECHNIQUES by improving their effects or reducing EXHAUSTION costs for limited uses (Rare). 
+New TECHNIQUES: Grant a powerful new TECHNIQUE or amplify an existing one with ongoing benefits and transformative potential (Legendary). 
+Healing and Recovery 
+Quick Recovery: Restore a minor INJURY by reducing the Injury Die one step or granting +1d4 to Resilience for one roll (Common). 
+Moderate Healing: Heal one penalty level of INJURY, usable multiple times per CORE REST (Rare). Transformative Healing: Fully heal a significant INJURY and remove EXHAUSTION penalties instantly (Legendary). Utility and Environment Effects 
+Practical Tools: Provide basic functionality, such as creating light or detecting magic for a single encounter (Common). 
+Specialized Tools: Solve environmental challenges like bypassing barriers or enabling underwater breathing for multiple uses (Rare). 
+Environmental Mastery: Control the environment, such as summoning storms or altering terrain on a campaign scale (Legendary). 
+Damage Enhancements 
+One-Time Boost: Add +1d4 to DAMAGE rolls for a single ATTACK (Common). 
+Sustained Boost: Increase DAMAGE rolls by +1 die size for several uses per CORE REST (Rare).
+56 
+Transformative Damage: Deal additional DAMAGE in an area or over time, such as +1d12 to all foes in a radius, with EXHAUSTION costs (Legendary). 
+Drawbacks for Balance 
+Mechanical Limitations: Items may cost 1–2 EXHAUSTION per use or have limited charges. Narrative Consequences: Items attract unwanted attention, such as a deity's ire or rival factions. Conditional Restrictions: Items only function under specific conditions, like in moonlight or extreme temperatures.
+57 
+58
+59
+Appendix E: SKILL & TECHNIQUE Checklist 
+SKILL Checklist 
+Scope Check 
+Is this SKILL focused on one type of activity or related set of actions? 
+Yes: Likely a good fit (e.g., "Swordplay" focuses on sword combat). 
+Is the GM comfortable with this SKILL’s breadth and impact on gameplay? 
+TECHNIQUE Checklist Focus Check 
+Does this TECHNIQUE represent a single, specific action or 
+No: Consider narrowing down (e.g., "Combat" is too 
+effect? 
+broad). 
+Usefulness Check 
+Does this SKILL apply across a variety of encounters without overshadowing other SKILLS? 
+Yes: Good versatility (e.g., "Climbing" applies to many physical challenges). 
+No: Reassess, as overly broad SKILLS can become dominant (e.g., "Athletics" may cover too much). 
+Specialization Check 
+Would a narrower SKILL be too limiting? 
+Yes: Likely a good fit (e.g., "Swordplay" allows flexibility within sword use). 
+No: If the SKILL only applies to rare situations, it may be too narrow (e.g., "Estoc" focuses on one weapon type). 
+Setting Fit Check 
+Does the SKILL reflect the tone and setting of the campaign? 
+Yes: The SKILL enhances immersion. 
+No: Consider renaming or adjusting it for theme consistency. 
+Game Master Approval 
+Yes: Likely appropriate (e.g., "POWER Slash" as a strong melee ATTACK). 
+No: Consider breaking it into separate TECHNIQUES if too broad (e.g., "Martial Arts Mastery"). 
+SKILL Dependency Check 
+Is this TECHNIQUE a unique application or 
+enhancement of an existing SKILL? 
+Yes: TECHNIQUES should complement or modify SKILLS (e.g., "Riposte" as part of Swordplay). 
+No: Reassess if it overlaps with SKILL scope too broadly. Situational Check 
+Is this TECHNIQUE useful in certain situations without being universally applicable? 
+Yes: Good balance, as TECHNIQUES are meant for specific situations (e.g., "Disarm" for disarming opponents). 
+No: TECHNIQUES should avoid replacing broad SKILLS or functioning as "catch-all" abilities. 
+POWER Balance Check 
+
+Does this TECHNIQUE add meaningful gameplay impact without overpowering or overshadowing other SKILLS? 
+Yes: Adds value without dominating. 
+No: TECHNIQUES that grant excessive advantages may need adjustment. 
+Game Master Approval 
+Is the GM comfortable with this TECHNIQUE’s scope, effects, and impact on gameplay?
+60 
+61

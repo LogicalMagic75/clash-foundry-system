@@ -1,0 +1,37 @@
+{
+  "_id": "knowaguy0000001",
+  "name": "Know a Guy",
+  "type": "technique",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "Once per session, you can declare you \"know a guy\" who can help with a specific problem. The GM determines the reliability and cost of this contact.",
+    "attribute": "will",
+    "successes": 0,
+    "techniqueType": "passive",
+    "targets": "single",
+    "duration": "persistent",
+    "range": "adjacent",
+    "exhaustionCost": 0,
+    "tradeoffDescription": "",
+    "effect": "Call in a favor from a contact once per session",
+    "level": 0,
+    "modifiers": {
+      "appliesTo": "contacts",
+      "bonusType": "special",
+      "bonusValue": 0,
+      "grantsUpperHand": false,
+      "extraDice": 0
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "clash-system",
+    "systemVersion": "0.1.0"
+  }
+}
+

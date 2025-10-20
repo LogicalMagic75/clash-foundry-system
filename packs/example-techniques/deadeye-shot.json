@@ -1,0 +1,37 @@
+{
+  "_id": "deadeyeshot0001",
+  "name": "Deadeye Shot",
+  "type": "technique",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "description": "Make a single ranged ATTACK that has its DAMAGE calculation increased by +6.",
+    "attribute": "deftness",
+    "successes": 0,
+    "techniqueType": "exhaustive",
+    "targets": "single",
+    "duration": "instant",
+    "range": "distant",
+    "exhaustionCost": 3,
+    "tradeoffDescription": "",
+    "effect": "+6 to damage calculation on ranged attack",
+    "level": 0,
+    "modifiers": {
+      "appliesTo": "ranged-attack",
+      "bonusType": "damage",
+      "bonusValue": 6,
+      "grantsUpperHand": false,
+      "extraDice": 0
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "clash-system",
+    "systemVersion": "0.1.0"
+  }
+}
+

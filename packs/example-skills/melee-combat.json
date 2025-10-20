@@ -1,0 +1,27 @@
+{
+  "_id": "meleecombat0001",
+  "name": "Melee Combat",
+  "type": "skill",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "Close-quarters combat with weapons or unarmed strikes. Could be Swordplay, Brawling, Martial Arts, etc.",
+    "attribute": "force",
+    "successes": 0,
+    "type": "attack",
+    "range": "adjacent",
+    "targets": "single",
+    "source": "mundane",
+    "level": 2
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "clash-system",
+    "systemVersion": "0.1.0"
+  }
+}
+
