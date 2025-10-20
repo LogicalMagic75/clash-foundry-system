@@ -24,3 +24,6 @@ Thumbs.db
 *.bak
 *~
 
+# Documentation folder (API references, not needed in repo)
+docs/
+

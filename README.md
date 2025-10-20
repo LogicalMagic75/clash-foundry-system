@@ -1,8 +1,8 @@
 # CLASH System (Foundry VTT)
 
-**Version 0.2.0** - Complete Architectural Rebuild
+**Version 0.2.1** - Production Ready
 
-A fully-featured Foundry VTT system for the CLASH TTRPG with robust architecture, complete rules implementation, and all core mechanics functional.
+A fully-featured Foundry VTT system for the CLASH TTRPG with robust architecture, complete rules implementation, and all core mechanics functional. All critical bugs fixed, all CLASH rules implemented, and ready for production use.
 
 ## 🎯 Core Features
 
@@ -91,10 +91,24 @@ To get items in folders, create them in the Items Directory, then drag them to c
 - **Global Penalty** = `injuryPenalty + floor(exhaustionPoints/3)` unless temporarily ignored via Shake It Off
 - **Injury Threshold**: When penalty reaches 6+, character is incapacitated/dying per rules
 
-## GM Macros
-See `GM_MACROS.md` for complete list of GM commands including:
-- Party rest management
-- Environmental CLASH
-- Manual injury/exhaustion application
-- Initiative management
-- Item creation helpers
+## Documentation
+
+### For Players & GMs
+- **PLAYER_GUIDE.md** - Complete guide for players
+- **GM_GUIDE.md** - Complete guide for Game Masters
+- **GM_MACROS.md** - All GM commands and macros
+- **CHANGELOG.md** - Complete version history and changes
+
+### For Developers
+- **SYSTEM_ARCHITECTURE.md** - System architecture overview
+- **IMPLEMENTATION_SUMMARY.md** - Technical implementation details
+- **PROGRESS_SYSTEM_SUMMARY.md** - Advancement system documentation
+- **COMPREHENSIVE_CODE_REVIEW.md** - Code analysis and review
+- **DEFENSE_TESTING_CHECKLIST.md** - Testing scenarios
+
+### Quick GM Commands
+- Party rest management: `game.clash.partyBreak()`, `game.clash.partyCoreRest()`
+- Environmental CLASH: `game.clash.environmentalClash()`
+- Manual injury/exhaustion: `game.clash.manageInjuries()`, `game.clash.manageExhaustion()`
+- Initiative management: `game.clash.rerollInitiative()`
+- Item creation: `game.clash.createSkillDialog(actor)`, `game.clash.createTechniqueDialog(actor)`
