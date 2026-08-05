@@ -42,9 +42,9 @@ Hooks.once("init", () => {
   // Initiative fallback (real formula comes from ClashCombatant).
   CONFIG.Combat.initiative = { formula: "1d4", decimals: 0 };
 
-  // Sheets.
+  // Sheets. (The legacy AppV1 sheet classes are removed in Foundry v14+.)
   const { Actors, Items } = foundry.documents.collections;
-  Actors.unregisterSheet("core", foundry.appv1.sheets.ActorSheet);
+  if (foundry.appv1?.sheets?.ActorSheet) Actors.unregisterSheet("core", foundry.appv1.sheets.ActorSheet);
   Actors.registerSheet(SYS, ClashCharacterSheet, {
     types: ["character"],
     makeDefault: true,
@@ -55,7 +55,7 @@ Hooks.once("init", () => {
     makeDefault: true,
     label: "CLASH.Sheet.NPC"
   });
-  Items.unregisterSheet("core", foundry.appv1.sheets.ItemSheet);
+  if (foundry.appv1?.sheets?.ItemSheet) Items.unregisterSheet("core", foundry.appv1.sheets.ItemSheet);
   Items.registerSheet(SYS, ClashSkillSheet, {
     types: ["skill"],
     makeDefault: true,
