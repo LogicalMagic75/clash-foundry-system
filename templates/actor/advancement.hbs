@@ -1,0 +1,61 @@
+<section class="tab-panel clash-advancement" data-tab-panel="advancement">
+  <div class="clash-advancement-panel">
+    <header class="clash-section-header">
+      <h2><i class="fa-solid fa-arrow-trend-up"></i> {{clashLoc "CLASH.Advancement.Title"}}</h2>
+    </header>
+    <p class="clash-hint">{{clashLoc "CLASH.Advancement.Hint"}}</p>
+
+    {{#if advancementSkills.length}}
+    <table class="clash-advancement-table">
+      <thead>
+        <tr>
+          <th>{{clashLoc "CLASH.Skill.Skill"}}</th>
+          <th>{{clashLoc "CLASH.Roll.Pool"}}</th>
+          <th>{{clashLoc "CLASH.Advancement.Successes"}}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each advancementSkills as |entry|}}
+        <tr data-item-id="{{entry.item.id}}">
+          <td class="skill-name">{{entry.item.name}}</td>
+          <td class="skill-pool">{{entry.pool}}</td>
+          <td class="skill-successes">
+            {{#if @root.editable}}
+            <a data-action="markSuccess" data-delta="-1" title="{{clashLoc 'CLASH.Advancement.RemoveSuccess'}}"><i class="fa-solid fa-minus"></i></a>
+            {{/if}}
+            <span class="success-count {{#if entry.canBreakthrough}}has-successes{{/if}}">{{entry.item.system.successes}}</span>
+            {{#if @root.editable}}
+            <a data-action="markSuccess" data-delta="1" title="{{clashLoc 'CLASH.Advancement.AddSuccess'}}"><i class="fa-solid fa-plus"></i></a>
+            {{/if}}
+          </td>
+          <td class="skill-breakthrough">
+            <button type="button" data-action="breakthrough" {{#unless entry.canBreakthrough}}disabled{{/unless}}
+                    title="{{clashLoc 'CLASH.Advancement.BreakthroughHint'}}">
+              <i class="fa-solid fa-arrow-trend-up"></i> {{clashLoc "CLASH.Advancement.Breakthrough"}}
+            </button>
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+    {{else}}
+    <p class="clash-empty">{{clashLoc "CLASH.Skill.None"}}</p>
+    {{/if}}
+
+    <div class="clash-training-options">
+      <h3>{{clashLoc "CLASH.Advancement.TrainingTitle"}}</h3>
+      <ul>
+        <li>{{clashLoc "CLASH.Advancement.OptionAttribute"}}</li>
+        <li>{{clashLoc "CLASH.Advancement.OptionLevel"}}</li>
+        <li>{{clashLoc "CLASH.Advancement.OptionNewSkill"}}</li>
+      </ul>
+    </div>
+
+    <div class="clash-notes">
+      <h3>{{clashLoc "CLASH.Advancement.Notes"}}</h3>
+      {{formInput systemFields.notes value=system.notes name="system.notes" enriched=enrichedNotes
+                  toggled=true editable=editable height=160}}
+    </div>
+  </div>
+</section>

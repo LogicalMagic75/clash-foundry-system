@@ -1,0 +1,50 @@
+<div class="clash-card clash-result-card {{#if attackerWins}}attacker-wins{{else}}defender-wins{{/if}}">
+  <header class="clash-card-header">
+    <h3><i class="fa-solid fa-bolt"></i> {{clashLoc "CLASH.Chat.ClashResult"}}</h3>
+  </header>
+
+  <div class="clash-vs-row">
+    <div class="clash-vs-side {{#if attackerWins}}winner{{/if}}">
+      <img src="{{attackerImg}}" alt=""/>
+      <label>{{attackerName}}</label>
+      <span class="clash-vs-skill">{{skillName}}</span>
+      <span class="clash-total">{{attackTotal}}</span>
+    </div>
+    <span class="clash-vs">{{clashLoc "CLASH.VS"}}</span>
+    <div class="clash-vs-side {{#unless attackerWins}}winner{{/unless}}">
+      <img src="{{defenderImg}}" alt=""/>
+      <label>{{defenderName}}</label>
+      <span class="clash-vs-skill">{{defenseSkillName}}</span>
+      <span class="clash-total">{{defenseTotal}}</span>
+    </div>
+  </div>
+
+  {{#if hasDefenseBurns}}{{> "systems/clash-system/templates/chat/burn-tags.hbs" burns=defenseBurns}}{{/if}}
+  {{{defenseRollHTML}}}
+
+  {{#if hadRerolls}}
+  <p class="clash-hint"><i class="fa-solid fa-rotate"></i> {{clashLoc "CLASH.Chat.TieRerolled"}} ({{rerolls.length}})</p>
+  {{/if}}
+
+  <p class="clash-outcome">
+    <strong>{{winnerName}}</strong> {{clashLoc "CLASH.Chat.WinsClash"}}
+  </p>
+
+  {{#if damage}}
+  <div class="clash-damage-line">
+    <span class="clash-damage"><i class="fa-solid fa-burst"></i> {{clashLoc "CLASH.Chat.Damage"}}: <strong>{{damage}}</strong></span>
+    <span class="clash-severity severity-{{severity}}">{{severityLabel}} (&minus;{{severity}})</span>
+  </div>
+  <div class="clash-card-buttons">
+    <button type="button" data-clash-action="apply-injury" data-gm-only>
+      <i class="fa-solid fa-heart-crack"></i> {{clashLoc "CLASH.Chat.ApplyInjury"}}
+    </button>
+  </div>
+  {{/if}}
+
+  <div class="clash-card-buttons">
+    <button type="button" data-clash-action="mark-success">
+      <i class="fa-solid fa-circle-check"></i> {{clashLoc "CLASH.Chat.MarkSuccessWinner"}}
+    </button>
+  </div>
+</div>

@@ -1,0 +1,50 @@
+<div class="clash-card clash-treatment-card {{#if success}}success{{else}}failure{{/if}}">
+  <header class="clash-card-header">
+    <h3><i class="fa-solid fa-kit-medical"></i> {{clashLoc "CLASH.Treatment.Title"}}</h3>
+  </header>
+
+  <div class="clash-vs-row">
+    <div class="clash-vs-side {{#if success}}winner{{/if}}">
+      <img src="{{healerImg}}" alt=""/>
+      <label>{{healerName}}</label>
+      <span class="clash-vs-skill">{{skillName}}</span>
+      <span class="clash-total">{{healerTotal}}</span>
+    </div>
+    <span class="clash-vs">{{clashLoc "CLASH.VS"}}</span>
+    <div class="clash-vs-side {{#unless success}}winner{{/unless}}">
+      <img src="{{targetImg}}" alt=""/>
+      <label>{{targetName}}</label>
+      <span class="clash-vs-skill">{{injuryLabel}} ({{injuryDie}})</span>
+      <span class="clash-total">{{injuryTotal}}</span>
+    </div>
+  </div>
+
+  {{{rollHTML}}}
+
+  <p class="clash-outcome">
+    {{#if success}}
+    <i class="fa-solid fa-circle-check"></i> {{clashLoc "CLASH.Treatment.Success"}}
+    {{else}}
+    <i class="fa-solid fa-circle-xmark"></i> {{clashLoc "CLASH.Treatment.Failure"}}
+    {{/if}}
+  </p>
+
+  {{#if applied}}
+  <p class="clash-hint">{{clashLoc "CLASH.Treatment.Applied"}}</p>
+  {{/if}}
+  {{#if needsApply}}
+  <div class="clash-card-buttons">
+    <button type="button" data-clash-action="stabilize" data-gm-only>
+      <i class="fa-solid fa-kit-medical"></i> {{clashLoc "CLASH.Treatment.ApplyButton"}}
+    </button>
+  </div>
+  {{/if}}
+
+  {{#if success}}
+  <div class="clash-card-buttons">
+    <button type="button" data-clash-action="mark-success">
+      <i class="fa-solid fa-circle-check"></i> {{clashLoc "CLASH.Chat.MarkSuccess"}}
+    </button>
+  </div>
+  {{/if}}
+</div>

@@ -1,0 +1,56 @@
+<div class="clash-item-body">
+  <header class="clash-item-header">
+    <img src="{{item.img}}" data-action="editImage" data-edit="img" alt="{{item.name}}"/>
+    <div class="clash-item-title">
+      <input type="text" name="name" value="{{item.name}}" placeholder="{{clashLoc 'CLASH.Equipment.Name'}}"/>
+      <span class="clash-item-subtitle">{{clashLoc "CLASH.Equipment.Equipment"}}</span>
+    </div>
+  </header>
+
+  <div class="clash-item-grid">
+    <div class="form-group">
+      <label>{{clashLoc "CLASH.Equipment.Rarity"}}</label>
+      <select name="system.rarity">
+        {{#each rarityOptions}}
+        <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+        {{/each}}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>{{clashLoc "CLASH.Equipment.EffectType"}}</label>
+      <select name="system.effectType">
+        {{#each effectTypeOptions}}
+        <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+        {{/each}}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>{{clashLoc "CLASH.Equipment.Usage"}}</label>
+      <select name="system.usage.type">
+        {{#each usageOptions}}
+        <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+        {{/each}}
+      </select>
+    </div>
+    {{#if hasUses}}
+    <div class="form-group">
+      <label>{{clashLoc "CLASH.Equipment.Uses"}}</label>
+      <div class="clash-uses-inputs">
+        <input type="number" name="system.usage.value" value="{{system.usage.value}}" min="0" step="1"/>
+        <span>/</span>
+        <input type="number" name="system.usage.max" value="{{system.usage.max}}" min="0" step="1"/>
+      </div>
+    </div>
+    {{/if}}
+    <div class="form-group">
+      <label>{{clashLoc "CLASH.Equipment.EquippedLabel"}}</label>
+      <input type="checkbox" name="system.equipped" {{#if system.equipped}}checked{{/if}}/>
+    </div>
+  </div>
+
+  <div class="clash-item-description">
+    <label>{{clashLoc "CLASH.Description"}}</label>
+    {{formInput systemFields.description value=system.description name="system.description"
+                enriched=enrichedDescription toggled=true editable=editable height=180}}
+  </div>
+</div>

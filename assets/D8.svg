@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="10.058583mm"
+   height="9.9890385mm"
+   viewBox="0 0 10.058583 9.9890385"
+   version="1.1"
+   id="svg1"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1">
+    <linearGradient
+       id="swatch1">
+      <stop
+         style="stop-color:#000000;stop-opacity:1;"
+         offset="0"
+         id="stop1" />
+    </linearGradient>
+  </defs>
+  <g
+     id="layer1"
+     transform="translate(-69.977839,-34.998809)">
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-width:0.560082;stroke-dasharray:none;stroke-opacity:1;paint-order:normal"
+       d="m 75.007126,35.393478 -4.631875,4.599848 4.631875,4.599849 4.631873,-4.599849 z"
+       id="path1" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.64444px;line-height:0;font-family:Clickuper;-inkscape-font-specification:'Clickuper, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:5.29167px;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#000000;fill-opacity:1;stroke:#ffffff;stroke-width:0.4;stroke-dasharray:none;stroke-opacity:1"
+       x="73.028748"
+       y="41.96888"
+       id="text6-8-6"><tspan
+         id="tspan6-8-1"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.64444px;line-height:0px;font-family:Clickuper;-inkscape-font-specification:'Clickuper, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#000000;fill-opacity:1;stroke:#ffffff;stroke-width:0.4;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
+         x="73.028748"
+         y="41.96888">8</tspan></text>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+{
+  "name": "clash-system",
+  "version": "1.0.0",
+  "description": "Build tooling for the CLASH Foundry VTT system (compendium pack compilation).",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:packs": "node scripts/build-packs.mjs"
+  },
+  "devDependencies": {
+    "@foundryvtt/foundryvtt-cli": "^1.0.3"
+  }
+}

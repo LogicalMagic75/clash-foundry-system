@@ -1,0 +1,70 @@
+<header class="clash-sheet-header">
+  <div class="clash-portrait">
+    <img src="{{actor.img}}" data-action="editImage" data-edit="img" alt="{{actor.name}}" title="{{actor.name}}"/>
+  </div>
+
+  <div class="clash-identity">
+    <input class="clash-name" type="text" name="name" value="{{actor.name}}" placeholder="{{clashLoc 'CLASH.Header.Name'}}"/>
+    {{#if isCharacter}}
+    <input class="clash-concept" type="text" name="system.concept" value="{{system.concept}}"
+           placeholder="{{clashLoc 'CLASH.Header.ConceptPlaceholder'}}"/>
+    {{else}}
+    <div class="clash-npc-row">
+      <label>{{clashLoc "CLASH.NPC.PowerLevel"}}</label>
+      <select name="system.powerLevel">
+        {{#each powerLevels}}
+        <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+        {{/each}}
+      </select>
+    </div>
+    {{/if}}
+    <div class="clash-brand">
+      <img src="systems/clash-system/assets/CLASH_Logo.svg" alt="CLASH"/>
+      <span>{{clashLoc "CLASH.Header.Tagline"}}</span>
+    </div>
+  </div>
+
+  <div class="clash-vitals">
+    <div class="clash-burn" title="{{clashLoc 'CLASH.Burn.Hint'}}">
+      <label>{{clashLoc "CLASH.Burn.Charges"}}</label>
+      <div class="clash-burn-pips">
+        {{#each burnPips}}
+        <button type="button" class="burn-pip {{#if filled}}filled{{/if}}" data-action="setBurn" data-index="{{index}}"
+                title="{{clashLoc 'CLASH.Burn.PipHint'}}"><i class="fa-solid fa-fire"></i></button>
+        {{/each}}
+      </div>
+    </div>
+
+    <div class="clash-status-row">
+      {{#if isCharacter}}
+      {{#if system.shine.used}}
+      <button type="button" class="clash-shine used" data-action="resetShine" title="{{clashLoc 'CLASH.Shine.UsedHint'}}">
+        <i class="fa-regular fa-star"></i> {{clashLoc "CLASH.Shine.Used"}}
+      </button>
+      {{else}}
+      <button type="button" class="clash-shine" data-action="useShine" title="{{clashLoc 'CLASH.Shine.Hint'}}">
+        <i class="fa-solid fa-star"></i> {{clashLoc "CLASH.Shine.Title"}}
+      </button>
+      {{/if}}
+      {{/if}}
+
+      <span class="clash-penalty {{#if injuryPenalty}}injured{{/if}} {{#if dead}}dead{{/if}}"
+            title="{{clashLoc 'CLASH.Injury.PenaltyHint'}}">
+        <i class="fa-solid fa-heart-crack"></i> &minus;{{injuryPenalty}}
+      </span>
+    </div>
+
+    <div class="clash-rest-row">
+      <button type="button" data-action="takeBreak" title="{{clashLoc 'CLASH.Rest.BreakHint'}}">
+        <i class="fa-solid fa-mug-hot"></i> {{clashLoc "CLASH.Rest.Break"}}
+      </button>
+      <button type="button" data-action="coreRest" title="{{clashLoc 'CLASH.Rest.CoreRestHint'}}">
+        <i class="fa-solid fa-bed"></i> {{clashLoc "CLASH.Rest.CoreRest"}}
+      </button>
+    </div>
+  </div>
+
+  {{#if dead}}
+  <div class="clash-dead-banner"><i class="fa-solid fa-skull"></i> {{clashLoc "CLASH.Injury.DeadBanner"}}</div>
+  {{/if}}
+</header>

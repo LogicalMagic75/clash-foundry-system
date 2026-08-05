@@ -1,0 +1,95 @@
+{
+  "type": "Item",
+  "documents": [
+    {
+      "name": "Stimpack",
+      "type": "equipment",
+      "img": "icons/svg/heal.svg",
+      "system": {
+        "rarity": "common", "effectType": "recovery", "equipped": false,
+        "usage": { "type": "charges", "value": 1, "max": 1 },
+        "description": "<p><strong>Recovery.</strong> Single-use. Instantly stabilizes one injury without a Treatment CLASH.</p>"
+      }
+    },
+    {
+      "name": "Strength Potion",
+      "type": "equipment",
+      "img": "icons/svg/regen.svg",
+      "system": {
+        "rarity": "common", "effectType": "bonus", "equipped": false,
+        "usage": { "type": "charges", "value": 1, "max": 1 },
+        "description": "<p><strong>Bonus.</strong> Single-use. Grants The Upper Hand (+1 die) on all Force-based CLASHes for one scene.</p>"
+      }
+    },
+    {
+      "name": "Frag Grenade",
+      "type": "equipment",
+      "img": "icons/svg/explosion.svg",
+      "system": {
+        "rarity": "common", "effectType": "empowerment", "equipped": false,
+        "usage": { "type": "charges", "value": 1, "max": 1 },
+        "description": "<p><strong>Empowerment.</strong> Single-use. Make one Distant attack with a free Scale Burn (up to 4 targets) at no Burn Charge cost.</p>"
+      }
+    },
+    {
+      "name": "Tactical Vest",
+      "type": "equipment",
+      "img": "icons/svg/shield.svg",
+      "system": {
+        "rarity": "rare", "effectType": "protection", "equipped": false,
+        "usage": { "type": "passive", "value": 1, "max": 1 },
+        "description": "<p><strong>Protection.</strong> Passive while equipped. Reduce the severity of any injury you suffer by one level (a Minor injury is negated entirely).</p>"
+      }
+    },
+    {
+      "name": "Elven Cloak",
+      "type": "equipment",
+      "img": "icons/svg/cowled.svg",
+      "system": {
+        "rarity": "rare", "effectType": "bonus", "equipped": false,
+        "usage": { "type": "passive", "value": 1, "max": 1 },
+        "description": "<p><strong>Bonus.</strong> Passive while equipped. Grants The Upper Hand (+1 die) on Sneaking CLASHes.</p>"
+      }
+    },
+    {
+      "name": "Cybernetic Eye",
+      "type": "equipment",
+      "img": "icons/svg/eye.svg",
+      "system": {
+        "rarity": "rare", "effectType": "grant", "equipped": false,
+        "usage": { "type": "passive", "value": 1, "max": 1 },
+        "description": "<p><strong>Grant.</strong> Passive while equipped. Grants the Examination skill at Level 2 (or +1 Level if already known), and darkvision.</p>"
+      }
+    },
+    {
+      "name": "Lucky Coin",
+      "type": "equipment",
+      "img": "icons/svg/coins.svg",
+      "system": {
+        "rarity": "rare", "effectType": "advantage", "equipped": false,
+        "usage": { "type": "refresh", "value": 1, "max": 1 },
+        "description": "<p><strong>Advantage.</strong> Once per rest. Reroll your entire dice pool and keep the better result.</p>"
+      }
+    },
+    {
+      "name": "Excalibur",
+      "type": "equipment",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "rarity": "legendary", "effectType": "enhancement", "equipped": false,
+        "usage": { "type": "refresh", "value": 3, "max": 3 },
+        "description": "<p><strong>Enhancement.</strong> Passive: your Swordplay pool rolls one die size larger. Three times per rest: add +3 to a Swordplay CLASH total after rolling.</p>"
+      }
+    },
+    {
+      "name": "Gravity Gun",
+      "type": "equipment",
+      "img": "icons/svg/anchor.svg",
+      "system": {
+        "rarity": "legendary", "effectType": "utility", "equipped": false,
+        "usage": { "type": "refresh", "value": 3, "max": 3 },
+        "description": "<p><strong>Utility.</strong> Three times per rest: seize and hurl a massive object or creature — resolve as a Distant attack using Reason, with The Upper Hand.</p>"
+      }
+    }
+  ]
+}

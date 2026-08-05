@@ -1,0 +1,16 @@
+<section class="tab-panel clash-bio" data-tab-panel="bio">
+  <div class="clash-bio-panel">
+    {{#if isCharacter}}
+    <div class="clash-bio-concept">
+      <label>{{clashLoc "CLASH.Header.Concept"}}</label>
+      <p class="clash-concept-display">{{#if system.concept}}{{system.concept}}{{else}}&mdash;{{/if}}</p>
+      <p class="clash-hint">{{clashLoc "CLASH.Bio.ConceptHint"}}</p>
+    </div>
+    {{/if}}
+    <div class="clash-bio-editor">
+      <label>{{clashLoc "CLASH.Bio.Biography"}}</label>
+      {{formInput systemFields.biography value=system.biography name="system.biography" enriched=enrichedBiography
+                  toggled=true editable=editable height=320}}
+    </div>
+  </div>
+</section>

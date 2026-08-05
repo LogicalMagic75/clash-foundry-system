@@ -1,0 +1,176 @@
+{
+  "type": "Item",
+  "documents": [
+    {
+      "name": "Swordplay",
+      "type": "skill",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "level": 2, "attribute": "force", "type": "attack", "range": "adjacent", "source": "mundane", "successes": 0,
+        "description": "<p>Proficiency with swords for melee combat.</p>"
+      }
+    },
+    {
+      "name": "Archery",
+      "type": "skill",
+      "img": "icons/svg/target.svg",
+      "system": {
+        "level": 2, "attribute": "deftness", "type": "attack", "range": "distant", "source": "mundane", "successes": 0,
+        "description": "<p>Skill with bows for ranged attacks.</p>"
+      }
+    },
+    {
+      "name": "Armor",
+      "type": "skill",
+      "img": "icons/svg/shield.svg",
+      "system": {
+        "level": 2, "attribute": "resilience", "type": "defense", "range": "adjacent", "source": "mundane", "successes": 0,
+        "description": "<p>Wearing armor to oppose attacks.</p>"
+      }
+    },
+    {
+      "name": "Blocking",
+      "type": "skill",
+      "img": "icons/svg/shield.svg",
+      "system": {
+        "level": 2, "attribute": "resilience", "type": "defense", "range": "adjacent", "source": "mundane", "successes": 0,
+        "description": "<p>Interposing a shield, weapon, or your own body to withstand attacks.</p>"
+      }
+    },
+    {
+      "name": "Dodging",
+      "type": "skill",
+      "img": "icons/svg/walk.svg",
+      "system": {
+        "level": 2, "attribute": "deftness", "type": "defense", "range": "adjacent", "source": "mundane", "successes": 0,
+        "description": "<p>Evading incoming attacks.</p>"
+      }
+    },
+    {
+      "name": "Sneaking",
+      "type": "skill",
+      "img": "icons/svg/cowled.svg",
+      "system": {
+        "level": 2, "attribute": "deftness", "type": "other", "range": "adjacent", "source": "mundane", "successes": 0,
+        "description": "<p>Moving silently to avoid detection.</p>"
+      }
+    },
+    {
+      "name": "Persuasion",
+      "type": "skill",
+      "img": "icons/svg/silenced.svg",
+      "system": {
+        "level": 2, "attribute": "reason", "type": "other", "range": "adjacent", "source": "mundane", "successes": 0,
+        "description": "<p>Convincing others through dialogue.</p>"
+      }
+    },
+    {
+      "name": "Fireshot",
+      "type": "skill",
+      "img": "icons/svg/fire.svg",
+      "system": {
+        "level": 2, "attribute": "reason", "type": "attack", "range": "distant", "source": "power", "successes": 0,
+        "description": "<p>Casting a fiery bolt at range. Requires an Empower skill such as Wizardry.</p>"
+      }
+    },
+    {
+      "name": "First Aid",
+      "type": "skill",
+      "img": "icons/svg/heal.svg",
+      "system": {
+        "level": 2, "attribute": "reason", "type": "stabilization", "range": "adjacent", "source": "mundane", "successes": 0,
+        "description": "<p>Stabilize an injury so it may heal. Roll against the target's worst unstabilized Injury Die.</p>"
+      }
+    },
+    {
+      "name": "Triage",
+      "type": "skill",
+      "img": "icons/svg/regen.svg",
+      "system": {
+        "level": 2, "attribute": "acuity", "type": "stabilization", "range": "adjacent", "source": "mundane", "successes": 0,
+        "description": "<p>Rapid medical assessment and support under pressure.</p>"
+      }
+    },
+    {
+      "name": "Grit",
+      "type": "skill",
+      "img": "icons/svg/terror.svg",
+      "system": {
+        "level": 2, "attribute": "will", "type": "other", "range": "adjacent", "source": "mundane", "successes": 0,
+        "description": "<p>Resisting fear and panic.</p>"
+      }
+    },
+    {
+      "name": "Examination",
+      "type": "skill",
+      "img": "icons/svg/eye.svg",
+      "system": {
+        "level": 2, "attribute": "acuity", "type": "other", "range": "adjacent", "source": "mundane", "successes": 0,
+        "description": "<p>Noticing hidden details or dangers.</p>"
+      }
+    },
+    {
+      "name": "Intimidation",
+      "type": "skill",
+      "img": "icons/svg/skull.svg",
+      "system": {
+        "level": 2, "attribute": "reason", "type": "other", "range": "adjacent", "source": "mundane", "successes": 0,
+        "description": "<p>Influencing others through fear with words or prowess. May be based on Reason or Force — change the attribute to match your character.</p>"
+      }
+    },
+    {
+      "name": "Lock Picking",
+      "type": "skill",
+      "img": "icons/svg/padlock.svg",
+      "system": {
+        "level": 2, "attribute": "deftness", "type": "other", "range": "adjacent", "source": "mundane", "successes": 0,
+        "description": "<p>Opening locks without keys.</p>"
+      }
+    },
+    {
+      "name": "Wizardry",
+      "type": "skill",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "level": 2, "attribute": "reason", "type": "other", "range": "adjacent", "source": "empower", "successes": 0,
+        "description": "<p>A passive gateway skill that unlocks access to a suite of related Power skills and magical Burns. Automatically grants access to a Power Attack (Adjacent) and Power Attack (Distant), which must be assigned to valid skill slots to be used.</p>"
+      }
+    },
+    {
+      "name": "Reaction",
+      "type": "skill",
+      "img": "icons/svg/lightning.svg",
+      "system": {
+        "level": 2, "attribute": "deftness", "type": "initiative", "range": "adjacent", "source": "mundane", "successes": 0,
+        "description": "<p>Acting quickly when chaos erupts. Used for Initiative rolls at the start of each round.</p>"
+      }
+    },
+    {
+      "name": "Readiness",
+      "type": "skill",
+      "img": "icons/svg/lightning.svg",
+      "system": {
+        "level": 2, "attribute": "acuity", "type": "initiative", "range": "adjacent", "source": "mundane", "successes": 0,
+        "description": "<p>Staying alert so nothing catches you off guard. Used for Initiative rolls at the start of each round.</p>"
+      }
+    },
+    {
+      "name": "Power Attack (Adjacent)",
+      "type": "skill",
+      "img": "icons/svg/explosion.svg",
+      "system": {
+        "level": 2, "attribute": "reason", "type": "attack", "range": "adjacent", "source": "power", "successes": 0,
+        "description": "<p>Strike with your extraordinary power in melee — granted automatically by an Empower skill. Set the attribute to match your Empower skill's base attribute.</p>"
+      }
+    },
+    {
+      "name": "Power Attack (Distant)",
+      "type": "skill",
+      "img": "icons/svg/explosion.svg",
+      "system": {
+        "level": 2, "attribute": "reason", "type": "attack", "range": "distant", "source": "power", "successes": 0,
+        "description": "<p>Hurl your extraordinary power at range — granted automatically by an Empower skill. Set the attribute to match your Empower skill's base attribute.</p>"
+      }
+    }
+  ]
+}

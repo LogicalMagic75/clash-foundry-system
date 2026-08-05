@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="9.446702mm"
+   height="9.2986336mm"
+   viewBox="0 0 9.446702 9.2986336"
+   version="1.1"
+   id="svg1"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1">
+    <rect
+       x="377.95276"
+       y="188.97636"
+       width="24.275494"
+       height="18.21624"
+       id="rect19" />
+    <linearGradient
+       id="swatch1">
+      <stop
+         style="stop-color:#000000;stop-opacity:1;"
+         offset="0"
+         id="stop1" />
+    </linearGradient>
+  </defs>
+  <g
+     id="g24"
+     transform="matrix(2.1453483,0,0,2.0803443,-203.77769,-103.97946)"
+     style="stroke-width:0.236676;stroke-dasharray:none">
+    <path
+       style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:0.236676;stroke-dasharray:none;stroke-opacity:1;paint-order:normal"
+       d="m 97.187502,54.300063 -2.083333,-1.666667 v -0.833332 l 2.083333,-1.666667 2.083334,1.666667 v 0.833332 z"
+       id="path20" />
+    <path
+       style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:0.236676;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
+       d="m 97.187502,52.633396 v 1.666667"
+       id="path21" />
+    <path
+       style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:0.236676;stroke-dasharray:none;stroke-opacity:1;paint-order:normal"
+       d="m 95.104169,52.633396 1.055463,-0.416666 1.02787,0.416666 1.032334,-0.416666 1.051,0.416667"
+       id="path22" />
+    <path
+       style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:0.236676;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
+       d="m 96.159632,52.21673 1.02787,-2.083333"
+       id="path23" />
+    <path
+       style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:0.236676;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
+       d="M 98.219836,52.21673 97.187502,50.133397"
+       id="path24" />
+  </g>
+  <text
+     xml:space="preserve"
+     transform="matrix(0.32933998,0,0,0.26165075,-123.69645,-44.311353)"
+     id="text19"
+     style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:21.3333px;line-height:0px;font-family:Clickuper;-inkscape-font-specification:'Clickuper, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:center;letter-spacing:0px;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect19);display:inline;fill:#000000;fill-opacity:1;stroke:#ffffff;stroke-width:1.51181;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"><tspan
+       x="378.33616"
+       y="194.58886"
+       id="tspan1">10</tspan></text>
+</svg>

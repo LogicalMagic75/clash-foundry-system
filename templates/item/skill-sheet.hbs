@@ -1,0 +1,66 @@
+<div class="clash-item-body">
+  <header class="clash-item-header">
+    <img src="{{item.img}}" data-action="editImage" data-edit="img" alt="{{item.name}}"/>
+    <div class="clash-item-title">
+      <input type="text" name="name" value="{{item.name}}" placeholder="{{clashLoc 'CLASH.Skill.Name'}}"/>
+      <span class="clash-item-subtitle">{{clashLoc "CLASH.Skill.Skill"}} &bull; {{clashLoc "CLASH.Roll.Pool"}}: {{pool}}</span>
+    </div>
+  </header>
+
+  <div class="clash-item-grid">
+    <div class="form-group">
+      <label>{{clashLoc "CLASH.Skill.Level"}}</label>
+      <select name="system.level" data-dtype="Number">
+        {{#each levelOptions}}
+        <option value="{{value}}" {{#if selected}}selected{{/if}}>{{value}}</option>
+        {{/each}}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>{{clashLoc "CLASH.Skill.Attribute"}}</label>
+      <select name="system.attribute">
+        {{#each attributeOptions}}
+        <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+        {{/each}}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>{{clashLoc "CLASH.Skill.Type"}}</label>
+      <select name="system.type">
+        {{#each typeOptions}}
+        <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+        {{/each}}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>{{clashLoc "CLASH.Skill.Range"}}</label>
+      <select name="system.range">
+        {{#each rangeOptions}}
+        <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+        {{/each}}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>{{clashLoc "CLASH.Skill.Source"}}</label>
+      <select name="system.source">
+        {{#each sourceOptions}}
+        <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+        {{/each}}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>{{clashLoc "CLASH.Advancement.Successes"}}</label>
+      <input type="number" name="system.successes" value="{{system.successes}}" min="0" step="1"/>
+    </div>
+  </div>
+
+  {{#if (clashEq system.source "empower")}}
+  <p class="clash-hint">{{clashLoc "CLASH.SkillSource.empowerHint"}}</p>
+  {{/if}}
+
+  <div class="clash-item-description">
+    <label>{{clashLoc "CLASH.Description"}}</label>
+    {{formInput systemFields.description value=system.description name="system.description"
+                enriched=enrichedDescription toggled=true editable=editable height=180}}
+  </div>
+</div>

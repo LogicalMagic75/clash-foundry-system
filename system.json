@@ -1,55 +1,116 @@
 {
   "id": "clash-system",
-  "title": "CLASH System",
-  "version": "0.2.2",
+  "title": "CLASH — The Opposed-Roll RPG",
+  "description": "The official Foundry VTT system for CLASH: The Opposed-Roll, Skill-Based RPG System. Automated opposed CLASH rolls, Burns, injuries, and per-round initiative.",
+  "version": "1.0.0",
   "compatibility": {
-    "minimum": "12",
-    "verified": "13",
-    "maximum": "14"
+    "minimum": "13",
+    "verified": "13"
   },
-  "description": "Fully-featured Foundry VTT system for the CLASH TTRPG with complete rules implementation, automatic modifier calculation, injury progression, resource management, Group CLASH, advancement system, and robust architecture.",
   "authors": [
     {
-      "name": "Jason & ChatGPT"
+      "name": "Jason Hitsman",
+      "email": "clashoprpg@gmail.com"
     }
   ],
   "esmodules": [
-    "scripts/system.js"
+    "module/clash.mjs"
   ],
   "styles": [
     "styles/clash.css"
   ],
-  "packs": [
+  "languages": [
     {
-      "name": "example-skills",
-      "label": "Example Skills",
-      "path": "packs/example-skills",
-      "type": "Item",
-      "system": "clash-system"
-    },
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "media": [
     {
-      "name": "example-techniques",
-      "label": "Example Techniques",
-      "path": "packs/example-techniques",
-      "type": "Item",
-      "system": "clash-system"
+      "type": "setup",
+      "url": "systems/clash-system/assets/CLASH_Logo.svg",
+      "thumbnail": "systems/clash-system/assets/CLASH_Logo.svg"
     }
   ],
   "documentTypes": {
     "Actor": {
-      "character": {},
-      "npc": {}
+      "character": {
+        "htmlFields": ["biography", "notes"]
+      },
+      "npc": {
+        "htmlFields": ["biography", "notes"]
+      }
     },
     "Item": {
-      "skill": {},
-      "technique": {}
+      "skill": {
+        "htmlFields": ["description"]
+      },
+      "equipment": {
+        "htmlFields": ["description"]
+      }
     }
   },
-  "initiative": "1d20",
+  "packs": [
+    {
+      "name": "skills",
+      "label": "CLASH Example Skills",
+      "path": "packs/skills",
+      "type": "Item",
+      "system": "clash-system",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "equipment",
+      "label": "CLASH Example Items",
+      "path": "packs/equipment",
+      "type": "Item",
+      "system": "clash-system",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "characters",
+      "label": "CLASH Starting Characters",
+      "path": "packs/characters",
+      "type": "Actor",
+      "system": "clash-system",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "rules",
+      "label": "CLASH Core Rules",
+      "path": "packs/rules",
+      "type": "JournalEntry",
+      "system": "clash-system",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "CLASH",
+      "sorting": "m",
+      "packs": ["skills", "equipment", "characters", "rules"]
+    }
+  ],
   "grid": {
     "distance": 5,
     "units": "ft"
   },
-  "primaryTokenAttribute": "resources.injuryPenalty",
-  "secondaryTokenAttribute": "resources.exhaustionPoints"
+  "primaryTokenAttribute": "burn",
+  "socket": false,
+  "url": "",
+  "manifest": "",
+  "download": ""
 }

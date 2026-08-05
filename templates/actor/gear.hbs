@@ -1,0 +1,74 @@
+<section class="tab-panel clash-gear" data-tab-panel="gear">
+  <div class="clash-gear-panel">
+    <header class="clash-section-header">
+      <h2><i class="fa-solid fa-shield"></i> {{clashLoc "CLASH.Equipment.Equipped"}}</h2>
+      <span class="clash-equip-count">{{equippedCount}}/{{maxEquipped}}</span>
+    </header>
+    {{#if equipped.length}}
+    <ul class="clash-item-list">
+      {{#each equipped as |item|}}
+      <li data-item-id="{{item.id}}" data-drag="true" draggable="true" class="equipped {{#if item.system.depleted}}depleted{{/if}}">
+        <img class="item-img" src="{{item.img}}" alt=""/>
+        <a class="item-name" data-action="useItem" title="{{clashLoc 'CLASH.Equipment.UseHint'}}">{{item.name}}</a>
+        <span class="item-tags">
+          <span class="tag rarity-{{item.system.rarity}}">{{clashLoc (lookup @root.config.rarities item.system.rarity)}}</span>
+          <span class="tag">{{clashLoc (lookup @root.config.effectTypes item.system.effectType)}}</span>
+        </span>
+        {{#if item.system.hasUses}}
+        <span class="item-uses" title="{{clashLoc 'CLASH.Equipment.Uses'}}">{{item.system.usage.value}}/{{item.system.usage.max}}</span>
+        {{else}}
+        <span class="item-uses passive">{{clashLoc "CLASH.UsageType.passive"}}</span>
+        {{/if}}
+        {{#if @root.editable}}
+        <span class="item-controls">
+          <a data-action="toggleEquip" title="{{clashLoc 'CLASH.Equipment.Unequip'}}"><i class="fa-solid fa-circle-check"></i></a>
+          <a data-action="editItem" title="{{clashLoc 'CLASH.Edit'}}"><i class="fa-solid fa-pen-to-square"></i></a>
+          <a data-action="deleteItem" title="{{clashLoc 'CLASH.Delete'}}"><i class="fa-solid fa-trash"></i></a>
+        </span>
+        {{/if}}
+      </li>
+      {{/each}}
+    </ul>
+    {{else}}
+    <p class="clash-empty">{{clashLoc "CLASH.Equipment.NoneEquipped"}}</p>
+    {{/if}}
+    <p class="clash-hint">{{clashLoc "CLASH.Equipment.LoadoutHint"}}</p>
+  </div>
+
+  <div class="clash-gear-panel">
+    <header class="clash-section-header">
+      <h2><i class="fa-solid fa-suitcase"></i> {{clashLoc "CLASH.Equipment.Inventory"}}</h2>
+      {{#if editable}}
+      <button type="button" data-action="createEquipment"><i class="fa-solid fa-plus"></i> {{clashLoc "CLASH.Equipment.Add"}}</button>
+      {{/if}}
+    </header>
+    {{#if inventory.length}}
+    <ul class="clash-item-list">
+      {{#each inventory as |item|}}
+      <li data-item-id="{{item.id}}" data-drag="true" draggable="true" class="{{#if item.system.depleted}}depleted{{/if}}">
+        <img class="item-img" src="{{item.img}}" alt=""/>
+        <a class="item-name" data-action="useItem" title="{{clashLoc 'CLASH.Equipment.UseHint'}}">{{item.name}}</a>
+        <span class="item-tags">
+          <span class="tag rarity-{{item.system.rarity}}">{{clashLoc (lookup @root.config.rarities item.system.rarity)}}</span>
+          <span class="tag">{{clashLoc (lookup @root.config.effectTypes item.system.effectType)}}</span>
+        </span>
+        {{#if item.system.hasUses}}
+        <span class="item-uses" title="{{clashLoc 'CLASH.Equipment.Uses'}}">{{item.system.usage.value}}/{{item.system.usage.max}}</span>
+        {{else}}
+        <span class="item-uses passive">{{clashLoc "CLASH.UsageType.passive"}}</span>
+        {{/if}}
+        {{#if @root.editable}}
+        <span class="item-controls">
+          <a data-action="toggleEquip" title="{{clashLoc 'CLASH.Equipment.Equip'}}"><i class="fa-regular fa-circle"></i></a>
+          <a data-action="editItem" title="{{clashLoc 'CLASH.Edit'}}"><i class="fa-solid fa-pen-to-square"></i></a>
+          <a data-action="deleteItem" title="{{clashLoc 'CLASH.Delete'}}"><i class="fa-solid fa-trash"></i></a>
+        </span>
+        {{/if}}
+      </li>
+      {{/each}}
+    </ul>
+    {{else}}
+    <p class="clash-empty">{{clashLoc "CLASH.Equipment.NoneCarried"}}</p>
+    {{/if}}
+  </div>
+</section>

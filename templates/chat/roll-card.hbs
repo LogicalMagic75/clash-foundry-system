@@ -1,0 +1,23 @@
+<div class="clash-card clash-roll-card">
+  <header class="clash-card-header">
+    <img src="{{img}}" alt=""/>
+    <div class="clash-card-title">
+      <h3>{{#if skillName}}{{skillName}}{{else}}{{clashLoc "CLASH.Roll.UntrainedRoll"}}{{/if}}</h3>
+      <span class="clash-card-subtitle">
+        {{attributeLabel}}{{#if untrained}} &bull; {{clashLoc "CLASH.Roll.Untrained"}}{{/if}}{{#if upperHand}} &bull; {{clashLoc "CLASH.Roll.UpperHand"}}{{/if}}
+      </span>
+    </div>
+  </header>
+  {{#if hasBurns}}{{> "systems/clash-system/templates/chat/burn-tags.hbs" burns=burns}}{{/if}}
+  {{{rollHTML}}}
+  {{#if untrained}}
+  <p class="clash-hint">{{clashLoc "CLASH.Roll.UntrainedLearn"}}</p>
+  {{/if}}
+  {{#if canMarkSuccess}}
+  <div class="clash-card-buttons">
+    <button type="button" data-clash-action="mark-success">
+      <i class="fa-solid fa-circle-check"></i> {{clashLoc "CLASH.Chat.MarkSuccess"}}
+    </button>
+  </div>
+  {{/if}}
+</div>

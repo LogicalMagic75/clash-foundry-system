@@ -1,114 +1,72 @@
-# CLASH System (Foundry VTT)
+# CLASH — The Opposed-Roll RPG for Foundry VTT
 
-**Version 0.2.1** - Production Ready
+The official Foundry VTT system for **CLASH: The Opposed-Roll, Skill-Based RPG System** (v1 RELEASE rules). Built for Foundry VTT **v13** on the modern application framework (TypeDataModels, ApplicationV2, DialogV2) with full automation of the CLASH engine.
 
-A fully-featured Foundry VTT system for the CLASH TTRPG with robust architecture, complete rules implementation, and all core mechanics functional. All critical bugs fixed, all CLASH rules implemented, and ready for production use.
+## Features
 
-## 🎯 Core Features
+### The CLASH Engine
+- **One-click skill rolls** with a full roll dialog: The Upper Hand, situational modifiers, extra dice, and injury penalties applied automatically.
+- **Opposed CLASHes**: target a token and roll — the defender (player or GM) answers from the chat card, ties auto-reroll, and the result card shows both totals, the winner, damage, and severity.
+- **One-click Apply Injury** for the GM: creates the correct severity injury and un-stabilizes existing wounds, with automatic death detection at −6.
+- **Treatment**: roll a Stabilization skill at an injured target and the system resolves it against their worst unstabilized Injury Die.
 
-### Character System
-- **Six Attributes:** Force, Resilience, Deftness, Reason, Will, Acuity (d4–d20 die sizes)
-- **Skills:** Levels 2-6 with attribute-based dice pools
-- **Techniques:** Passive (always on), Trade-off (bonus + drawback), Exhaustive (costs exhaustion)
-- **Skill Slots:** Attribute-based limits (d4→4 slots, +1 per die size up to d20→9 slots)
-- **Advancement:** Success-based skill leveling and attribute progression
+### Burns, Gambits & Shine
+- **Burn Charges** (6 max) tracked as clickable pips in the sheet header.
+- Roll-dialog Burns: **Potency** (+1 die/charge), **Scale**, **Reach**, and **Duration**, with live cost preview and automatic charge deduction.
+- **Gambit** flow when the cost exceeds your charges — declare a Trade-Off and burn anyway.
+- **Restoration** burn healing (2 charges per injury level) from the Status tab.
+- **Shine**: once-per-session automatic success, one click to declare, one to reset.
 
-### Combat System  
-- **Automatic CLASH Resolution:** Simultaneous opposed rolls with tie handling
-- **Smart Defense Prompts:** Automatically sent to correct player or GM
-- **Dynamic Modifiers:** Technique bonuses, penalties, Upper Hand all calculated automatically
-- **Injury System:** Automatic severity calculation and application based on damage
-- **Incapacitation:** Enforced at -6 penalty - characters cannot act until healed
-- **Multi-Target Attacks:** Full support for area effect abilities
+### Rests & Recovery
+- **Break**: restores all Burn Charges and refreshes per-rest items.
+- **Core Rest**: everything a Break does, plus injury progression — stabilized injuries improve, unstabilized injuries worsen — with a full chat summary.
 
-### Resource Management
-- **SHINE:** One auto-success per session per actor
-- **Exhaustion:** Max 12 points, -1 penalty per 3 points
-- **Shake It Off:** Ignore exhaustion penalties for 1-2 rounds (uses Active Effects)
-- **BREAK:** Reduce exhaustion by half (min 3), cooldown enforced
-- **CORE REST:** Reset exhaustion, heal stabilized injuries, worsen failed stabilization
+### Combat
+- Initiative uses each combatant's **Initiative skill pool** (or untrained Deftness), minus injury penalties.
+- **Automatic re-roll at the start of every round**, GM-client-only (no duplicate rolls).
+- Tie-breaking sorts player characters ahead of NPCs.
 
-### Advanced Features
-- **Group CLASH:** Full implementation with support rolls, cutoff calculation, complications
-- **Environmental CLASH:** Opposition builder for non-combat challenges
-- **Dynamic Initiative:** Per-round rolling using custom initiative skills
-- **Untrained Rolls:** Roll 1d[attribute], learn skill on success
-- **Active Effects:** Technique durations tracked in combat tracker
+### Sheets
+- **Character sheet** (Main / Status / Gear / Advancement / Bio): attribute blocks with die-step selectors and skill-slot tracking, click-to-roll skills, injury management with the corrected severity table (Lethal = N/A), a three-slot active-item loadout, advancement success marks, and Breakthrough rolls.
+- **NPC sheet**: the same engine with Power Level / Build Point budgeting.
+- Dedicated **skill** and **equipment** item sheets.
 
-### GM Tools
-- Party-wide rest management
-- Environmental challenge presets
-- Manual injury/exhaustion adjustment
-- Initiative management and reroll
-- Item creation helpers
-- Compendium packs with examples
-- **Automatic Folder Organization:** Skills and Techniques folders auto-created on first launch
+### Content
+Four compendium packs ship with the system:
+- **CLASH Example Skills** — Appendix B skills, including Empower gateways and Power Attacks.
+- **CLASH Example Items** — Appendix C items across all rarities and effect types.
+- **CLASH Starting Characters** — ten ready-to-play archetypes with full skill loadouts.
+- **CLASH Core Rules** — the chaptered rules journal, plus a "Playing CLASH in Foundry" guide.
 
-## Install
-1. Copy this folder to `Data/systems/clash-system` (or install the ZIP).
-2. Create/Launch a world and choose **CLASH System**.
-3. The system will automatically create organized folders for Skills and Techniques on first launch.
+## Installation
 
-## Automatic Folder Organization
+Copy this folder to your Foundry data directory under `Data/systems/clash-system`, then create a world using the **CLASH** system. Requires Foundry VTT v13+.
 
-When you create a new world with the CLASH System, the following folder structure is **automatically created** in your Items Directory:
+## Development
 
-```
-📁 Skills (blue)
-  ├── 📁 Attack (red)
-  ├── 📁 Defense (light blue)
-  ├── 📁 Healing (green)
-  ├── 📁 Stabilization (yellow)
-  └── 📁 Other (gray)
+Plain ES modules — no bundler. The only build step is compendium compilation:
 
-📁 Techniques (purple)
-  ├── 📁 Passive (purple)
-  ├── 📁 Trade-off (purple)
-  └── 📁 Exhaustive (purple)
+```bash
+npm install
+npm run build:packs   # compiles packs-src/*.json into packs/ (LevelDB)
 ```
 
-This happens automatically the first time a GM logs into a new world. The folders are color-coded for easy identification and provide a clean, organized structure for managing your Skills and Techniques.
+Project layout:
 
-**Auto-Organization:** When you create a new skill or technique in the **Items Directory**, it's automatically placed in the correct folder based on its category:
-- **Skills** are sorted by their `category` field (attack, defense, healing, stabilization, other) and name
-- **Techniques** are sorted by their `techniqueType` field (passive, tradeoff, exhaustive)
-- Existing items are also organized when the folders are first created
+```
+module/
+  clash.mjs          Entry point: registration, hooks, helpers
+  config.mjs         CLASH constants (die ladder, injury table, burns...)
+  chat.mjs           Chat card button wiring
+  data/              TypeDataModels (character, npc, skill, equipment)
+  documents/         ClashActor, ClashItem, ClashCombat(ant)
+  apps/              ApplicationV2 sheets + the CLASH roll engine
+templates/           Handlebars templates (actor, item, chat, dialog)
+packs-src/           Compendium source JSON (edit these, then rebuild)
+packs/               Compiled LevelDB packs (generated)
+scripts/             build-packs.mjs
+```
 
-**Important:** There are two ways to create skills/techniques:
-1. **Items Directory** (recommended): Creates world items that appear in folders and can be shared
-2. **Character Sheet**: Creates owned items that belong only to that character (don't appear in folders)
+## License
 
-To get items in folders, create them in the Items Directory, then drag them to character sheets as needed.
-
-## Usage Notes
-- **Combat**: Click attack skills on character sheet → System automatically prompts defender → Both roll → Results shown with injuries/successes
-- **Environmental CLASH**: Player clicks "Other" type skill → System posts player info to chat → GM sets opposition → CLASH resolves
-- **Group CLASH**: Toggle Group CLASH mode → Click skill → Other players get support prompts → GM sets opposition → All roll together
-- **Untrained Rolls**: 1d[attribute] with optional Upper Hand
-- **SHINE**: One per session per actor; marks SHINE spent and posts to chat
-- **Shake It Off**: Ignore exhaustion penalties for 1-2 rounds (Resilience CLASH vs exhaustion die)
-- **Injuries**: Applied automatically when losing combat; GM finalizes with description; treatment system included
-- **Global Penalty** = `injuryPenalty + floor(exhaustionPoints/3)` unless temporarily ignored via Shake It Off
-- **Injury Threshold**: When penalty reaches 6+, character is incapacitated/dying per rules
-
-## Documentation
-
-### For Players & GMs
-- **PLAYER_GUIDE.md** - Complete guide for players
-- **GM_GUIDE.md** - Complete guide for Game Masters
-- **GM_MACROS.md** - All GM commands and macros
-- **CHANGELOG.md** - Complete version history and changes
-
-### For Developers
-- **SYSTEM_ARCHITECTURE.md** - System architecture overview
-- **IMPLEMENTATION_SUMMARY.md** - Technical implementation details
-- **PROGRESS_SYSTEM_SUMMARY.md** - Advancement system documentation
-- **COMPREHENSIVE_CODE_REVIEW.md** - Code analysis and review
-- **DEFENSE_TESTING_CHECKLIST.md** - Testing scenarios
-
-### Quick GM Commands
-- Party rest management: `game.clash.partyBreak()`, `game.clash.partyCoreRest()`
-- Environmental CLASH: `game.clash.environmentalClash()`
-- Manual injury/exhaustion: `game.clash.manageInjuries()`, `game.clash.manageExhaustion()`
-- Initiative management: `game.clash.rerollInitiative()`
-- Item creation: `game.clash.createSkillDialog(actor)`, `game.clash.createTechniqueDialog(actor)`
+CLASH rules and content © Jason Hitsman. System code provided for use with Foundry Virtual Tabletop.

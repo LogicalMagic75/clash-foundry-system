@@ -1,0 +1,70 @@
+<section class="tab-panel clash-main" data-tab-panel="main">
+  <div class="clash-attribute-grid">
+    {{#each attributes as |attr|}}
+    <div class="clash-attribute-block" data-attribute="{{attr.key}}">
+      <header class="clash-attribute-header">
+        <a class="clash-attribute-name" data-action="rollUntrained"
+           title="{{clashLoc 'CLASH.Roll.UntrainedHint'}}">{{attr.label}}</a>
+        <span class="clash-attribute-rank">{{attr.rank}}</span>
+        <div class="clash-die-select">
+          {{#each attr.dieOptions}}
+          <button type="button" class="die-btn {{#if selected}}selected{{/if}}" data-action="setDie"
+                  data-die="{{value}}" title="{{value}}">{{number}}</button>
+          {{/each}}
+        </div>
+        <span class="clash-slots {{#if attr.overSlots}}over{{/if}}"
+              title="{{clashLoc 'CLASH.Skill.SlotsHint'}}">{{attr.slots.used}}/{{attr.slots.max}}</span>
+      </header>
+
+      <ul class="clash-skill-list">
+        {{#each attr.skills as |skill|}}
+        <li data-item-id="{{skill.id}}" data-drag="true" draggable="true"
+            class="{{#unless skill.system.isRollable}}empower{{/unless}}">
+          {{#if skill.system.isRollable}}
+          <a class="skill-name" data-action="rollSkill" title="{{clashLoc 'CLASH.Roll.SkillHint'}}">
+            <i class="fa-solid fa-dice"></i> {{skill.name}}
+          </a>
+          {{else}}
+          <span class="skill-name" title="{{clashLoc 'CLASH.SkillSource.empowerHint'}}">
+            <i class="fa-solid fa-key"></i> {{skill.name}}
+          </span>
+          {{/if}}
+
+          <select class="skill-level" data-item-property="system.level" data-dtype="Number"
+                  title="{{clashLoc 'CLASH.Skill.Level'}}" {{#unless @root.editable}}disabled{{/unless}}>
+            {{#each @root.config.skillLevels as |lvl|}}
+            <option value="{{lvl}}" {{#if (clashEq lvl skill.system.level)}}selected{{/if}}>{{lvl}}</option>
+            {{/each}}
+          </select>
+
+          <span class="skill-pool">{{skill.system.pool}}</span>
+
+          <span class="skill-tags">
+            {{#if (clashEq skill.system.type "attack")}}<i class="fa-solid fa-hand-fist" title="{{clashLoc 'CLASH.SkillType.attack'}}"></i>{{/if}}
+            {{#if (clashEq skill.system.type "defense")}}<i class="fa-solid fa-shield-halved" title="{{clashLoc 'CLASH.SkillType.defense'}}"></i>{{/if}}
+            {{#if (clashEq skill.system.type "initiative")}}<i class="fa-solid fa-bolt" title="{{clashLoc 'CLASH.SkillType.initiative'}}"></i>{{/if}}
+            {{#if (clashEq skill.system.type "stabilization")}}<i class="fa-solid fa-kit-medical" title="{{clashLoc 'CLASH.SkillType.stabilization'}}"></i>{{/if}}
+            {{#if (clashEq skill.system.range "distant")}}<i class="fa-solid fa-crosshairs" title="{{clashLoc 'CLASH.SkillRange.distant'}}"></i>{{/if}}
+            {{#if (clashEq skill.system.source "power")}}<i class="fa-solid fa-wand-sparkles" title="{{clashLoc 'CLASH.SkillSource.power'}}"></i>{{/if}}
+            {{#if (clashEq skill.system.source "empower")}}<i class="fa-solid fa-key" title="{{clashLoc 'CLASH.SkillSource.empower'}}"></i>{{/if}}
+          </span>
+
+          {{#if @root.editable}}
+          <span class="skill-controls">
+            <a data-action="editItem" title="{{clashLoc 'CLASH.Edit'}}"><i class="fa-solid fa-pen-to-square"></i></a>
+            <a data-action="deleteItem" title="{{clashLoc 'CLASH.Delete'}}"><i class="fa-solid fa-trash"></i></a>
+          </span>
+          {{/if}}
+        </li>
+        {{/each}}
+      </ul>
+
+      {{#if @root.editable}}
+      <button type="button" class="clash-add-skill" data-action="createSkill" data-attribute="{{attr.key}}">
+        <i class="fa-solid fa-plus"></i> {{clashLoc "CLASH.Skill.Add"}}
+      </button>
+      {{/if}}
+    </div>
+    {{/each}}
+  </div>
+</section>

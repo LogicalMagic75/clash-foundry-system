@@ -1,0 +1,325 @@
+{
+  "TYPES": {
+    "Actor": {
+      "character": "Character",
+      "npc": "NPC"
+    },
+    "Item": {
+      "skill": "Skill",
+      "equipment": "Equipment"
+    }
+  },
+  "CLASH": {
+    "Cancel": "Cancel",
+    "Delete": "Delete",
+    "Edit": "Edit",
+    "Description": "Description",
+    "ConfirmDelete": "Are you sure you want to delete \"{name}\"?",
+    "VS": "vs",
+    "GM": "Game Master",
+    "NA": "N/A",
+    "Unknown": "Unknown",
+    "Rounds": "rounds",
+
+    "Sheet": {
+      "Character": "CLASH Character Sheet",
+      "NPC": "CLASH NPC Sheet",
+      "Skill": "CLASH Skill",
+      "Equipment": "CLASH Equipment"
+    },
+
+    "Tabs": {
+      "main": "Main",
+      "status": "Status",
+      "gear": "Gear",
+      "advancement": "Advancement",
+      "bio": "Bio"
+    },
+
+    "Header": {
+      "Name": "Name",
+      "Concept": "Concept",
+      "ConceptPlaceholder": "I am a(n) [Adjective] [Species] [Noun] who [Enriching Detail]...",
+      "Tagline": "The Opposed-Roll, Skill-Based RPG System"
+    },
+
+    "Attribute": {
+      "force": "Force",
+      "resilience": "Resilience",
+      "deftness": "Deftness",
+      "reason": "Reason",
+      "will": "Will",
+      "acuity": "Acuity"
+    },
+
+    "DieRank": {
+      "d4": "Feeble",
+      "d6": "Average",
+      "d8": "Capable",
+      "d10": "Exceptional",
+      "d12": "Heroic",
+      "d20": "Superhuman"
+    },
+
+    "Skill": {
+      "Skill": "Skill",
+      "Name": "Skill Name",
+      "New": "New Skill",
+      "Add": "Add Skill",
+      "None": "No skills yet.",
+      "Level": "Level",
+      "Attribute": "Attribute",
+      "Type": "Type",
+      "Range": "Range",
+      "Source": "Source",
+      "SlotsHint": "Skill slots used / available for this attribute (4 at d4, +1 per die step, max 9)"
+    },
+
+    "SkillType": {
+      "attack": "Attack",
+      "defense": "Defense",
+      "initiative": "Initiative",
+      "stabilization": "Stabilization",
+      "other": "Other"
+    },
+
+    "SkillRange": {
+      "adjacent": "Adjacent (Melee)",
+      "distant": "Distant (Ranged)"
+    },
+
+    "SkillSource": {
+      "mundane": "Mundane",
+      "power": "Power",
+      "empower": "Empower",
+      "empowerHint": "Empower skills are passive gateways: they grant access to Power skills (including a Power Attack Adjacent and Distant) and are not rolled directly."
+    },
+
+    "Roll": {
+      "Title": "CLASH Roll",
+      "DefenseTitle": "Defense Roll",
+      "DefendAgainst": "Defend against: {name}",
+      "RollButton": "Roll",
+      "Pool": "Dice Pool",
+      "UpperHand": "The Upper Hand (+1 die)",
+      "Situational": "Situational modifier",
+      "ExtraDice": "Extra dice",
+      "DefenseSkill": "Defense skill",
+      "UntrainedOption": "Untrained (roll one attribute die)",
+      "UntrainedAttribute": "Untrained attribute",
+      "Untrained": "Untrained",
+      "UntrainedRoll": "Untrained Roll",
+      "UntrainedLabel": "Untrained {attribute}",
+      "UntrainedRule": "Untrained actions roll a single die of the chosen attribute.",
+      "UntrainedLearn": "If this untrained action succeeds, the character learns the associated skill at Level 2.",
+      "UntrainedHint": "Roll this attribute untrained (1 die)",
+      "SkillHint": "Roll this skill (target a token first for an opposed CLASH)"
+    },
+
+    "Burn": {
+      "Burns": "Burns",
+      "Charges": "Burn Charges",
+      "Available": "available",
+      "Cost": "Cost",
+      "Hint": "Burn Charges fuel extraordinary feats. Recover them all on a Break or Core Rest.",
+      "PipHint": "Click to set your remaining Burn Charges",
+      "potency": "Potency",
+      "PotencyHint": "+1 die to your pool per charge spent",
+      "scale": "Scale",
+      "ScaleHint": "Affect up to 4 targets per charge spent",
+      "ScaleTargets": "up to",
+      "reach": "Reach",
+      "ReachHint": "Use an Adjacent skill on a Distant target, or reach outside the scene (1 charge)",
+      "duration": "Duration",
+      "DurationHint": "The effect persists 1 round per charge spent",
+      "restoration": "Restoration",
+      "RestorationHint": "Instantly heal 1 injury level per 2 Burn Charges (requires a Power skill)",
+      "RestorationLevels": "Injury levels to heal (2 charges each)",
+      "RestoreButton": "Restore",
+      "Gambit": "Gambit (burn without charges)",
+      "GambitHint": "Perform the Burn without spending charges by accepting a GM-devised Trade-Off",
+      "Tradeoff": "Trade-Off",
+      "TradeoffPlaceholder": "e.g. Leaves an Opening, All or Nothing, Past the Point..."
+    },
+
+    "Shine": {
+      "Title": "Shine",
+      "Hint": "Declare your Shine: automatically succeed in one CLASH this session",
+      "Confirm": "Use your Shine? You automatically succeed in this CLASH — describe how your character makes it happen!",
+      "Used": "Shine Used",
+      "UsedHint": "Shine has been used this session. Click to reset (new session).",
+      "Reset": "Reset Shine",
+      "ResetConfirm": "Reset this character's Shine for a new session?"
+    },
+
+    "Injury": {
+      "Injury": "Injury",
+      "Injuries": "Injuries",
+      "Add": "Add Injury",
+      "None": "No injuries. Stay sharp out there.",
+      "TotalPenalty": "Total Penalty",
+      "Severity": "Severity",
+      "Penalty": "Penalty",
+      "Damage": "Damage",
+      "Die": "Injury Die",
+      "DieHint": "The die this injury rolls against Treatment",
+      "Stabilized": "Stabilized",
+      "StabilizedHint": "Stabilized injuries improve by one level each Core Rest. Unstabilized injuries worsen instead.",
+      "DescriptionPlaceholder": "How did it happen?",
+      "PenaltyHint": "Cumulative injury penalty, subtracted from every roll",
+      "TableTitle": "Injury Severity Table",
+      "minor": "Minor",
+      "moderate": "Moderate",
+      "serious": "Serious",
+      "severe": "Severe",
+      "critical": "Critical",
+      "lethal": "Lethal",
+      "DeadBanner": "Cumulative penalty has reached 6 — this character dies.",
+      "DeathRule": "Characters die when their cumulative injury penalty reaches 6 or higher.",
+      "RestRule": "Each Core Rest: stabilized injuries improve one level; unstabilized injuries worsen one level.",
+      "TreatmentHint": "Treatment: target this actor with a token selected, then roll a Stabilization skill — the CLASH engine resolves it against the worst unstabilized Injury Die automatically."
+    },
+
+    "Treatment": {
+      "Title": "Treatment",
+      "Untrained": "Untrained Treatment",
+      "Success": "Treatment succeeds — all injuries are stabilized.",
+      "Failure": "Treatment fails — the injuries remain unstabilized.",
+      "Applied": "Stabilization has been applied.",
+      "ApplyButton": "Apply Stabilization"
+    },
+
+    "Rest": {
+      "Break": "Break",
+      "BreakHint": "A short rest (~1 hour): recover all Burn Charges",
+      "BreakConfirm": "Take a Break? All Burn Charges are recovered and per-rest items refresh.",
+      "CoreRest": "Core Rest",
+      "CoreRestHint": "A full rest cycle: recover Burn Charges and progress injuries",
+      "CoreRestConfirm": "Take a Core Rest? Burn Charges recover, per-rest items refresh, stabilized injuries improve one level, and unstabilized injuries worsen one level."
+    },
+
+    "Equipment": {
+      "Equipment": "Equipment",
+      "Name": "Item Name",
+      "New": "New Item",
+      "Add": "Add Item",
+      "Equipped": "Active Items",
+      "EquippedLabel": "Equipped",
+      "Inventory": "Inventory",
+      "NoneEquipped": "No active items equipped.",
+      "NoneCarried": "Nothing in the inventory.",
+      "Rarity": "Rarity",
+      "EffectType": "Effect Type",
+      "Usage": "Usage",
+      "Uses": "Uses",
+      "Equip": "Equip",
+      "Unequip": "Unequip",
+      "UseHint": "Use this item and post it to chat",
+      "LoadoutHint": "Only three active items may be equipped. Loadouts can change after a Break or Core Rest."
+    },
+
+    "Rarity": {
+      "common": "Common",
+      "rare": "Rare",
+      "legendary": "Legendary"
+    },
+
+    "EffectType": {
+      "bonus": "Bonus",
+      "enhancement": "Enhancement",
+      "advantage": "Advantage",
+      "empowerment": "Empowerment",
+      "grant": "Grant",
+      "recovery": "Recovery",
+      "protection": "Protection",
+      "utility": "Utility"
+    },
+
+    "UsageType": {
+      "passive": "Passive",
+      "refresh": "Refresh (per rest)",
+      "charges": "Charges (finite)"
+    },
+
+    "Advancement": {
+      "Title": "Advancement",
+      "Hint": "Mark a success whenever a skill wins a meaningful CLASH. At the end of a session, attempt a Breakthrough with any skill that has at least one success.",
+      "Successes": "Successes",
+      "AddSuccess": "Mark a success",
+      "RemoveSuccess": "Remove a success",
+      "Breakthrough": "Breakthrough",
+      "BreakthroughHint": "Roll this skill's pool against a matching GM pool. Requires at least one marked success.",
+      "ConfirmBody": "Attempt a Breakthrough with {skill}? Your {pool} pool will be rolled against a matching GM pool. Ties reroll.",
+      "SuccessBody": "{name} achieves a Breakthrough with {skill}! Seek out training to claim one of the advancements below.",
+      "FailureBody": "{name} fails to achieve a Breakthrough with {skill}. The successes remain for a future attempt.",
+      "TrainingTitle": "After a Breakthrough (requires training)",
+      "OptionAttribute": "Increase the linked attribute's die size by one step.",
+      "OptionLevel": "Increase the Breakthrough skill's level by one.",
+      "OptionNewSkill": "Learn a new skill of the same attribute (requires an open slot).",
+      "Notes": "Training Notes"
+    },
+
+    "NPC": {
+      "PowerLevel": "Power Level",
+      "Points": "Build Points"
+    },
+
+    "PowerLevel": {
+      "feeble": "Feeble",
+      "average": "Average",
+      "capable": "Capable",
+      "exceptional": "Exceptional",
+      "heroic": "Heroic",
+      "pinnacle": "Pinnacle"
+    },
+
+    "Bio": {
+      "Biography": "Biography",
+      "ConceptHint": "Edit the concept in the sheet header. Template: \"I am a(n) [Adjective] [Species] [Noun] who [Enriching Detail].\""
+    },
+
+    "Chat": {
+      "Targeting": "Targeting",
+      "RollDefense": "Roll Defense",
+      "AwaitingDefense": "Waiting for the defender to roll...",
+      "ClashResult": "CLASH Result",
+      "WinsClash": "wins the CLASH!",
+      "Damage": "Damage",
+      "ApplyInjury": "Apply Injury",
+      "Applied": "Applied",
+      "Resolved": "Resolved",
+      "TieRerolled": "Tie! Both pools were rerolled",
+      "MarkSuccess": "Mark Success",
+      "MarkSuccessWinner": "Mark Success (winner's skill)",
+      "SuccessMarked": "Success Marked",
+      "SuccessMarkedFor": "Marked a success for {skill} (total: {count})",
+      "DeathTitle": "{name} falls!",
+      "DeathBody": "Cumulative injury penalty has reached {total} — death occurs at 6 or higher.",
+      "Restoration": "{name} instantly heals {levels} injury level(s) for {cost} Burn Charges.",
+      "BreakBody": "{name} takes a Break: all Burn Charges recovered and per-rest items refreshed.",
+      "CoreRestBody": "{name} completes a Core Rest: Burn Charges recovered, items refreshed.",
+      "InjuryHealed": "{label}: fully healed!",
+      "InjuryImproved": "{label}: improved to level {level} (stabilized).",
+      "InjuryWorsened": "{label}: worsened to level {level} (unstabilized!).",
+      "ShineBody": "{name} seizes the spotlight — this CLASH automatically succeeds! Describe how it happens.",
+      "UsesRemaining": "Uses remaining: {value}/{max}"
+    },
+
+    "Warn": {
+      "NotEnoughBurn": "{name} needs {needed} Burn Charges but only has {current}.",
+      "ShineUsed": "{name} has already used their Shine this session.",
+      "SlotsExceeded": "All {attribute} skill slots ({max}) are full. Increase the attribute or forget a skill.",
+      "MaxEquipped": "Only {max} active items may be equipped at once. Unequip something first.",
+      "NoUses": "{name} has no uses remaining.",
+      "AlreadyResolved": "This CLASH has already been resolved.",
+      "TargetMissing": "The target of this CLASH could not be found.",
+      "NotDefenderOwner": "Only the defender's owner (or the GM) may roll their defense.",
+      "SkillMissing": "That skill no longer exists.",
+      "NotSkillOwner": "Only the skill's owner may mark a success.",
+      "NoSuccesses": "This skill needs at least one marked success to attempt a Breakthrough.",
+      "LethalUntreatable": "Lethal injuries have no Injury Die — a character at 6+ total penalty is beyond Treatment.",
+      "EmpowerNotRollable": "Empower skills are passive gateways and are not rolled. Roll one of their Power skills instead.",
+      "RestorationNoCharges": "Restoration costs 2 Burn Charges per injury level — not enough charges remain."
+    }
+  }
+}

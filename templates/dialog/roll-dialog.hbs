@@ -1,0 +1,92 @@
+<div class="clash-roll-config" data-roll-config data-level="{{level}}" data-die="{{die}}">
+  {{#if skill}}
+  <div class="clash-roll-skill-line">
+    <strong>{{skill.name}}</strong>
+    <span>{{clashLoc (lookup @root.config.attributes attribute)}} ({{die}}) &bull; {{clashLoc "CLASH.Skill.Level"}} {{level}}</span>
+  </div>
+  {{/if}}
+
+  {{#if isDefense}}
+  <div class="form-group">
+    <label>{{clashLoc "CLASH.Roll.DefenseSkill"}}</label>
+    <select name="skillId">
+      <option value="">{{clashLoc "CLASH.Roll.UntrainedOption"}}</option>
+      {{#each skillChoices}}
+      <option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+      {{/each}}
+    </select>
+  </div>
+  <div class="form-group">
+    <label>{{clashLoc "CLASH.Roll.UntrainedAttribute"}}</label>
+    <select name="attribute">
+      {{#each attributes}}
+      <option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}} ({{die}})</option>
+      {{/each}}
+    </select>
+  </div>
+  {{else}}
+  {{#unless skill}}
+  <div class="form-group">
+    <label>{{clashLoc "CLASH.Skill.Attribute"}}</label>
+    <select name="attribute">
+      {{#each attributes}}
+      <option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}} ({{die}})</option>
+      {{/each}}
+    </select>
+  </div>
+  <p class="clash-hint">{{clashLoc "CLASH.Roll.UntrainedRule"}}</p>
+  {{/unless}}
+  {{/if}}
+
+  <div class="clash-pool-line">
+    <label>{{clashLoc "CLASH.Roll.Pool"}}</label>
+    <span class="clash-pool-value" data-pool-preview>{{pool}}</span>
+    {{#if penalty}}
+    <span class="clash-pool-penalty" title="{{clashLoc 'CLASH.Injury.PenaltyHint'}}">&minus;{{penalty}} {{clashLoc "CLASH.Injury.Injury"}}</span>
+    {{/if}}
+  </div>
+
+  <div class="form-group slim">
+    <label><i class="fa-solid fa-hand-point-up"></i> {{clashLoc "CLASH.Roll.UpperHand"}}</label>
+    <input type="checkbox" name="upperHand"/>
+  </div>
+  <div class="form-group slim">
+    <label>{{clashLoc "CLASH.Roll.Situational"}}</label>
+    <input type="number" name="situational" value="0" step="1"/>
+  </div>
+  <div class="form-group slim">
+    <label>{{clashLoc "CLASH.Roll.ExtraDice"}}</label>
+    <input type="number" name="extraDice" value="0" min="0" step="1"/>
+  </div>
+
+  <fieldset class="clash-burn-fieldset">
+    <legend><i class="fa-solid fa-fire"></i> {{clashLoc "CLASH.Burn.Burns"}} ({{clashLoc "CLASH.Burn.Available"}}: {{burnAvailable}})</legend>
+    <div class="form-group slim">
+      <label title="{{clashLoc 'CLASH.Burn.PotencyHint'}}">{{clashLoc "CLASH.Burn.potency"}}</label>
+      <input type="number" name="potency" value="0" min="0" step="1"/>
+    </div>
+    <div class="form-group slim">
+      <label title="{{clashLoc 'CLASH.Burn.ScaleHint'}}">{{clashLoc "CLASH.Burn.scale"}}</label>
+      <input type="number" name="scale" value="0" min="0" step="1"/>
+    </div>
+    <div class="form-group slim">
+      <label title="{{clashLoc 'CLASH.Burn.DurationHint'}}">{{clashLoc "CLASH.Burn.duration"}}</label>
+      <input type="number" name="duration" value="0" min="0" step="1"/>
+    </div>
+    <div class="form-group slim">
+      <label title="{{clashLoc 'CLASH.Burn.ReachHint'}}">{{clashLoc "CLASH.Burn.reach"}}</label>
+      <input type="checkbox" name="reach"/>
+    </div>
+    <div class="clash-burn-cost-line">
+      {{clashLoc "CLASH.Burn.Cost"}}: <span class="clash-burn-cost" data-burn-cost>0</span>
+    </div>
+    <div class="form-group slim hidden" data-gambit-row>
+      <label title="{{clashLoc 'CLASH.Burn.GambitHint'}}"><i class="fa-solid fa-dice"></i> {{clashLoc "CLASH.Burn.Gambit"}}</label>
+      <input type="checkbox" name="gambit"/>
+    </div>
+    <div class="form-group hidden" data-tradeoff-row>
+      <label>{{clashLoc "CLASH.Burn.Tradeoff"}}</label>
+      <input type="text" name="tradeoff" placeholder="{{clashLoc 'CLASH.Burn.TradeoffPlaceholder'}}"/>
+    </div>
+  </fieldset>
+</div>

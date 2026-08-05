@@ -1,0 +1,19 @@
+<div class="clash-burn-tags">
+  {{#if burns.gambit}}
+  <span class="burn-tag gambit" title="{{clashLoc 'CLASH.Burn.GambitHint'}}">
+    <i class="fa-solid fa-dice"></i> {{clashLoc "CLASH.Burn.Gambit"}}{{#if burns.tradeoff}}: {{burns.tradeoff}}{{/if}}
+  </span>
+  {{/if}}
+  {{#if burns.potency}}
+  <span class="burn-tag"><i class="fa-solid fa-fire"></i> {{clashLoc "CLASH.Burn.potency"}} +{{burns.potency}}</span>
+  {{/if}}
+  {{#if burns.scale}}
+  <span class="burn-tag"><i class="fa-solid fa-people-group"></i> {{clashLoc "CLASH.Burn.scale"}} ({{clashLoc "CLASH.Burn.ScaleTargets"}} {{clashMul burns.scale 4}})</span>
+  {{/if}}
+  {{#if burns.reach}}
+  <span class="burn-tag"><i class="fa-solid fa-arrows-left-right"></i> {{clashLoc "CLASH.Burn.reach"}}</span>
+  {{/if}}
+  {{#if burns.duration}}
+  <span class="burn-tag"><i class="fa-solid fa-hourglass-half"></i> {{clashLoc "CLASH.Burn.duration"}} ({{burns.duration}} {{clashLoc "CLASH.Rounds"}})</span>
+  {{/if}}
+</div>
