@@ -49,7 +49,8 @@
       "deftness": "Deftness",
       "reason": "Reason",
       "will": "Will",
-      "acuity": "Acuity"
+      "acuity": "Acuity",
+      "DieHint": "Click a die to set this attribute's die size"
     },
 
     "DieRank": {
@@ -104,6 +105,8 @@
       "UpperHand": "The Upper Hand (+1 die)",
       "Situational": "Situational modifier",
       "ExtraDice": "Extra dice",
+      "Increment": "Increase",
+      "Decrement": "Decrease",
       "DefenseSkill": "Defense skill",
       "UntrainedOption": "Untrained (roll one attribute die)",
       "UntrainedAttribute": "Untrained attribute",
@@ -122,7 +125,7 @@
       "Available": "available",
       "Cost": "Cost",
       "Hint": "Burn Charges fuel extraordinary feats. Recover them all on a Break or Core Rest.",
-      "PipHint": "Click to set your remaining Burn Charges",
+      "PipHint": "Filled flames are remaining Burn Charges",
       "potency": "Potency",
       "PotencyHint": "+1 die to your pool per charge spent",
       "scale": "Scale",
@@ -154,19 +157,24 @@
 
     "Injury": {
       "Injury": "Injury",
-      "Injuries": "Injuries",
-      "Add": "Add Injury",
-      "None": "No injuries. Stay sharp out there.",
-      "TotalPenalty": "Total Penalty",
+      "Injuries": "Injury",
+      "Add": "Worsen (+1)",
+      "Clear": "Clear Injury",
+      "ClearConfirm": "Clear this character's injury level entirely?",
+      "None": "No injury. Stay sharp out there.",
+      "NoneShort": "None",
+      "Level": "Injury Level",
+      "LevelHint": "A single injury level for the character. Damage adds to this total; healing and Core Rest reduce it.",
+      "TotalPenalty": "Penalty",
       "Severity": "Severity",
       "Penalty": "Penalty",
       "Damage": "Damage",
       "Die": "Injury Die",
-      "DieHint": "The die this injury rolls against Treatment",
+      "DieHint": "The die rolled against Treatment for the current injury level",
       "Stabilized": "Stabilized",
-      "StabilizedHint": "Stabilized injuries improve by one level each Core Rest. Unstabilized injuries worsen instead.",
+      "StabilizedHint": "When stabilized, Core Rest improves injury level by one. When unstabilized, Core Rest worsens it by one.",
       "DescriptionPlaceholder": "How did it happen?",
-      "PenaltyHint": "Cumulative injury penalty, subtracted from every roll",
+      "PenaltyHint": "Injury level subtracted from every roll",
       "TableTitle": "Injury Severity Table",
       "minor": "Minor",
       "moderate": "Moderate",
@@ -174,17 +182,17 @@
       "severe": "Severe",
       "critical": "Critical",
       "lethal": "Lethal",
-      "DeadBanner": "Cumulative penalty has reached 6 — this character dies.",
-      "DeathRule": "Characters die when their cumulative injury penalty reaches 6 or higher.",
-      "RestRule": "Each Core Rest: stabilized injuries improve one level; unstabilized injuries worsen one level.",
-      "TreatmentHint": "Treatment: target this actor with a token selected, then roll a Stabilization skill — the CLASH engine resolves it against the worst unstabilized Injury Die automatically."
+      "DeadBanner": "Injury level has reached 6 — this character dies.",
+      "DeathRule": "Characters die when their injury level reaches 6 or higher.",
+      "RestRule": "Each Core Rest: a stabilized injury improves one level; an unstabilized injury worsens one level.",
+      "TreatmentHint": "Treatment: target this actor with a token selected, then roll a Stabilization skill — the CLASH engine resolves it against their Injury Die. Success stabilizes once for the whole injury level."
     },
 
     "Treatment": {
       "Title": "Treatment",
       "Untrained": "Untrained Treatment",
-      "Success": "Treatment succeeds — all injuries are stabilized.",
-      "Failure": "Treatment fails — the injuries remain unstabilized.",
+      "Success": "Treatment succeeds — the injury is stabilized.",
+      "Failure": "Treatment fails — the injury remains unstabilized.",
       "Applied": "Stabilization has been applied.",
       "ApplyButton": "Apply Stabilization"
     },
@@ -194,8 +202,8 @@
       "BreakHint": "A short rest (~1 hour): recover all Burn Charges",
       "BreakConfirm": "Take a Break? All Burn Charges are recovered and per-rest items refresh.",
       "CoreRest": "Core Rest",
-      "CoreRestHint": "A full rest cycle: recover Burn Charges and progress injuries",
-      "CoreRestConfirm": "Take a Core Rest? Burn Charges recover, per-rest items refresh, stabilized injuries improve one level, and unstabilized injuries worsen one level."
+      "CoreRestHint": "A full rest cycle: recover Burn Charges and progress injury",
+      "CoreRestConfirm": "Take a Core Rest? Burn Charges recover, per-rest items refresh, a stabilized injury improves one level, and an unstabilized injury worsens one level."
     },
 
     "Equipment": {
@@ -281,7 +289,8 @@
     "Chat": {
       "Targeting": "Targeting",
       "RollDefense": "Roll Defense",
-      "AwaitingDefense": "Waiting for the defender to roll...",
+      "PoolLocked": "Pool locked in:",
+      "AwaitingDefense": "The dice are held — both pools roll and reveal together when the defender answers.",
       "ClashResult": "CLASH Result",
       "WinsClash": "wins the CLASH!",
       "Damage": "Damage",
@@ -294,15 +303,37 @@
       "SuccessMarked": "Success Marked",
       "SuccessMarkedFor": "Marked a success for {skill} (total: {count})",
       "DeathTitle": "{name} falls!",
-      "DeathBody": "Cumulative injury penalty has reached {total} — death occurs at 6 or higher.",
+      "DeathBody": "Injury level has reached {total} — death occurs at 6 or higher.",
       "Restoration": "{name} instantly heals {levels} injury level(s) for {cost} Burn Charges.",
       "BreakBody": "{name} takes a Break: all Burn Charges recovered and per-rest items refreshed.",
       "CoreRestBody": "{name} completes a Core Rest: Burn Charges recovered, items refreshed.",
       "InjuryHealed": "{label}: fully healed!",
-      "InjuryImproved": "{label}: improved to level {level} (stabilized).",
-      "InjuryWorsened": "{label}: worsened to level {level} (unstabilized!).",
+      "InjuryImproved": "Injury improved to level {level} (stabilized).",
+      "InjuryWorsened": "Injury worsened to level {level} (unstabilized!).",
       "ShineBody": "{name} seizes the spotlight — this CLASH automatically succeeds! Describe how it happens.",
-      "UsesRemaining": "Uses remaining: {value}/{max}"
+      "UsesRemaining": "Uses remaining: {value}/{max}",
+      "SupportSent": "{name}'s support has been sent to the GM."
+    },
+
+    "Group": {
+      "GroupClash": "Group CLASH",
+      "ResultTitle": "Group CLASH Result",
+      "Lead": "Lead",
+      "TheGroup": "The Group",
+      "TheTask": "The Task",
+      "LeadCheckbox": "Lead a Group CLASH",
+      "LeadHint": "Post a Group CLASH card: allies join as Support, each rolling a single die of their own rating in this attribute. Support dice that meet the cutoff (half the opposing die size) add to your total.",
+      "Join": "Join as Support",
+      "Supporters": "Supporters",
+      "NoSupporters": "No supporters yet — allies can join from this card.",
+      "Resolve": "Resolve Group CLASH",
+      "CardHint": "Supporters each roll one die of their own rating in the Lead's attribute. When the GM resolves, all dice roll and reveal together.",
+      "CutoffNote": "Support cutoff:",
+      "Complication": "More than half of the supporting rolls failed — the GM introduces a complication, even on a success!",
+      "TaskTitle": "Opposing Task Pool",
+      "TaskHint": "Define the opposing task's dice pool. The support cutoff is half this die size.",
+      "TaskDice": "Number of Dice",
+      "TaskDie": "Die Size"
     },
 
     "Warn": {
@@ -317,9 +348,13 @@
       "SkillMissing": "That skill no longer exists.",
       "NotSkillOwner": "Only the skill's owner may mark a success.",
       "NoSuccesses": "This skill needs at least one marked success to attempt a Breakthrough.",
-      "LethalUntreatable": "Lethal injuries have no Injury Die — a character at 6+ total penalty is beyond Treatment.",
+      "LethalUntreatable": "Lethal injuries have no Injury Die — a character at injury level 6+ is beyond Treatment.",
       "EmpowerNotRollable": "Empower skills are passive gateways and are not rolled. Roll one of their Power skills instead.",
-      "RestorationNoCharges": "Restoration costs 2 Burn Charges per injury level — not enough charges remain."
+      "RestorationNoCharges": "Restoration costs 2 Burn Charges per injury level — not enough charges remain.",
+      "NoSupportActor": "Assign a character to your user or select a token to join as Support.",
+      "NotSupportOwner": "You can only offer Support with an actor you own.",
+      "LeadCannotSupport": "The Lead cannot also Support their own Group CLASH.",
+      "AlreadySupporting": "{name} is already supporting this Group CLASH."
     }
   }
 }

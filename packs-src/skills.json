@@ -79,7 +79,7 @@
       "img": "icons/svg/heal.svg",
       "system": {
         "level": 2, "attribute": "reason", "type": "stabilization", "range": "adjacent", "source": "mundane", "successes": 0,
-        "description": "<p>Stabilize an injury so it may heal. Roll against the target's worst unstabilized Injury Die.</p>"
+        "description": "<p>Stabilize an injury so it may heal. Roll against the target's Injury Die for their current injury level.</p>"
       }
     },
     {

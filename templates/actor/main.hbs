@@ -6,10 +6,10 @@
         <a class="clash-attribute-name" data-action="rollUntrained"
            title="{{clashLoc 'CLASH.Roll.UntrainedHint'}}">{{attr.label}}</a>
         <span class="clash-attribute-rank">{{attr.rank}}</span>
-        <div class="clash-die-select">
+        <div class="clash-die-select" title="{{clashLoc 'CLASH.Attribute.DieHint'}}">
           {{#each attr.dieOptions}}
           <button type="button" class="die-btn {{#if selected}}selected{{/if}}" data-action="setDie"
-                  data-die="{{value}}" title="{{value}}">{{number}}</button>
+                  data-die="{{value}}" title="{{value}}" {{#unless @root.editable}}disabled{{/unless}}>{{number}}</button>
           {{/each}}
         </div>
         <span class="clash-slots {{#if attr.overSlots}}over{{/if}}"

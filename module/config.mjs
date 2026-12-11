@@ -127,6 +127,26 @@ export function severityForDamage(damage) {
 }
 
 /**
+ * Injury Die for a given injury level (0 = none, 6+ = lethal / untreatable).
+ * @param {number} level
+ * @returns {string|null}
+ */
+export function injuryDieForLevel(level) {
+  if (level <= 0) return null;
+  return CLASH.injuries[Math.min(6, level)]?.die ?? null;
+}
+
+/**
+ * Localization key for the severity label matching an injury level.
+ * @param {number} level
+ * @returns {string|null}
+ */
+export function injuryLabelKeyForLevel(level) {
+  if (level <= 0) return null;
+  return CLASH.injuries[Math.min(6, level)]?.label ?? null;
+}
+
+/**
  * Numeric size of a die string ("d8" -> 8).
  * @param {string} die
  * @returns {number}

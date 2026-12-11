@@ -77,6 +77,8 @@ Hooks.once("init", () => {
     `systems/${SYS}/templates/chat/attack-card.hbs`,
     `systems/${SYS}/templates/chat/result-card.hbs`,
     `systems/${SYS}/templates/chat/treatment-card.hbs`,
+    `systems/${SYS}/templates/chat/group-card.hbs`,
+    `systems/${SYS}/templates/chat/group-result-card.hbs`,
     `systems/${SYS}/templates/dialog/roll-dialog.hbs`
   ]);
 });

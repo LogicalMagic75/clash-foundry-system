@@ -14,7 +14,11 @@
   </header>
   <p class="clash-card-target">{{clashLoc "CLASH.Chat.Targeting"}} <strong>{{targetName}}</strong></p>
   {{#if hasBurns}}{{> "systems/clash-system/templates/chat/burn-tags.hbs" burns=burns}}{{/if}}
-  {{{rollHTML}}}
+  <div class="clash-held-pool">
+    <i class="fa-solid fa-hand-fist"></i>
+    <span class="clash-held-label">{{clashLoc "CLASH.Chat.PoolLocked"}}</span>
+    <span class="clash-held-formula">{{formula}}</span>
+  </div>
   <div class="clash-card-buttons">
     <button type="button" data-clash-action="roll-defense">
       <i class="fa-solid fa-shield-halved"></i> {{clashLoc "CLASH.Chat.RollDefense"}}

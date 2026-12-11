@@ -1,4 +1,4 @@
-import { CLASH } from "../config.mjs";
+import { CLASH, injuryLabelKeyForLevel } from "../config.mjs";
 
 /**
  * The CLASH Actor document.
@@ -60,24 +60,19 @@ export class ClashActor extends Actor {
   /* -------------------------------------------- */
 
   /**
-   * Add a new injury. Taking a new injury removes stabilization from all existing injuries.
-   * @param {number} level - Severity level 1-6.
-   * @param {object} [options]
-   * @param {string} [options.description]
+   * Increase injury level by a severity amount. New damage always unstabilizes.
+   * @param {number} level - Severity to add (1-6).
+   * @param {object} [_options] - Reserved (description no longer tracked per wound).
    * @returns {Promise<void>}
    */
-  async addInjury(level, { description = "" } = {}) {
-    level = Math.clamp(level, 1, 6);
-    const injuries = this.system.injuries.map(i => ({ ...i, stabilized: false }));
-    injuries.push({
-      id: foundry.utils.randomID(),
-      level,
-      description,
-      stabilized: false
+  async addInjury(level, _options = {}) {
+    level = Math.clamp(Number(level) || 0, 1, 6);
+    const total = (this.system.injury.level ?? 0) + level;
+    await this.update({
+      "system.injury.level": total,
+      "system.injury.stabilized": false
     });
-    await this.update({ "system.injuries": injuries });
 
-    const total = injuries.reduce((sum, i) => sum + i.level, 0);
     if (total >= CLASH.deathThreshold) {
       await ChatMessage.create({
         speaker: ChatMessage.getSpeaker({ actor: this }),
@@ -87,50 +82,45 @@ export class ClashActor extends Actor {
   }
 
   /**
-   * Update a single injury by its row id.
-   * @param {string} id
-   * @param {object} changes
+   * Clear all injury (level 0).
    */
-  async updateInjury(id, changes) {
-    const injuries = this.system.injuries.map(i => i.id === id ? { ...i, ...changes } : { ...i });
-    await this.update({ "system.injuries": injuries });
+  async clearInjury() {
+    await this.update({
+      "system.injury.level": 0,
+      "system.injury.stabilized": true
+    });
   }
 
   /**
-   * Remove an injury by its row id.
-   * @param {string} id
+   * Stabilize the character's injury (successful Treatment).
    */
-  async removeInjury(id) {
-    const injuries = this.system.injuries.filter(i => i.id !== id).map(i => ({ ...i }));
-    await this.update({ "system.injuries": injuries });
+  async stabilize() {
+    if ((this.system.injury.level ?? 0) <= 0) return;
+    await this.update({ "system.injury.stabilized": true });
   }
 
-  /**
-   * Stabilize all injuries (successful Treatment).
-   */
+  /** @deprecated Prefer {@link ClashActor#stabilize}. */
   async stabilizeAll() {
-    const injuries = this.system.injuries.map(i => ({ ...i, stabilized: true }));
-    await this.update({ "system.injuries": injuries });
+    return this.stabilize();
   }
 
   /**
    * Restoration Burn: instantly heal injury levels at 2 charges per level.
-   * @param {string} injuryId
    * @param {number} levels - Levels of injury to remove.
    * @returns {Promise<boolean>}
    */
-  async restoreInjury(injuryId, levels) {
-    const injury = this.system.injuries.find(i => i.id === injuryId);
-    if (!injury) return false;
-    levels = Math.clamp(levels, 1, injury.level);
+  async restoreInjury(levels) {
+    const current = this.system.injury.level ?? 0;
+    if (current <= 0) return false;
+    levels = Math.clamp(Number(levels) || 0, 1, current);
     const cost = levels * 2;
     if (!await this.spendBurn(cost)) return false;
 
-    const remaining = injury.level - levels;
-    let injuries;
-    if (remaining <= 0) injuries = this.system.injuries.filter(i => i.id !== injuryId).map(i => ({ ...i }));
-    else injuries = this.system.injuries.map(i => i.id === injuryId ? { ...i, level: remaining, stabilized: true } : { ...i });
-    await this.update({ "system.injuries": injuries });
+    const remaining = current - levels;
+    await this.update({
+      "system.injury.level": remaining,
+      "system.injury.stabilized": true
+    });
 
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor: this }),
@@ -156,41 +146,43 @@ export class ClashActor extends Actor {
   }
 
   /**
-   * Take a Core Rest: recover Burn Charges, refresh items, and progress injuries.
-   * Stabilized injuries improve one level; unstabilized injuries worsen one level.
+   * Take a Core Rest: recover Burn Charges, refresh items, and progress injury level.
+   * Stabilized injury improves one level; unstabilized injury worsens one level.
    */
   async coreRest() {
     const results = [];
-    const injuries = [];
-    for (const injury of this.system.injuries) {
-      const label = injury.description || game.i18n.localize(CLASH.injuries[injury.level].label);
-      if (injury.stabilized) {
-        const newLevel = injury.level - 1;
-        if (newLevel <= 0) {
+    let level = this.system.injury.level ?? 0;
+    let stabilized = this.system.injury.stabilized !== false;
+
+    if (level > 0) {
+      const label = game.i18n.localize(injuryLabelKeyForLevel(level) ?? "CLASH.Injury.Injury");
+      if (stabilized) {
+        level -= 1;
+        if (level <= 0) {
+          level = 0;
+          stabilized = true;
           results.push(game.i18n.format("CLASH.Chat.InjuryHealed", { label }));
-          continue;
+        } else {
+          results.push(game.i18n.format("CLASH.Chat.InjuryImproved", { label, level }));
         }
-        injuries.push({ ...injury, level: newLevel });
-        results.push(game.i18n.format("CLASH.Chat.InjuryImproved", { label, level: newLevel }));
       } else {
-        const newLevel = Math.min(6, injury.level + 1);
-        injuries.push({ ...injury, level: newLevel });
-        results.push(game.i18n.format("CLASH.Chat.InjuryWorsened", { label, level: newLevel }));
+        level = Math.min(6, level + 1);
+        results.push(game.i18n.format("CLASH.Chat.InjuryWorsened", { label, level }));
       }
     }
 
     await this.update({
       "system.burn.value": this.system.burn.max,
-      "system.injuries": injuries
+      "system.injury.level": level,
+      "system.injury.stabilized": stabilized
     });
     await this.#refreshItems();
 
-    const total = injuries.reduce((sum, i) => sum + i.level, 0);
     let content = `<div class="clash-card clash-rest"><h3>${game.i18n.localize("CLASH.Rest.CoreRest")}</h3>`;
     content += `<p>${game.i18n.format("CLASH.Chat.CoreRestBody", { name: this.name })}</p>`;
     if (results.length) content += `<ul>${results.map(r => `<li>${r}</li>`).join("")}</ul>`;
-    if (total >= CLASH.deathThreshold) {
-      content += `<p class="clash-death-warning">${game.i18n.format("CLASH.Chat.DeathBody", { total })}</p>`;
+    if (level >= CLASH.deathThreshold) {
+      content += `<p class="clash-death-warning">${game.i18n.format("CLASH.Chat.DeathBody", { total: level })}</p>`;
     }
     content += `</div>`;
     await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: this }), content });

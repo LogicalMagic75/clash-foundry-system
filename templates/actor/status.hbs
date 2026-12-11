@@ -2,9 +2,10 @@
   <div class="clash-status-columns">
     <div class="clash-injuries-panel">
       <header class="clash-section-header">
-        <h2><i class="fa-solid fa-heart-crack"></i> {{clashLoc "CLASH.Injury.Injuries"}}</h2>
+        <h2><i class="fa-solid fa-heart-crack"></i> {{clashLoc "CLASH.Injury.Injury"}}</h2>
         <span class="clash-penalty-total {{#if dead}}dead{{/if}}">
-          {{clashLoc "CLASH.Injury.TotalPenalty"}}: &minus;{{injuryPenalty}}
+          {{clashLoc "CLASH.Injury.Level"}}: {{injury.level}}
+          {{#if injuryPenalty}}(&minus;{{injuryPenalty}}){{/if}}
         </span>
         {{#if editable}}
         <button type="button" data-action="addInjury"><i class="fa-solid fa-plus"></i> {{clashLoc "CLASH.Injury.Add"}}</button>
@@ -15,37 +16,38 @@
       <p class="clash-death-warning"><i class="fa-solid fa-skull"></i> {{clashLoc "CLASH.Injury.DeadBanner"}}</p>
       {{/if}}
 
-      {{#if injuries.length}}
-      <ul class="clash-injury-list">
-        {{#each injuries as |injury index|}}
-        <li data-injury-id="{{injury.id}}" class="{{#if injury.stabilized}}stabilized{{/if}}">
-          <input type="hidden" name="system.injuries.{{index}}.id" value="{{injury.id}}"/>
-          <select name="system.injuries.{{index}}.level" data-dtype="Number" title="{{clashLoc 'CLASH.Injury.Severity'}}">
+      <div class="clash-injury-status {{#if injury.level}}{{#if injury.stabilized}}stabilized{{else}}unstabilized{{/if}}{{/if}}">
+        <label class="injury-level" title="{{clashLoc 'CLASH.Injury.LevelHint'}}">
+          <span>{{clashLoc "CLASH.Injury.Level"}}</span>
+          <select name="system.injury.level" data-dtype="Number">
             {{#each injury.levelOptions}}
             <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
             {{/each}}
           </select>
-          <input type="text" name="system.injuries.{{index}}.description" value="{{injury.description}}"
-                 placeholder="{{clashLoc 'CLASH.Injury.DescriptionPlaceholder'}}"/>
-          <span class="injury-die" title="{{clashLoc 'CLASH.Injury.DieHint'}}">
-            {{#if injury.die}}{{injury.die}}{{else}}&mdash;{{/if}}
-          </span>
-          <label class="injury-stabilized" title="{{clashLoc 'CLASH.Injury.StabilizedHint'}}">
-            <input type="checkbox" name="system.injuries.{{index}}.stabilized" {{#if injury.stabilized}}checked{{/if}}/>
-            {{clashLoc "CLASH.Injury.Stabilized"}}
-          </label>
-          {{#if @root.editable}}
-          <span class="injury-controls">
-            <a data-action="restoreInjury" title="{{clashLoc 'CLASH.Burn.RestorationHint'}}"><i class="fa-solid fa-hand-holding-medical"></i></a>
-            <a data-action="deleteInjury" title="{{clashLoc 'CLASH.Delete'}}"><i class="fa-solid fa-trash"></i></a>
-          </span>
+        </label>
+
+        <span class="injury-die" title="{{clashLoc 'CLASH.Injury.DieHint'}}">
+          {{#if injury.die}}{{injury.die}}{{else}}&mdash;{{/if}}
+        </span>
+
+        <label class="injury-stabilized" title="{{clashLoc 'CLASH.Injury.StabilizedHint'}}">
+          <input type="checkbox" name="system.injury.stabilized" {{#if injury.stabilized}}checked{{/if}}/>
+          {{clashLoc "CLASH.Injury.Stabilized"}}
+        </label>
+
+        {{#if editable}}
+        <span class="injury-controls">
+          {{#if injury.level}}
+          <a data-action="restoreInjury" title="{{clashLoc 'CLASH.Burn.RestorationHint'}}"><i class="fa-solid fa-hand-holding-medical"></i></a>
+          <a data-action="clearInjury" title="{{clashLoc 'CLASH.Injury.Clear'}}"><i class="fa-solid fa-trash"></i></a>
           {{/if}}
-        </li>
-        {{/each}}
-      </ul>
-      {{else}}
+        </span>
+        {{/if}}
+      </div>
+
+      {{#unless injury.level}}
       <p class="clash-empty">{{clashLoc "CLASH.Injury.None"}}</p>
-      {{/if}}
+      {{/unless}}
 
       <p class="clash-hint">{{clashLoc "CLASH.Injury.TreatmentHint"}}</p>
     </div>

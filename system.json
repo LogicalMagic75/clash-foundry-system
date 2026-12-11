@@ -109,7 +109,7 @@
     "units": "ft"
   },
   "primaryTokenAttribute": "burn",
-  "socket": false,
+  "socket": true,
   "url": "",
   "manifest": "",
   "download": ""

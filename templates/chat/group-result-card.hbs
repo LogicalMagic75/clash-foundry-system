@@ -1,0 +1,88 @@
+<div class="clash-card clash-result-card clash-group-result">
+  <header class="clash-card-header">
+    <h3><i class="fa-solid fa-people-group"></i> {{clashLoc "CLASH.Group.ResultTitle"}}</h3>
+  </header>
+
+  <div class="clash-vs-row">
+    <div class="clash-vs-side {{#if groupWins}}winner{{/if}}">
+      <img src="{{leadImg}}" alt=""/>
+      <label>{{clashLoc "CLASH.Group.TheGroup"}}</label>
+      <span class="clash-vs-skill">{{skillName}}</span>
+      <span class="clash-total">{{groupTotal}}</span>
+    </div>
+    <span class="clash-vs">{{clashLoc "CLASH.VS"}}</span>
+    <div class="clash-vs-side {{#unless groupWins}}winner{{/unless}}">
+      <label>{{oppositionName}}</label>
+      {{#if oppositionSkillName}}<span class="clash-vs-skill">{{oppositionSkillName}}</span>{{/if}}
+      <span class="clash-total">{{oppositionTotal}}</span>
+    </div>
+  </div>
+
+  <div class="clash-group-breakdown">
+    <div class="clash-group-lead-line">
+      <label>{{clashLoc "CLASH.Group.Lead"}}: {{leadName}}</label>
+      <span class="clash-group-value">{{leadTotal}}</span>
+    </div>
+    {{#if hasSupports}}
+    <p class="clash-cutoff-note">{{clashLoc "CLASH.Group.CutoffNote"}} <strong>{{cutoff}}</strong> ({{cutoffDie}})</p>
+    <ul class="clash-support-results">
+      {{#each supports}}
+      <li class="{{#if success}}success{{else}}failure{{/if}}">
+        <img src="{{img}}" alt=""/>
+        <span class="clash-support-name">{{name}}</span>
+        <span class="clash-support-roll">1{{die}} &rarr; {{total}}</span>
+        {{#if success}}
+        <span class="clash-support-outcome"><i class="fa-solid fa-check"></i> +{{total}}</span>
+        {{else}}
+        <span class="clash-support-outcome"><i class="fa-solid fa-xmark"></i></span>
+        {{/if}}
+      </li>
+      {{/each}}
+    </ul>
+    {{/if}}
+  </div>
+
+  <div class="clash-roll-pair">
+    <div class="clash-roll-block">
+      <label>{{leadName}}</label>
+      {{{leadRollHTML}}}
+    </div>
+    <div class="clash-roll-block">
+      <label>{{oppositionName}}</label>
+      {{{oppositionRollHTML}}}
+    </div>
+  </div>
+
+  {{#if hadRerolls}}
+  <p class="clash-hint"><i class="fa-solid fa-rotate"></i> {{clashLoc "CLASH.Chat.TieRerolled"}} ({{rerollCount}})</p>
+  {{/if}}
+
+  <p class="clash-outcome"><strong>{{winnerName}}</strong> {{clashLoc "CLASH.Chat.WinsClash"}}</p>
+
+  {{#if complication}}
+  <p class="clash-complication">
+    <i class="fa-solid fa-triangle-exclamation"></i>
+    {{clashLoc "CLASH.Group.Complication"}}
+  </p>
+  {{/if}}
+
+  {{#if damage}}
+  <div class="clash-damage-line">
+    <span><i class="fa-solid fa-burst"></i> {{clashLoc "CLASH.Chat.Damage"}}: <strong>{{damage}}</strong></span>
+    <span class="clash-severity severity-{{severity}}">{{severityLabel}} (&minus;{{severity}})</span>
+  </div>
+  <div class="clash-card-buttons">
+    <button type="button" data-clash-action="apply-injury" data-gm-only>
+      <i class="fa-solid fa-heart-crack"></i> {{clashLoc "CLASH.Chat.ApplyInjury"}}
+    </button>
+  </div>
+  {{/if}}
+
+  {{#if groupWins}}
+  <div class="clash-card-buttons">
+    <button type="button" data-clash-action="mark-success">
+      <i class="fa-solid fa-circle-check"></i> {{clashLoc "CLASH.Chat.MarkSuccess"}}
+    </button>
+  </div>
+  {{/if}}
+</div>

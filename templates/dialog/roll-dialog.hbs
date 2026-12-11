@@ -50,28 +50,54 @@
     <label><i class="fa-solid fa-hand-point-up"></i> {{clashLoc "CLASH.Roll.UpperHand"}}</label>
     <input type="checkbox" name="upperHand"/>
   </div>
+  {{#if allowGroup}}
+  <div class="form-group slim">
+    <label title="{{clashLoc 'CLASH.Group.LeadHint'}}"><i class="fa-solid fa-people-group"></i> {{clashLoc "CLASH.Group.LeadCheckbox"}}</label>
+    <input type="checkbox" name="groupLead"/>
+  </div>
+  {{/if}}
   <div class="form-group slim">
     <label>{{clashLoc "CLASH.Roll.Situational"}}</label>
-    <input type="number" name="situational" value="0" step="1"/>
+    <div class="clash-stepper">
+      <button type="button" class="clash-step" data-clash-step="-1" title="{{clashLoc 'CLASH.Roll.Decrement'}}" aria-label="{{clashLoc 'CLASH.Roll.Decrement'}}">&minus;</button>
+      <input type="number" name="situational" value="0" step="1"/>
+      <button type="button" class="clash-step" data-clash-step="1" title="{{clashLoc 'CLASH.Roll.Increment'}}" aria-label="{{clashLoc 'CLASH.Roll.Increment'}}">+</button>
+    </div>
   </div>
   <div class="form-group slim">
     <label>{{clashLoc "CLASH.Roll.ExtraDice"}}</label>
-    <input type="number" name="extraDice" value="0" min="0" step="1"/>
+    <div class="clash-stepper">
+      <button type="button" class="clash-step" data-clash-step="-1" title="{{clashLoc 'CLASH.Roll.Decrement'}}" aria-label="{{clashLoc 'CLASH.Roll.Decrement'}}">&minus;</button>
+      <input type="number" name="extraDice" value="0" min="0" step="1"/>
+      <button type="button" class="clash-step" data-clash-step="1" title="{{clashLoc 'CLASH.Roll.Increment'}}" aria-label="{{clashLoc 'CLASH.Roll.Increment'}}">+</button>
+    </div>
   </div>
 
   <fieldset class="clash-burn-fieldset">
     <legend><i class="fa-solid fa-fire"></i> {{clashLoc "CLASH.Burn.Burns"}} ({{clashLoc "CLASH.Burn.Available"}}: {{burnAvailable}})</legend>
     <div class="form-group slim">
       <label title="{{clashLoc 'CLASH.Burn.PotencyHint'}}">{{clashLoc "CLASH.Burn.potency"}}</label>
-      <input type="number" name="potency" value="0" min="0" step="1"/>
+      <div class="clash-stepper">
+        <button type="button" class="clash-step" data-clash-step="-1" title="{{clashLoc 'CLASH.Roll.Decrement'}}" aria-label="{{clashLoc 'CLASH.Roll.Decrement'}}">&minus;</button>
+        <input type="number" name="potency" value="0" min="0" step="1"/>
+        <button type="button" class="clash-step" data-clash-step="1" title="{{clashLoc 'CLASH.Roll.Increment'}}" aria-label="{{clashLoc 'CLASH.Roll.Increment'}}">+</button>
+      </div>
     </div>
     <div class="form-group slim">
       <label title="{{clashLoc 'CLASH.Burn.ScaleHint'}}">{{clashLoc "CLASH.Burn.scale"}}</label>
-      <input type="number" name="scale" value="0" min="0" step="1"/>
+      <div class="clash-stepper">
+        <button type="button" class="clash-step" data-clash-step="-1" title="{{clashLoc 'CLASH.Roll.Decrement'}}" aria-label="{{clashLoc 'CLASH.Roll.Decrement'}}">&minus;</button>
+        <input type="number" name="scale" value="0" min="0" step="1"/>
+        <button type="button" class="clash-step" data-clash-step="1" title="{{clashLoc 'CLASH.Roll.Increment'}}" aria-label="{{clashLoc 'CLASH.Roll.Increment'}}">+</button>
+      </div>
     </div>
     <div class="form-group slim">
       <label title="{{clashLoc 'CLASH.Burn.DurationHint'}}">{{clashLoc "CLASH.Burn.duration"}}</label>
-      <input type="number" name="duration" value="0" min="0" step="1"/>
+      <div class="clash-stepper">
+        <button type="button" class="clash-step" data-clash-step="-1" title="{{clashLoc 'CLASH.Roll.Decrement'}}" aria-label="{{clashLoc 'CLASH.Roll.Decrement'}}">&minus;</button>
+        <input type="number" name="duration" value="0" min="0" step="1"/>
+        <button type="button" class="clash-step" data-clash-step="1" title="{{clashLoc 'CLASH.Roll.Increment'}}" aria-label="{{clashLoc 'CLASH.Roll.Increment'}}">+</button>
+      </div>
     </div>
     <div class="form-group slim">
       <label title="{{clashLoc 'CLASH.Burn.ReachHint'}}">{{clashLoc "CLASH.Burn.reach"}}</label>

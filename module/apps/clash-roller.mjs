@@ -1,4 +1,4 @@
-import { CLASH, severityForDamage } from "../config.mjs";
+import { CLASH, severityForDamage, dieSize } from "../config.mjs";
 
 const SYS = "clash-system";
 const TEMPLATES = {
@@ -6,7 +6,9 @@ const TEMPLATES = {
   rollCard: `systems/${SYS}/templates/chat/roll-card.hbs`,
   attackCard: `systems/${SYS}/templates/chat/attack-card.hbs`,
   resultCard: `systems/${SYS}/templates/chat/result-card.hbs`,
-  treatmentCard: `systems/${SYS}/templates/chat/treatment-card.hbs`
+  treatmentCard: `systems/${SYS}/templates/chat/treatment-card.hbs`,
+  groupCard: `systems/${SYS}/templates/chat/group-card.hbs`,
+  groupResultCard: `systems/${SYS}/templates/chat/group-result-card.hbs`
 };
 
 /**
@@ -27,9 +29,10 @@ export class ClashRoller {
    * @param {string|null} [options.attribute]  Attribute key for untrained rolls or overrides.
    * @param {string} [options.title]           Dialog title override.
    * @param {boolean} [options.isDefense]      Whether this pool defends in an opposed CLASH.
+   * @param {boolean} [options.allowGroup]     Whether to offer the Group CLASH Lead option.
    * @returns {Promise<object|null>} Roll package, or null if cancelled.
    */
-  static async prompt(actor, { skill = null, attribute = null, title = null, isDefense = false } = {}) {
+  static async prompt(actor, { skill = null, attribute = null, title = null, isDefense = false, allowGroup = false } = {}) {
     attribute = attribute ?? skill?.system.attribute ?? "force";
     const die = actor.attributeDie(attribute);
     const level = skill ? skill.system.level : 1;
@@ -58,6 +61,7 @@ export class ClashRoller {
       config: CLASH,
       skill,
       isDefense,
+      allowGroup,
       skillChoices,
       attribute,
       attributes: Object.entries(CLASH.attributes).map(([k, v]) => ({
@@ -143,6 +147,23 @@ export class ClashRoller {
       const tradeoffRow = form.querySelector("[data-tradeoff-row]");
       if (tradeoffRow) tradeoffRow.classList.toggle("hidden", !data.gambit);
     };
+
+    form.addEventListener("click", event => {
+      const btn = event.target.closest("[data-clash-step]");
+      if (!btn || !form.contains(btn)) return;
+      event.preventDefault();
+      const input = btn.closest(".clash-stepper")?.querySelector("input[type='number']");
+      if (!input || input.disabled) return;
+      const delta = Number(btn.dataset.clashStep) || 0;
+      const step = Number(input.step) || 1;
+      let value = (Number(input.value) || 0) + (delta * step);
+      if (input.min !== "") value = Math.max(Number(input.min), value);
+      if (input.max !== "") value = Math.min(Number(input.max), value);
+      input.value = String(value);
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+
     form.addEventListener("change", update);
     form.addEventListener("input", update);
     update();
@@ -210,7 +231,10 @@ export class ClashRoller {
     let formula = `${diceCount}${die}`;
     if (flat !== 0) formula += flat > 0 ? ` + ${flat}` : ` - ${Math.abs(flat)}`;
 
-    const roll = await new Roll(formula, actor.getRollData()).evaluate();
+    // The roll is NOT evaluated here. Each flow decides when the dice actually
+    // fall: instantly for unopposed rolls, but simultaneously with the
+    // opposition for opposed CLASHes.
+    const roll = new Roll(formula, actor.getRollData());
 
     return {
       actor,
@@ -223,7 +247,8 @@ export class ClashRoller {
       upperHand,
       situational,
       penalty,
-      untrained: !skill
+      untrained: !skill,
+      groupLead: !!formData.groupLead
     };
   }
 
@@ -233,27 +258,32 @@ export class ClashRoller {
 
   /**
    * Perform an action roll from an actor sheet. Dispatches to the correct flow:
-   * - Stabilization skill + injured target -> Treatment CLASH.
-   * - Any roll with a target -> opposed CLASH (pending defense).
-   * - Otherwise -> plain skill roll card.
+   * - Stabilization skill + injured target -> Treatment CLASH (both pools roll together).
+   * - Any roll with a target -> opposed CLASH: the attacker's dice are HELD,
+   *   then rolled simultaneously with the defense when the defender answers.
+   * - Otherwise -> plain skill roll card (rolled immediately).
    * @param {Actor} actor
    * @param {object} options
    * @param {Item|null} [options.skill]
    * @param {string|null} [options.attribute]
    */
   static async performAction(actor, { skill = null, attribute = null } = {}) {
-    const pkg = await this.prompt(actor, { skill, attribute });
+    const pkg = await this.prompt(actor, { skill, attribute, allowGroup: true });
     if (!pkg) return;
 
     const targetToken = game.user.targets.first() ?? null;
     const target = targetToken?.actor ?? null;
 
-    if (target && skill?.system.type === "stabilization" && target.system.worstUnstabilizedInjury) {
+    if (pkg.groupLead) {
+      return this.#createGroupCard(pkg, target, targetToken);
+    }
+    if (target && skill?.system.type === "stabilization" && target.system.needsStabilization) {
       return this.#resolveTreatment(pkg, target);
     }
     if (target && target !== actor) {
       return this.#createAttackCard(pkg, target, targetToken);
     }
+    await pkg.roll.evaluate();
     return this.#createRollCard(pkg);
   }
 
@@ -261,8 +291,9 @@ export class ClashRoller {
   /*  Card Creation                               */
   /* -------------------------------------------- */
 
-  /** Shared card context for a roll package. */
+  /** Shared card context for a roll package. Roll fields only when evaluated. */
   static async #cardContext(pkg) {
+    const evaluated = pkg.roll.total !== undefined;
     return {
       actor: pkg.actor,
       img: pkg.actor.img,
@@ -276,8 +307,8 @@ export class ClashRoller {
       burns: pkg.burns,
       burnCost: pkg.burnCost,
       hasBurns: pkg.burnCost > 0 || pkg.burns.gambit,
-      rollHTML: await pkg.roll.render(),
-      total: pkg.roll.total
+      rollHTML: evaluated ? await pkg.roll.render() : null,
+      total: evaluated ? pkg.roll.total : null
     };
   }
 
@@ -300,7 +331,11 @@ export class ClashRoller {
     });
   }
 
-  /** A pending opposed CLASH card, waiting on the defender. */
+  /**
+   * A pending opposed CLASH card. The attacker's dice are NOT rolled yet —
+   * the pool is locked in (Burns already paid) and held until the defender
+   * answers, so both sides roll and reveal simultaneously.
+   */
   static async #createAttackCard(pkg, target, targetToken) {
     const context = await this.#cardContext(pkg);
     context.targetName = targetToken?.name ?? target.name;
@@ -309,7 +344,6 @@ export class ClashRoller {
     return ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor: pkg.actor }),
       content,
-      rolls: [pkg.roll],
       flags: {
         [SYS]: {
           card: "attack",
@@ -323,7 +357,6 @@ export class ClashRoller {
           }),
           isAttack: !pkg.skill || pkg.skill.system.type === "attack",
           formula: pkg.formula,
-          total: pkg.roll.total,
           burns: pkg.burns
         }
       }
@@ -366,7 +399,9 @@ export class ClashRoller {
   }
 
   /**
-   * Compare attacker and defender totals, rerolling ties, and post the result card.
+   * The simultaneous CLASH: both pools are evaluated together in this moment —
+   * the attacker's held dice and the defense — then compared, rerolling ties,
+   * and the result card reveals everything at once.
    * @param {ChatMessage} attackMessage
    * @param {object} defensePkg
    */
@@ -374,9 +409,12 @@ export class ClashRoller {
     const flags = attackMessage.flags[SYS];
     const attacker = await fromUuid(flags.attackerUuid);
 
-    let attackTotal = flags.total;
-    let defenseTotal = defensePkg.roll.total;
-    const rolls = [defensePkg.roll];
+    // Roll both sides at the same instant.
+    let attackRoll = await new Roll(flags.formula).evaluate();
+    let defenseRoll = await defensePkg.roll.evaluate();
+    let attackTotal = attackRoll.total;
+    let defenseTotal = defenseRoll.total;
+    const rolls = [attackRoll, defenseRoll];
     const rerolls = [];
 
     // Ties are rerolled until a clear winner emerges.
@@ -386,6 +424,8 @@ export class ClashRoller {
       const rd = await new Roll(defensePkg.formula).evaluate();
       rolls.push(ra, rd);
       rerolls.push({ attack: ra.total, defense: rd.total });
+      attackRoll = ra;
+      defenseRoll = rd;
       attackTotal = ra.total;
       defenseTotal = rd.total;
     }
@@ -413,10 +453,12 @@ export class ClashRoller {
       severityLabel: severity ? game.i18n.localize(CLASH.injuries[severity].label) : null,
       rerolls,
       hadRerolls: rerolls.length > 0,
+      attackBurns: flags.burns,
+      hasAttackBurns: (flags.burns?.potency || flags.burns?.scale || flags.burns?.duration || flags.burns?.reach || flags.burns?.gambit) ? true : false,
       defenseBurns: defensePkg.burns,
       hasDefenseBurns: defensePkg.burnCost > 0 || defensePkg.burns.gambit,
-      defenseRollHTML: await defensePkg.roll.render(),
-      attackBurns: flags.burns,
+      attackRollHTML: await attackRoll.render(),
+      defenseRollHTML: await defenseRoll.render(),
       winnerName: attackerWins ? (attacker?.name ?? "?") : flags.targetName
     };
     const content = await foundry.applications.handlebars.renderTemplate(TEMPLATES.resultCard, context);
@@ -455,23 +497,306 @@ export class ClashRoller {
   }
 
   /* -------------------------------------------- */
+  /*  Group CLASH                                 */
+  /* -------------------------------------------- */
+
+  /**
+   * A pending Group CLASH card. The Lead's pool is locked in and held.
+   * Supporters join via the card; the GM resolves against a target or a task.
+   * Per the core rules: each Support rolls a single die of their own rating in
+   * the SAME attribute the Lead is using; a support die counts if it meets or
+   * exceeds half the die size of the opposing pool, and successful support
+   * values are added to the Lead's total.
+   */
+  static async #createGroupCard(pkg, target, targetToken) {
+    const flags = {
+      card: "group",
+      resolved: false,
+      leadUuid: pkg.actor.uuid,
+      leadName: pkg.actor.name,
+      leadImg: pkg.actor.img,
+      attribute: pkg.attribute,
+      skillId: pkg.skill?.id ?? null,
+      skillName: pkg.skill?.name ?? game.i18n.format("CLASH.Roll.UntrainedLabel", {
+        attribute: game.i18n.localize(CLASH.attributes[pkg.attribute])
+      }),
+      isAttack: pkg.skill?.system.type === "attack",
+      formula: pkg.formula,
+      burns: pkg.burns,
+      hasBurns: pkg.burnCost > 0 || pkg.burns.gambit,
+      targetUuid: (target && target !== pkg.actor) ? target.uuid : null,
+      targetName: (target && target !== pkg.actor) ? (targetToken?.name ?? target.name) : null,
+      supporters: []
+    };
+    const content = await this.#renderGroupCard(flags);
+    return ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor: pkg.actor }),
+      content,
+      flags: { [SYS]: flags }
+    });
+  }
+
+  /** Render the pending group card content from its flag data. */
+  static async #renderGroupCard(flags) {
+    return foundry.applications.handlebars.renderTemplate(TEMPLATES.groupCard, {
+      ...flags,
+      attributeLabel: game.i18n.localize(CLASH.attributes[flags.attribute]),
+      hasSupporters: flags.supporters.length > 0
+    });
+  }
+
+  /**
+   * Handle the "Join as Support" button. Uses the user's assigned character,
+   * or the selected token's actor. The join is applied directly when this
+   * user may modify the message, otherwise it is relayed to the GM via socket.
+   * @param {ChatMessage} message
+   */
+  static async joinGroup(message) {
+    const flags = message.flags[SYS];
+    if (!flags || flags.card !== "group" || flags.resolved) return;
+
+    const actor = game.user.character ?? canvas.tokens?.controlled[0]?.actor ?? null;
+    if (!actor) {
+      return ui.notifications.warn(game.i18n.localize("CLASH.Warn.NoSupportActor"));
+    }
+    if (!actor.isOwner) {
+      return ui.notifications.warn(game.i18n.localize("CLASH.Warn.NotSupportOwner"));
+    }
+    if (actor.uuid === flags.leadUuid) {
+      return ui.notifications.warn(game.i18n.localize("CLASH.Warn.LeadCannotSupport"));
+    }
+    if (flags.supporters.some(s => s.uuid === actor.uuid)) {
+      return ui.notifications.warn(game.i18n.format("CLASH.Warn.AlreadySupporting", { name: actor.name }));
+    }
+
+    if (message.canUserModify(game.user, "update")) {
+      return this.applyGroupJoin(message, actor.uuid);
+    }
+    game.socket.emit(`system.${SYS}`, {
+      type: "groupJoin",
+      messageId: message.id,
+      actorUuid: actor.uuid,
+      userId: game.user.id
+    });
+    ui.notifications.info(game.i18n.format("CLASH.Chat.SupportSent", { name: actor.name }));
+  }
+
+  /**
+   * Record a supporter on a group card and re-render it. Runs on a client
+   * allowed to update the message (author or GM).
+   * @param {ChatMessage} message
+   * @param {string} actorUuid
+   */
+  static async applyGroupJoin(message, actorUuid) {
+    const flags = foundry.utils.deepClone(message.flags[SYS]);
+    if (!flags || flags.card !== "group" || flags.resolved) return;
+    if (flags.supporters.some(s => s.uuid === actorUuid) || actorUuid === flags.leadUuid) return;
+
+    const actor = await fromUuid(actorUuid);
+    if (!actor) return;
+
+    flags.supporters.push({
+      uuid: actor.uuid,
+      name: actor.name,
+      img: actor.img,
+      die: actor.attributeDie(flags.attribute)
+    });
+    const content = await this.#renderGroupCard(flags);
+    await message.update({ content, [`flags.${SYS}.supporters`]: flags.supporters });
+  }
+
+  /**
+   * Handle the GM's "Resolve Group CLASH" button. The opposition is either the
+   * targeted actor's defense pool or a GM-defined task pool. Everything —
+   * Lead pool, every support die, and the opposition — rolls simultaneously.
+   * @param {ChatMessage} message
+   */
+  static async resolveGroup(message) {
+    const flags = message.flags[SYS];
+    if (!flags || flags.card !== "group") return;
+    if (!game.user.isGM) return;
+    if (flags.resolved || this.#findResult(message.id)) {
+      return ui.notifications.warn(game.i18n.localize("CLASH.Warn.AlreadyResolved"));
+    }
+
+    // Determine the opposing pool.
+    let opposition;
+    const target = flags.targetUuid ? await fromUuid(flags.targetUuid) : null;
+    if (target) {
+      const defaultSkill = target.items.find(i => i.type === "skill" && i.system.type === "defense") ?? null;
+      const pkg = await this.prompt(target, {
+        skill: defaultSkill,
+        attribute: defaultSkill?.system.attribute ?? "deftness",
+        isDefense: true,
+        title: game.i18n.format("CLASH.Roll.DefendAgainst", { name: flags.skillName })
+      });
+      if (!pkg) return;
+      opposition = {
+        name: flags.targetName ?? target.name,
+        skillName: pkg.skill?.name ?? game.i18n.format("CLASH.Roll.UntrainedLabel", {
+          attribute: game.i18n.localize(CLASH.attributes[pkg.attribute])
+        }),
+        formula: pkg.formula,
+        die: target.attributeDie(pkg.attribute)
+      };
+    } else {
+      opposition = await this.#promptTaskPool();
+      if (!opposition) return;
+    }
+
+    // Support cutoff: half the die size of the opposing pool (d8 task -> 4).
+    const cutoff = Math.ceil(dieSize(opposition.die) / 2);
+
+    // Roll everything at the same instant; ties repeat the entire CLASH.
+    const rolls = [];
+    let leadRoll, oppositionRoll, supportResults, groupTotal, oppositionTotal;
+    let rerollCount = -1;
+    let guard = 0;
+    do {
+      leadRoll = await new Roll(flags.formula).evaluate();
+      oppositionRoll = await new Roll(opposition.formula).evaluate();
+      supportResults = [];
+      for (const s of flags.supporters) {
+        const roll = await new Roll(`1${s.die}`).evaluate();
+        rolls.push(roll);
+        supportResults.push({ ...s, total: roll.total, success: roll.total >= cutoff });
+      }
+      rolls.push(leadRoll, oppositionRoll);
+      groupTotal = leadRoll.total + supportResults.reduce((sum, s) => sum + (s.success ? s.total : 0), 0);
+      oppositionTotal = oppositionRoll.total;
+      rerollCount++;
+    } while (groupTotal === oppositionTotal && guard++ < 20);
+
+    const groupWins = groupTotal > oppositionTotal;
+    const failedSupports = supportResults.filter(s => !s.success).length;
+    const complication = flags.supporters.length > 0 && failedSupports > flags.supporters.length / 2;
+    const damage = groupWins && flags.isAttack && target ? groupTotal - oppositionTotal : 0;
+    const severity = severityForDamage(damage);
+
+    const context = {
+      leadName: flags.leadName,
+      leadImg: flags.leadImg,
+      skillName: flags.skillName,
+      oppositionName: opposition.name,
+      oppositionSkillName: opposition.skillName ?? null,
+      groupTotal,
+      oppositionTotal,
+      groupWins,
+      cutoff,
+      cutoffDie: opposition.die,
+      leadTotal: leadRoll.total,
+      leadRollHTML: await leadRoll.render(),
+      oppositionRollHTML: await oppositionRoll.render(),
+      supports: supportResults,
+      hasSupports: supportResults.length > 0,
+      complication,
+      failedSupports,
+      hadRerolls: rerollCount > 0,
+      rerollCount,
+      damage,
+      severity,
+      severityLabel: severity ? game.i18n.localize(CLASH.injuries[severity].label) : null,
+      winnerName: groupWins ? flags.leadName : opposition.name
+    };
+    const content = await foundry.applications.handlebars.renderTemplate(TEMPLATES.groupResultCard, context);
+
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor: target ?? undefined }),
+      content,
+      rolls,
+      flags: {
+        [SYS]: {
+          card: "group-result",
+          resolves: message.id,
+          applied: false,
+          targetUuid: flags.targetUuid,
+          attackerWins: groupWins,
+          damage,
+          severity,
+          skillName: flags.skillName,
+          successActorUuid: groupWins ? flags.leadUuid : null,
+          successSkillId: groupWins ? flags.skillId : null
+        }
+      }
+    });
+
+    if (message.canUserModify(game.user, "update")) {
+      await message.update({ [`flags.${SYS}.resolved`]: true });
+    }
+  }
+
+  /** GM dialog defining an opposing task pool for an untargeted Group CLASH. */
+  static async #promptTaskPool() {
+    const dieOptions = CLASH.dieSteps
+      .map(d => `<option value="${d}" ${d === "d8" ? "selected" : ""}>${d}</option>`)
+      .join("");
+    const content = `
+      <p class="hint">${game.i18n.localize("CLASH.Group.TaskHint")}</p>
+      <div class="form-group">
+        <label>${game.i18n.localize("CLASH.Group.TaskDice")}</label>
+        <input type="number" name="count" value="3" min="1" max="12" step="1"/>
+      </div>
+      <div class="form-group">
+        <label>${game.i18n.localize("CLASH.Group.TaskDie")}</label>
+        <select name="die">${dieOptions}</select>
+      </div>
+      <div class="form-group">
+        <label>${game.i18n.localize("CLASH.Roll.Situational")}</label>
+        <input type="number" name="modifier" value="0" step="1"/>
+      </div>`;
+    const result = await foundry.applications.api.DialogV2.wait({
+      window: { title: game.i18n.localize("CLASH.Group.TaskTitle"), icon: "fa-solid fa-mountain" },
+      position: { width: 360 },
+      classes: ["clash"],
+      content,
+      rejectClose: false,
+      buttons: [
+        {
+          action: "ok",
+          label: game.i18n.localize("CLASH.Group.Resolve"),
+          icon: "fa-solid fa-dice",
+          default: true,
+          callback: (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object
+        },
+        { action: "cancel", label: game.i18n.localize("CLASH.Cancel"), callback: () => null }
+      ]
+    });
+    if (!result || typeof result !== "object") return null;
+
+    const count = Math.clamp(Number(result.count) || 3, 1, 12);
+    const die = CLASH.dieSteps.includes(result.die) ? result.die : "d8";
+    const modifier = Number(result.modifier) || 0;
+    let formula = `${count}${die}`;
+    if (modifier !== 0) formula += modifier > 0 ? ` + ${modifier}` : ` - ${Math.abs(modifier)}`;
+    return {
+      name: game.i18n.localize("CLASH.Group.TheTask"),
+      skillName: null,
+      formula,
+      die
+    };
+  }
+
+  /* -------------------------------------------- */
   /*  Treatment (Stabilization)                   */
   /* -------------------------------------------- */
 
   /**
-   * Resolve a Treatment CLASH: healer's pool vs the target's worst unstabilized Injury Die.
+   * Resolve a Treatment CLASH: healer's pool vs the target's Injury Die for their injury level.
    * @param {object} pkg      Healer roll package.
    * @param {Actor} target    The injured actor.
    */
   static async #resolveTreatment(pkg, target) {
-    const injury = target.system.worstUnstabilizedInjury;
-    const injuryDie = CLASH.injuries[injury.level].die;
+    const level = target.system.injury.level ?? 0;
+    const injuryDie = target.system.injuryDie;
+    const injuryLabelKey = target.system.injuryLabelKey;
 
-    // Lethal injuries (level 6) have no injury die; at that point the patient is dying/dead.
+    // Lethal (level 6+) has no injury die; at that point the patient is dying/dead.
     if (!injuryDie) {
       return ui.notifications.warn(game.i18n.localize("CLASH.Warn.LethalUntreatable"));
     }
 
+    // Healer and injury pools roll together.
+    await pkg.roll.evaluate();
     let healerTotal = pkg.roll.total;
     const injuryRoll = await new Roll(`1${injuryDie}`).evaluate();
     let injuryTotal = injuryRoll.total;
@@ -488,7 +813,7 @@ export class ClashRoller {
 
     const success = healerTotal > injuryTotal;
     const canApply = target.canUserModify(game.user, "update");
-    if (success && canApply) await target.stabilizeAll();
+    if (success && canApply) await target.stabilize();
 
     const context = {
       healerName: pkg.actor.name,
@@ -496,7 +821,7 @@ export class ClashRoller {
       targetName: target.name,
       targetImg: target.img,
       skillName: pkg.skill?.name ?? game.i18n.localize("CLASH.Treatment.Untrained"),
-      injuryLabel: game.i18n.localize(CLASH.injuries[injury.level].label),
+      injuryLabel: game.i18n.localize(injuryLabelKey ?? CLASH.injuries[Math.min(6, level)].label),
       injuryDie,
       healerTotal,
       injuryTotal,

@@ -29,9 +29,8 @@ export class ClashCharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2
       toggleEquip: ClashCharacterSheet.#onToggleEquip,
       useItem: ClashCharacterSheet.#onUseItem,
       addInjury: ClashCharacterSheet.#onAddInjury,
-      deleteInjury: ClashCharacterSheet.#onDeleteInjury,
+      clearInjury: ClashCharacterSheet.#onClearInjury,
       restoreInjury: ClashCharacterSheet.#onRestoreInjury,
-      setBurn: ClashCharacterSheet.#onSetBurn,
       takeBreak: ClashCharacterSheet.#onTakeBreak,
       coreRest: ClashCharacterSheet.#onCoreRest,
       useShine: ClashCharacterSheet.#onUseShine,
@@ -86,16 +85,30 @@ export class ClashCharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2
       };
     });
 
-    const injuries = system.injuries.map(injury => ({
-      ...injury,
-      severityLabel: game.i18n.localize(CLASH.injuries[injury.level].label),
-      die: CLASH.injuries[injury.level].die,
-      levelOptions: Object.entries(CLASH.injuries).map(([lvl, cfg]) => ({
-        value: Number(lvl),
-        label: `${game.i18n.localize(cfg.label)} (-${lvl})`,
-        selected: Number(lvl) === injury.level
-      }))
-    }));
+    const injuryLevel = system.injury.level ?? 0;
+    const injury = {
+      level: injuryLevel,
+      stabilized: system.injury.stabilized !== false,
+      severityLabel: system.injuryLabelKey ? game.i18n.localize(system.injuryLabelKey) : game.i18n.localize("CLASH.Injury.NoneShort"),
+      die: system.injuryDie,
+      needsStabilization: system.needsStabilization,
+      levelOptions: [
+        { value: 0, label: game.i18n.localize("CLASH.Injury.NoneShort"), selected: injuryLevel === 0 },
+        ...Object.entries(CLASH.injuries).map(([lvl, cfg]) => ({
+          value: Number(lvl),
+          label: `${game.i18n.localize(cfg.label)} (-${lvl})`,
+          selected: Number(lvl) === injuryLevel
+        }))
+      ]
+    };
+    // Preserve levels above 6 from legacy accumulation so the select still shows a value.
+    if (injuryLevel > 6 && !injury.levelOptions.some(o => o.selected)) {
+      injury.levelOptions.push({
+        value: injuryLevel,
+        label: `${game.i18n.localize("CLASH.Injury.lethal")} (-${injuryLevel})`,
+        selected: true
+      });
+    }
 
     const equipment = actor.items.filter(i => i.type === "equipment").sort((a, b) => a.name.localeCompare(b.name));
 
@@ -108,7 +121,7 @@ export class ClashCharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2
       isNPC: actor.type === "npc",
       editable: this.isEditable,
       attributes,
-      injuries,
+      injury,
       injuryPenalty: system.injuryPenalty,
       dead: system.dead,
       burnPips: Array.fromRange(system.burn.max, 1).map(i => ({ index: i, filled: i <= system.burn.value })),
@@ -178,28 +191,6 @@ export class ClashCharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2
   }
 
   /* -------------------------------------------- */
-  /*  Form Handling                               */
-  /* -------------------------------------------- */
-
-  /**
-   * Convert index-keyed injury objects back into a proper array, merging with
-   * existing rows so unrendered fields are preserved.
-   * @override
-   */
-  _processFormData(event, form, formData) {
-    const data = super._processFormData(event, form, formData);
-    const injuries = data.system?.injuries;
-    if (injuries && !Array.isArray(injuries)) {
-      const existing = this.actor.system.injuries;
-      data.system.injuries = Object.values(injuries).map(row => {
-        const current = existing.find(i => i.id === row.id) ?? {};
-        return { ...current, ...row };
-      });
-    }
-    return data;
-  }
-
-  /* -------------------------------------------- */
   /*  Drag and Drop                               */
   /* -------------------------------------------- */
 
@@ -255,9 +246,11 @@ export class ClashCharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2
   }
 
   static async #onSetDie(event, target) {
+    if (!this.isEditable) return;
     const attribute = target.closest("[data-attribute]")?.dataset.attribute;
     const die = target.dataset.die;
-    if (!attribute || !die) return;
+    if (!attribute || !CLASH.dieSteps.includes(die)) return;
+    if (this.actor.system.attributes[attribute] === die) return;
     await this.actor.update({ [`system.attributes.${attribute}`]: die });
   }
 
@@ -320,22 +313,24 @@ export class ClashCharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2
   }
 
   static async #onAddInjury() {
-    const injuries = this.actor.system.injuries.map(i => ({ ...i }));
-    injuries.push({ id: foundry.utils.randomID(), level: 1, description: "", stabilized: false });
-    await this.actor.update({ "system.injuries": injuries });
+    await this.actor.addInjury(1);
   }
 
-  static async #onDeleteInjury(event, target) {
-    const id = target.closest("[data-injury-id]")?.dataset.injuryId;
-    if (id) await this.actor.removeInjury(id);
+  static async #onClearInjury() {
+    if ((this.actor.system.injury.level ?? 0) <= 0) return;
+    const confirmed = await foundry.applications.api.DialogV2.confirm({
+      window: { title: game.i18n.localize("CLASH.Injury.Clear") },
+      content: `<p>${game.i18n.localize("CLASH.Injury.ClearConfirm")}</p>`,
+      rejectClose: false
+    });
+    if (confirmed) await this.actor.clearInjury();
   }
 
-  static async #onRestoreInjury(event, target) {
-    const id = target.closest("[data-injury-id]")?.dataset.injuryId;
-    const injury = this.actor.system.injuries.find(i => i.id === id);
-    if (!injury) return;
+  static async #onRestoreInjury() {
+    const level = this.actor.system.injury.level ?? 0;
+    if (level <= 0) return;
 
-    const max = Math.min(injury.level, Math.floor(this.actor.system.burn.value / 2));
+    const max = Math.min(level, Math.floor(this.actor.system.burn.value / 2));
     if (max < 1) {
       return ui.notifications.warn(game.i18n.localize("CLASH.Warn.RestorationNoCharges"));
     }
@@ -360,14 +355,7 @@ export class ClashCharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2
       ]
     });
     if (!result || typeof result !== "number") return;
-    await this.actor.restoreInjury(id, Math.clamp(result, 1, max));
-  }
-
-  static async #onSetBurn(event, target) {
-    const index = Number(target.dataset.index);
-    const current = this.actor.system.burn.value;
-    const value = index === current ? index - 1 : index;
-    await this.actor.update({ "system.burn.value": Math.clamp(value, 0, this.actor.system.burn.max) });
+    await this.actor.restoreInjury(Math.clamp(result, 1, max));
   }
 
   static async #onTakeBreak() {

@@ -1,4 +1,4 @@
-import { CLASH } from "../config.mjs";
+import { CLASH, injuryDieForLevel, injuryLabelKeyForLevel } from "../config.mjs";
 
 const fields = foundry.data.fields;
 
@@ -21,25 +21,42 @@ export class ClashActorBase extends foundry.abstract.TypeDataModel {
         value: new fields.NumberField({ required: true, integer: true, min: 0, initial: CLASH.maxBurnCharges }),
         max: new fields.NumberField({ required: true, integer: true, min: 0, initial: CLASH.maxBurnCharges })
       }),
-      injuries: new fields.ArrayField(new fields.SchemaField({
-        id: new fields.StringField({ required: true }),
-        level: new fields.NumberField({ required: true, integer: true, min: 1, max: 6, initial: 1 }),
-        description: new fields.StringField({ required: false, initial: "" }),
-        stabilized: new fields.BooleanField({ initial: false })
-      })),
+      injury: new fields.SchemaField({
+        level: new fields.NumberField({ required: true, integer: true, min: 0, initial: 0 }),
+        stabilized: new fields.BooleanField({ initial: true })
+      }),
       concept: new fields.StringField({ required: false, initial: "" }),
       biography: new fields.HTMLField(),
       notes: new fields.HTMLField()
     };
   }
 
+  /**
+   * Convert legacy per-wound `injuries[]` into a single injury level.
+   * @override
+   */
+  static migrateData(source) {
+    source = super.migrateData(source);
+    if (Array.isArray(source.injuries)) {
+      const level = source.injuries.reduce((sum, i) => sum + (Number(i?.level) || 0), 0);
+      const stabilized = level === 0
+        || (source.injuries.length > 0 && source.injuries.every(i => i.stabilized));
+      source.injury = { level, stabilized };
+      delete source.injuries;
+    }
+    return source;
+  }
+
   /** @override */
   prepareDerivedData() {
     super.prepareDerivedData();
 
-    // Cumulative injury penalty (positive number, subtracted from rolls).
-    this.injuryPenalty = this.injuries.reduce((sum, i) => sum + (i.level ?? 0), 0);
-    this.dead = this.injuryPenalty >= CLASH.deathThreshold;
+    const level = Math.max(0, this.injury?.level ?? 0);
+    this.injuryPenalty = level;
+    this.dead = level >= CLASH.deathThreshold;
+    this.needsStabilization = level > 0 && !this.injury.stabilized;
+    this.injuryDie = injuryDieForLevel(level);
+    this.injuryLabelKey = injuryLabelKeyForLevel(level);
 
     // Skill slot usage per attribute.
     this.slots = {};
@@ -51,12 +68,5 @@ export class ClashActorBase extends foundry.abstract.TypeDataModel {
       const attr = item.system.attribute;
       if (this.slots[attr]) this.slots[attr].used += 1;
     }
-  }
-
-  /** The highest unstabilized injury, or null. */
-  get worstUnstabilizedInjury() {
-    return this.injuries
-      .filter(i => !i.stabilized)
-      .sort((a, b) => b.level - a.level)[0] ?? null;
   }
 }

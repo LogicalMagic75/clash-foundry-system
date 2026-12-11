@@ -19,8 +19,19 @@
     </div>
   </div>
 
+  {{#if hasAttackBurns}}{{> "systems/clash-system/templates/chat/burn-tags.hbs" burns=attackBurns}}{{/if}}
   {{#if hasDefenseBurns}}{{> "systems/clash-system/templates/chat/burn-tags.hbs" burns=defenseBurns}}{{/if}}
-  {{{defenseRollHTML}}}
+
+  <div class="clash-roll-pair">
+    <div class="clash-roll-block">
+      <label>{{attackerName}}</label>
+      {{{attackRollHTML}}}
+    </div>
+    <div class="clash-roll-block">
+      <label>{{defenderName}}</label>
+      {{{defenseRollHTML}}}
+    </div>
+  </div>
 
   {{#if hadRerolls}}
   <p class="clash-hint"><i class="fa-solid fa-rotate"></i> {{clashLoc "CLASH.Chat.TieRerolled"}} ({{rerolls.length}})</p>
