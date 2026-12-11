@@ -25,6 +25,3 @@ Thumbs.db
 *~
 .packs-tmp/
 
-# Documentation folder (API references, not needed in repo)
-docs/
-

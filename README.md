@@ -2,13 +2,16 @@
 
 The official Foundry VTT system for **CLASH: The Opposed-Roll, Skill-Based RPG System** (v1 RELEASE rules). Built for Foundry VTT **v13** on the modern application framework (TypeDataModels, ApplicationV2, DialogV2) with full automation of the CLASH engine.
 
+The rules implemented here are those of the **CLASH Core Rules** (First Edition v1.0 Release), which is the authority for this project: where this system's behavior differs, the rules win.
+
 ## Features
 
 ### The CLASH Engine
 - **One-click skill rolls** with a full roll dialog: The Upper Hand, situational modifiers, extra dice, and injury penalties applied automatically.
-- **Opposed CLASHes**: target a token and roll — the defender (player or GM) answers from the chat card, ties auto-reroll, and the result card shows both totals, the winner, damage, and severity.
-- **One-click Apply Injury** for the GM: creates the correct severity injury and un-stabilizes existing wounds, with automatic death detection at −6.
-- **Treatment**: roll a Stabilization skill at an injured target and the system resolves it against their worst unstabilized Injury Die.
+- **Simultaneous opposed CLASHes**: target a token and roll — your pool is locked in and *held* (Burns committed, dice unrolled). The defense dialog pops up automatically on the defending player's client (or the GM's, for NPCs); when they confirm, both pools roll and reveal in the same instant, ties auto-reroll, and the result card shows both rolls, the winner, damage, and severity.
+- **Group CLASHes**: check *Lead a Group CLASH* in the roll dialog; allies join from the chat card, each adding a single die of their rating in the Lead's attribute. On resolve, everything rolls at once — support dice that meet the cutoff (half the opposing die size) add to the Lead's total, and the result flags a complication when more than half the supports fail.
+- **One-click Apply Injury** for the GM: adds the hit's severity to the character's single injury level and unstabilizes it, with automatic death detection at level 6.
+- **Treatment**: roll a Stabilization skill at an injured target and the system resolves it against their Injury Die for that level (one stabilization for the whole injury).
 
 ### Burns, Gambits & Shine
 - **Burn Charges** (6 max) tracked as clickable pips in the sheet header.
@@ -19,7 +22,7 @@ The official Foundry VTT system for **CLASH: The Opposed-Roll, Skill-Based RPG S
 
 ### Rests & Recovery
 - **Break**: restores all Burn Charges and refreshes per-rest items.
-- **Core Rest**: everything a Break does, plus injury progression — stabilized injuries improve, unstabilized injuries worsen — with a full chat summary.
+- **Core Rest**: everything a Break does, plus injury progression — a stabilized injury improves one level, an unstabilized injury worsens — with a full chat summary.
 
 ### Combat
 - Initiative uses each combatant's **Initiative skill pool** (or untrained Deftness), minus injury penalties.
@@ -49,7 +52,11 @@ Plain ES modules — no bundler. The only build step is compendium compilation:
 ```bash
 npm install
 npm run build:packs   # compiles packs-src/*.json into packs/ (LevelDB)
+npm test              # rule constants, pack content, manifest, localization, syntax
+npm run verify        # tests, then a full pack rebuild
 ```
+
+The tests use Node's built-in runner and never load Foundry, so they cover data and static checks — not sheets or live rolls. Those still need an in-world `F5` playtest.
 
 Project layout:
 
@@ -65,6 +72,7 @@ templates/           Handlebars templates (actor, item, chat, dialog)
 packs-src/           Compendium source JSON (edit these, then rebuild)
 packs/               Compiled LevelDB packs (generated)
 scripts/             build-packs.mjs
+tests/               node:test suite (no Foundry runtime required)
 ```
 
 ## License

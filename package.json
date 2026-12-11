@@ -5,7 +5,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build:packs": "node scripts/build-packs.mjs"
+    "build:packs": "node scripts/build-packs.mjs",
+    "test": "node --test",
+    "verify": "npm test && npm run build:packs"
   },
   "devDependencies": {
     "@foundryvtt/foundryvtt-cli": "^1.0.3"

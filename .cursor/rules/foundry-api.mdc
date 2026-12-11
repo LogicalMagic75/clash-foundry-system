@@ -1,5 +1,10 @@
 ---
 alwaysApply: true
 ---
+Design for Foundry version 14+
 
-
+Reference 
+[https://foundryvtt.com/api/](https://foundryvtt.com/api/)
+[https://foundryvtt.com/api/modules/foundry.documents.html](https://foundryvtt.com/api/modules/foundry.documents.html)
+[https://foundryvtt.com/api/hierarchy.html](https://foundryvtt.com/api/hierarchy.html)
+for the v14 structural standards before writing any code.
