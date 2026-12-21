@@ -24,7 +24,12 @@ const COLLECTIONS = {
   JournalEntry: "journal"
 };
 
-/** Deterministic 16-character alphanumeric id from a seed string. */
+/**
+ * Deterministic 16-character alphanumeric id from a seed string.
+ * An explicit `_id` in packs-src is always preserved. Before renaming a
+ * document, or referencing it from another document, give it an explicit
+ * `_id`: otherwise its id is derived from its current name and changes.
+ */
 function makeId(seed) {
   const hash = createHash("sha256").update(seed).digest("base64").replace(/[^a-zA-Z0-9]/g, "");
   return hash.slice(0, 16);

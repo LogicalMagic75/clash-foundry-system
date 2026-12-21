@@ -126,20 +126,16 @@ export function registerHighStakesHooks() {
     HighStakes.apply(!!data.active, { sound: true });
   });
 
-  // While the spotlight is on, every CLASH card and every roll is public.
-  // The Secret CLASH is exempt: it is GM-only by design, not by roll mode.
+  // While the spotlight is on, CLASH cards are public. Other systems' rolls
+  // (and plain whispers) are left alone. The Secret CLASH is exempt: it is
+  // GM-only by design, not by roll mode.
   Hooks.on("preCreateChatMessage", message => {
     if (!HighStakes.active) return;
     const flags = message.flags?.[SYS];
-    if (flags?.card === "secret") return;
-    const hasRolls = (message.rolls?.length ?? 0) > 0;
-    if (!flags && !hasRolls) return;
+    if (!flags || flags.card === "secret") return;
 
-    const changes = { whisper: [], blind: false };
-    if (flags) {
-      changes.flags = foundry.utils.deepClone(message.flags);
-      changes.flags[SYS].highStakes = true;
-    }
+    const changes = { whisper: [], blind: false, flags: foundry.utils.deepClone(message.flags) };
+    changes.flags[SYS].highStakes = true;
     message.updateSource(changes);
   });
 }

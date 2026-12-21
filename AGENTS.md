@@ -62,5 +62,6 @@ Only the points most often gotten wrong are listed here. This is not a rules sou
   3. `lang/en.json` keys, and
   4. Any roll dialog or chat card logic that consumes that field.
 - **Verify before committing:** run `npm test` (rule constants, compendium content, manifest paths, localization keys, forbidden legacy APIs, and module syntax) and `npm run build:packs` after editing `packs-src/`. Compiled `packs/` are build output and are not committed; run `npm run build:packs` after cloning before launching the system or running the tests. The tests never load Foundry, so UI and runtime behavior still need an in-world `F5` playtest.
+- **Compendium ids:** a `packs-src` document may omit `_id`, in which case the build derives one from its name. Before renaming a document or referencing it from another document, set an explicit `_id` so the id stays stable.
 - Summarize every modified file path at the end of a multi-file change so it can be tested immediately in Foundry VTT.
 - **Single-source the documentation:** When a change alters rules, API usage, or code behavior, update the owning document from the map in §1. Do not add a new summary document or restate the rules in code comments.

@@ -173,12 +173,6 @@ export class ClashCombat extends Combat {
     return this;
   }
 
-  /** @deprecated Per-round initiative opens with {@link ClashCombat#startInitiative}. */
-  async recalibrateInitiative() {
-    await this.startInitiative();
-    return this;
-  }
-
   /* -------------------------------------------- */
   /*  Initiative groups                           */
   /* -------------------------------------------- */

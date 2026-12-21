@@ -105,11 +105,6 @@ export class ClashActor extends Actor {
     await this.update({ "system.injury.stabilized": true });
   }
 
-  /** @deprecated Prefer {@link ClashActor#stabilize}. */
-  async stabilizeAll() {
-    return this.stabilize();
-  }
-
   /**
    * Restoration Burn: instantly heal injury levels at 2 charges per level.
    * @param {number} levels - Levels of injury to remove.

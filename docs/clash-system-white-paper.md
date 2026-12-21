@@ -412,7 +412,7 @@ These wrap Foundry documents with game methods. Sheets and chat should call thes
 | `spendBurn(n)` | Deducts charges; warns and returns `false` if short |
 | `addInjury(level)` | Adds severity to `injury.level`, unstabilizes, posts death card if level ≥ 6 |
 | `clearInjury` | Sets level 0 / stabilized |
-| `stabilize` (`stabilizeAll` alias) | Sets `injury.stabilized: true` |
+| `stabilize` | Sets `injury.stabilized: true` |
 | `restoreInjury(levels)` | Spend 2×levels, reduce level, mark stabilized |
 | `takeBreak` | Burn = max, refresh items, chat |
 | `coreRest` | Break + injury progression, death warning in the rest card |
@@ -561,7 +561,7 @@ The harness lists every `character` actor and their skills as a session overview
 
 Applying the choice updates the documents with `{ clashAuthorized: true }`, clears `trainable`, and posts a public summary. The GM controls *when* training is offered; the player makes the choice.
 
-**Permission requests (`module/permissions.mjs`):** a non-GM's change to a skill's `name`, `level`, `attribute`, `type`, `range`, `source` or `trainable` (on create, update, or delete), or to an attribute die, is cancelled in `_preCreate` / `_preUpdate` / `_preDelete` and whispered to the GM as a `skill-request` card. The GM **Approves** (the sanitized change is re-applied with `{ clashAuthorized: true }`) or **Denies** it. Advancement marks (`success`, `breakthrough`) and descriptive fields (description, image) are not gated. A character in **creation mode** (`actor.getFlag("clash-system", "creationMode")`, toggled by the GM on the Advancement tab) is exempt, as is any change carrying `{ clashAuthorized: true }`. Because drag/drop, inline sheet edits and the item sheet all pass through the document lifecycles, they are all covered.
+**Permission requests (`module/permissions.mjs`):** a non-GM's change to a skill's `name`, `level`, `attribute`, `type`, `range`, `source` or `trainable` (on create, update, or delete), or to an attribute die, is cancelled in `_preCreate` / `_preUpdate` / `_preDelete` and whispered to the GM as a `skill-request` card. The GM **Approves** (the sanitized change is re-applied with `{ clashAuthorized: true }`) or **Denies** it. Advancement marks (`success`, `breakthrough`) and descriptive fields (description, image) are not gated. A character in **creation mode** (`actor.getFlag("clash-system", "creationMode")`, toggled by the GM on the Advancement tab) is exempt, as is any change carrying `{ clashAuthorized: true }`. Because drag/drop, inline sheet edits and the item sheet all pass through the document lifecycles, they are all covered. This is table etiquette, not a security boundary: `clashAuthorized` and the creation-mode flag are client-settable.
 
 ### 9.8 Secret CLASH (`SecretClash`)
 
@@ -831,7 +831,7 @@ Initiative is rolled at the start of every round (Core Rules §6.2). Because eve
 **Tracker and controls**
 
 - `renderCombatTracker` calls `ClashInitiative.decorateTracker`: inserts `.clash-initiative-banner` (waiting / your-turn / complete) before the tracker part, marks pending rows `.clash-initiative-pending`, grouped rows `.clash-initiative-grouped`, and adds a `.clash-group-badge`.
-- `ClashCombat#rollNPC` → `rollAutomatic()`, `#rollAll` → `rollAutomatic({all:true})`; `#nextTurn` while awaiting initiative rolls for everyone rather than skipping combatants; `#resetAll` re-opens the round (turn `null` while players are awaited, then `startInitiative`); `#recalibrateInitiative` is a deprecated alias of `startInitiative`.
+- `ClashCombat#rollNPC` → `rollAutomatic()`, `#rollAll` → `rollAutomatic({all:true})`; `#nextTurn` while awaiting initiative rolls for everyone rather than skipping combatants; `#resetAll` re-opens the round (turn `null` while players are awaited, then `startInitiative`).
 - `createCombatant` / `updateCombatant` (revived or cleared) and `ready` re-roll or re-prompt as needed so late joiners and reconnecting clients get a score.
 - `_onUpdate` adds `combatants: []` to groups-only updates so core re-sorts the turn order when a group's shared score changes.
 
