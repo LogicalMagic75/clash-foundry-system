@@ -94,4 +94,9 @@ tests/               node:test suite (no Foundry runtime required)
 
 ## License
 
-CLASH rules and content © Jason Hitsman. System code provided for use with Foundry Virtual Tabletop. The Foundry system implementation was created with AI assistance.
+CLASH rules and content © Jason Hitsman.
+
+- The rules text, art, documentation, and compendium content are licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/), matching the CLASH Core Rules PDF.
+- The system code is licensed under the [MIT License](https://opensource.org/license/mit).
+
+See [LICENSE](LICENSE) for the full terms of each. The Foundry system implementation was created with AI assistance.
