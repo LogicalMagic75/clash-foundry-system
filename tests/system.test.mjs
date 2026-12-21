@@ -45,18 +45,12 @@ test("declared actor and item types have data models", () => {
   assert.deepEqual(Object.keys(manifest.documentTypes?.Item ?? {}).sort(), ["equipment", "skill"]);
 });
 
-test("every declared compendium has a compiled pack and a matching source file", () => {
+test("every declared compendium has a matching source file", () => {
   const packs = manifest.packs ?? [];
   assert.ok(packs.length > 0);
   assert.equal(new Set(packs.map(pack => pack.name)).size, packs.length, "duplicate pack names");
 
   for (const pack of packs) {
-    const dir = path.join(ROOT, pack.path);
-    assert.ok(existsSync(dir), `missing pack folder ${pack.path}`);
-    const files = readdirSync(dir);
-    assert.ok(files.includes("CURRENT"), `${pack.path} is not compiled (no CURRENT)`);
-    assert.ok(files.some(file => file.endsWith(".ldb")), `${pack.path} has no LevelDB data`);
-
     const source = readJSON(`packs-src/${pack.name}.json`);
     assert.equal(source.type, pack.type, `packs-src/${pack.name}.json type does not match the manifest`);
   }
@@ -69,6 +63,21 @@ test("every declared compendium has a compiled pack and a matching source file",
 
   const folded = new Set((manifest.packFolders ?? []).flatMap(folder => folder.packs ?? []));
   for (const pack of packs) assert.ok(folded.has(pack.name), `${pack.name} is not in a pack folder`);
+});
+
+test("compiled packs are complete once packs/ has been built", t => {
+  const packs = manifest.packs ?? [];
+  if (!packs.some(pack => existsSync(path.join(ROOT, pack.path)))) {
+    t.skip("packs/ is build output; run npm run build:packs first");
+    return;
+  }
+  for (const pack of packs) {
+    const dir = path.join(ROOT, pack.path);
+    assert.ok(existsSync(dir), `missing pack folder ${pack.path}`);
+    const files = readdirSync(dir);
+    assert.ok(files.includes("CURRENT"), `${pack.path} is not compiled (no CURRENT)`);
+    assert.ok(files.some(file => file.endsWith(".ldb")), `${pack.path} has no LevelDB data`);
+  }
 });
 
 test("every template referenced by code or a partial exists", () => {

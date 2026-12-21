@@ -38,6 +38,16 @@ test("every compendium source file parses and names its collection", () => {
     assert.ok(Array.isArray(pack.documents) && pack.documents.length > 0, `${file}: no documents`);
     const names = pack.documents.map(doc => doc.name);
     assert.equal(new Set(names).size, names.length, `${file}: duplicate document names`);
+
+    // Ids are frozen in source so renames do not change a document's identity.
+    const ids = pack.documents.flatMap(doc => [
+      doc._id,
+      ...(doc.items ?? []).map(item => item._id),
+      ...(doc.pages ?? []).map(page => page._id)
+    ]);
+    assert.ok(ids.every(id => typeof id === "string" && /^[A-Za-z0-9]{16}$/.test(id)),
+      `${file}: every document, item and page needs a frozen _id (npm run freeze:ids)`);
+    assert.equal(new Set(ids).size, ids.length, `${file}: duplicate document ids`);
   }
 });
 
