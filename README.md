@@ -4,6 +4,11 @@ The official Foundry VTT system for **CLASH: The Opposed-Roll, Skill-Based RPG S
 
 The rules implemented here are those of the **CLASH Core Rules** (First Edition v1.0 Release), which is the authority for this project: where this system's behavior differs, the rules win.
 
+## Credits and disclosure
+
+- **Game design and rules:** Jason Hitsman. The CLASH rules set, its terminology, and the Core Rules text are his design and remain his intellectual property.
+- **Foundry VTT system:** Created with AI assistance. The code, templates, styles, documentation, and tests in this repository were produced with the help of AI coding tools, directed and reviewed by Jason Hitsman.
+
 ## Features
 
 ### The CLASH Engine
@@ -89,4 +94,4 @@ tests/               node:test suite (no Foundry runtime required)
 
 ## License
 
-CLASH rules and content © Jason Hitsman. System code provided for use with Foundry Virtual Tabletop.
+CLASH rules and content © Jason Hitsman. System code provided for use with Foundry Virtual Tabletop. The Foundry system implementation was created with AI assistance.
