@@ -441,8 +441,8 @@ See [§12](#12-combat-and-initiative).
 
 ## 9. The roll engine
 
-**Files:** `module/apps/clash-roller.mjs` (resolution flows) and `module/apps/roll-dialog.mjs` (pool configuration dialog)  
-**Classes:** `ClashRoller` and `RollDialog` — all static methods.
+**Files:** `module/apps/clash-roller.mjs` (action dispatch and the public API), `module/apps/roll-dialog.mjs` (pool configuration), `module/apps/opposed-clash.mjs` (opposed resolution) and `module/apps/group-clash.mjs` (Group CLASH).  
+**Classes:** `ClashRoller`, `RollDialog`, `OpposedClash` and `GroupClash` — all static methods.
 
 ### 9.1 Entry points
 
@@ -1108,7 +1108,8 @@ Use this list when a “bug” is actually a missing feature, or when adding aut
 | `module/apps/character-wizard.mjs` | Optional guided character creation window |
 | `module/apps/npc-wizard.mjs` | GM-only guided NPC creation window |
 | `module/apps/item-sheet.mjs` | Skill/equipment ApplicationV2 sheets |
-| `module/apps/clash-roller.mjs` | Opposed CLASH resolution, action dispatch and public API delegates |
+| `module/apps/clash-roller.mjs` | Action dispatch, Scale start and public API delegates |
+| `module/apps/opposed-clash.mjs` | Opposed CLASH defense, task-pool and unopposed resolution (`OpposedClash`) |
 | `module/apps/roll-dialog.mjs` | Shared skill/pool configuration dialog (`RollDialog`) |
 | `module/apps/opposition-dialog.mjs` | GM opposition / task-pool dialog (`OppositionDialog`) |
 | `module/apps/roll-utils.mjs` | Shared pool evaluation and result-message lookup |
