@@ -1,0 +1,382 @@
+/* ==========================================================================
+   CLASH — The Opposed-Roll RPG · Foundry VTT system styles
+   Brand tokens sampled from Core Rules v1 (Scribus: Black / White / ink #171615;
+   Clickuper headings, Merriweather body, Fredericka titles on black bands).
+   ========================================================================== */
+
+:root {
+  --clash-ink: #171615;
+  --clash-black: #000000;
+  --clash-white: #ffffff;
+  --clash-paper: #f5f4f1;
+  --clash-mid: #c8c6c0;
+  --clash-accent: var(--clash-white);
+  --clash-accent-bright: var(--clash-white);
+  --clash-gold: var(--clash-paper);
+  --clash-bg: var(--clash-ink);
+  --clash-bg-raised: #242322;
+  --clash-bg-inset: #0d0c0b;
+  --clash-border: #c8c6c0;
+  --clash-text: var(--clash-paper);
+  --clash-text-dim: #c8c6c0;
+  --clash-success: var(--clash-paper);
+  --clash-failure: var(--clash-white);
+  --clash-stabilized: var(--clash-mid);
+  --clash-font-display: "Arial Black", Impact, "Franklin Gothic Heavy", sans-serif;
+  --clash-font-body: Georgia, "Times New Roman", serif;
+}
+
+/* --------------------------------------------------------------------------
+   Sheet shell
+   -------------------------------------------------------------------------- */
+
+.application.clash {
+  --color-text-primary: var(--clash-text);
+  --color-text-secondary: var(--clash-text-dim);
+  --color-text-emphatic: var(--clash-white);
+  --color-form-label: var(--clash-text);
+  --color-form-label-hover: var(--clash-white);
+  --input-text-color: var(--clash-text);
+  --input-background-color: var(--clash-bg-inset);
+  --input-border-color: var(--clash-border);
+  --input-focus-outline-color: var(--clash-white);
+  --color-scrollbar: var(--clash-white);
+  --color-scrollbar-track: transparent;
+}
+
+.application.clash .window-content,
+.application.clash .form-footer {
+  --button-text-color: var(--clash-white);
+  --button-text-shadow-color: transparent;
+  --button-background-color: var(--clash-black);
+  --button-border-color: var(--clash-white);
+  --button-hover-text-color: var(--clash-ink);
+  --button-hover-background-color: var(--clash-white);
+  --button-hover-border-color: var(--clash-white);
+  --button-hover-text-shadow-color: transparent;
+}
+
+.application.clash .window-content {
+  background: var(--clash-bg);
+  color: var(--clash-text);
+  padding: 0;
+}
+
+.application.clash form {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.clash input[type="text"],
+.clash input[type="number"],
+.clash select {
+  background: var(--clash-bg-inset);
+  color: var(--clash-text);
+  border: 1px solid var(--clash-border);
+  border-radius: 3px;
+}
+
+.clash input[type="text"]:focus,
+.clash input[type="number"]:focus,
+.clash select:focus {
+  border-color: var(--clash-white);
+  outline: 2px solid var(--clash-white);
+  outline-offset: 1px;
+  box-shadow: none;
+}
+
+.clash select option {
+  background: var(--clash-bg-inset);
+  color: var(--clash-text);
+}
+
+/* High-contrast brand buttons: white type on black, invert on hover.
+   Variables are set on the button itself so Foundry's element-scoped
+   --button-* tokens cannot wash the label out. */
+.clash button:not(.header-control):not(.die-btn):not(.clash-step),
+.clash-card button,
+.chat-message.clash-message button {
+  --button-text-color: var(--clash-white);
+  --button-text-shadow-color: transparent;
+  --button-background-color: var(--clash-black);
+  --button-border-color: var(--clash-white);
+  --button-hover-text-color: var(--clash-ink);
+  --button-hover-background-color: var(--clash-white);
+  --button-hover-border-color: var(--clash-white);
+  --button-hover-text-shadow-color: transparent;
+  background: var(--clash-black);
+  color: var(--clash-white);
+  border: 2px solid var(--clash-white);
+  border-radius: 0;
+  cursor: pointer;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-shadow: none;
+  transition: background-color 0.12s, color 0.12s, border-color 0.12s;
+}
+
+.clash button:not(.header-control):not(.die-btn):not(.clash-step):hover:not(:disabled),
+.clash-card button:hover:not(:disabled),
+.chat-message.clash-message button:hover:not(:disabled) {
+  background: var(--clash-white);
+  color: var(--clash-ink);
+  border-color: var(--clash-white);
+  box-shadow: none;
+  text-shadow: none;
+}
+
+.clash button:not(.header-control):not(.die-btn):not(.clash-step):disabled,
+.clash-card button:disabled,
+.chat-message.clash-message button:disabled {
+  opacity: 0.45;
+  cursor: default;
+  color: var(--clash-white);
+  background: var(--clash-black);
+}
+
+.application.clash .form-footer {
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  background: var(--clash-black);
+  border-top: 2px solid var(--clash-white);
+}
+
+.application.clash .form-footer button.default {
+  --button-text-color: var(--clash-ink);
+  --button-background-color: var(--clash-white);
+  --button-hover-text-color: var(--clash-white);
+  --button-hover-background-color: var(--clash-black);
+  background: var(--clash-white);
+  color: var(--clash-ink);
+}
+
+.application.clash .form-footer button.default:hover:not(:disabled) {
+  background: var(--clash-black);
+  color: var(--clash-white);
+}
+
+.application.clash .form-footer button[data-action="cancel"] {
+  background: transparent;
+}
+
+.clash a {
+  cursor: pointer;
+}
+
+.clash a:hover {
+  color: var(--clash-white);
+  text-decoration: underline;
+}
+
+.clash .clash-hint {
+  font-size: 0.75rem;
+  color: var(--clash-text-dim);
+  font-style: italic;
+  margin: 0.25rem 0;
+}
+
+.clash .clash-empty {
+  color: var(--clash-text-dim);
+  font-style: italic;
+  text-align: center;
+  padding: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   Header
+   -------------------------------------------------------------------------- */
+
+.clash-sheet-header {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.75rem;
+  background: var(--clash-black);
+  border-bottom: 3px solid var(--clash-white);
+  flex: 0 0 auto;
+}
+
+.clash-portrait img {
+  width: 92px;
+  height: 92px;
+  object-fit: cover;
+  border: 2px solid var(--clash-border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.clash-portrait img:hover {
+  border-color: var(--clash-white);
+}
+
+.clash-identity {
+  flex: 2 1 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.clash-identity .clash-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  height: 2.2rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-family: var(--clash-font-display);
+}
+
+.clash-identity .clash-concept {
+  font-style: italic;
+  color: var(--clash-text-dim);
+}
+
+.clash-npc-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.clash-npc-row label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--clash-text-dim);
+}
+
+.clash-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.clash-brand img {
+  height: 22px;
+  border: none;
+  filter: invert(1);
+}
+
+.clash-brand span {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--clash-text-dim);
+}
+
+.clash-vitals {
+  flex: 1 1 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  align-items: flex-end;
+}
+
+.clash-burn {
+  text-align: right;
+}
+
+.clash-burn label {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--clash-text-dim);
+  margin-bottom: 0.2rem;
+}
+
+.clash-burn-count {
+  color: var(--clash-white);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.clash-burn-pips {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.clash .burn-pip {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--clash-border);
+  border-radius: 50%;
+  color: var(--clash-text-dim);
+  background: var(--clash-bg-inset);
+  pointer-events: none;
+  user-select: none;
+}
+
+.clash .burn-pip.filled {
+  color: var(--clash-ink);
+  border-color: var(--clash-white);
+  background: var(--clash-white);
+}
+
+.clash-status-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.clash-shine {
+  padding: 0.15rem 0.6rem;
+  color: var(--clash-white);
+  border-color: var(--clash-white);
+  background: var(--clash-black);
+}
+
+.clash-shine.used {
+  color: var(--clash-text-dim);
+  border-color: var(--clash-border);
+  background: var(--clash-bg-inset);
+}
+
+.clash-penalty {
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--clash-border);
+  border-radius: 3px;
+  color: var(--clash-text-dim);
+  background: var(--clash-bg-inset);
+}
+
+.clash-penalty.injured {
+  color: var(--clash-white);
+  border-color: var(--clash-white);
+  background: var(--clash-black);
+}
+
+.clash-penalty.dead {
+  background: var(--clash-black);
+  color: var(--clash-white);
+  border-color: var(--clash-white);
+}
+
+.clash-rest-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.clash-rest-row button {
+  padding: 0.15rem 0.6rem;
+  font-size: 0.8rem;
+}
+
+.clash-dead-banner {
+  flex-basis: 100%;
+  text-align: center;
+  background: var(--clash-black);
+  color: var(--clash-white);
+  font-weight: 700;
+  padding: 0.3rem;
+  border: 2px solid var(--clash-white);
+  border-radius: 0;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+

@@ -1,0 +1,511 @@
+/* --------------------------------------------------------------------------
+   Character Creation Wizard
+   -------------------------------------------------------------------------- */
+
+.clash-creation-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+}
+
+.clash-creation-row button {
+  width: auto;
+  font-size: 0.72rem;
+  padding: 0.15rem 0.5rem;
+}
+
+.clash-wizard-window .window-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0;
+}
+
+.clash-wizard {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  min-height: 0;
+}
+
+.clash-wizard-header,
+.clash-wizard-footer {
+  flex: 0 0 auto;
+}
+
+.clash-wizard-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 0.3rem;
+  scrollbar-color: var(--clash-white) transparent;
+}
+
+.clash-wizard-header {
+  border-bottom: 1px solid var(--clash-border);
+  padding-bottom: 0.5rem;
+}
+
+.clash-wizard-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.clash-wizard-steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--clash-text-dim);
+}
+
+.clash-wizard-steps li.active {
+  color: var(--clash-white);
+  font-weight: 700;
+}
+
+.clash-wizard-steps li.done {
+  color: var(--clash-paper);
+}
+
+.clash-wizard-steps .step-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 0.65rem;
+}
+
+.clash-wizard-step {
+  flex: 1;
+}
+
+.clash-wizard-step h2 {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 0.25rem;
+}
+
+.clash-wizard .form-group {
+  margin-bottom: 0.6rem;
+}
+
+.clash-wizard .form-group label {
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--clash-text-dim);
+  margin-bottom: 0.2rem;
+}
+
+.clash-wizard .form-group input,
+.clash-wizard .form-group textarea {
+  width: 100%;
+}
+
+.clash-wizard-budget {
+  font-size: 0.85rem;
+  border: 1px solid var(--clash-border);
+  padding: 0.25rem 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.clash-wizard-budget.unspent {
+  border-color: var(--clash-white);
+  font-weight: 700;
+}
+
+.clash-wizard-attributes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.clash-wizard-attributes li {
+  display: grid;
+  grid-template-columns: 7rem 1.6rem 2.4rem 6.5rem 1.6rem 1fr;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--clash-border);
+  padding: 0.25rem 0.5rem;
+}
+
+.clash-wizard-attributes .attr-name {
+  font-weight: 700;
+}
+
+.clash-wizard-attributes .attr-die {
+  text-align: center;
+  font-weight: 700;
+  color: var(--clash-gold);
+}
+
+.clash-wizard-attributes .attr-rank,
+.clash-wizard-attributes .attr-slots {
+  font-size: 0.75rem;
+  color: var(--clash-text-dim);
+}
+
+.clash-wizard-attributes button {
+  width: auto;
+  padding: 0.05rem 0.35rem;
+}
+
+.clash-wizard-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.clash-wizard-slot {
+  font-size: 0.7rem;
+  border: 1px solid var(--clash-border);
+  border-radius: 8px;
+  padding: 0 0.45rem;
+  color: var(--clash-text-dim);
+}
+
+.clash-wizard-slot.over {
+  color: var(--clash-white);
+  border-color: var(--clash-white);
+  font-weight: 700;
+}
+
+.clash-wizard-skills {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--clash-bg-raised);
+  border: 1px solid var(--clash-border);
+}
+
+.clash-wizard-skills th {
+  background: var(--clash-bg-inset);
+  color: var(--clash-text-dim);
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  padding: 0.35rem 0.5rem;
+  text-align: left;
+}
+
+.clash-wizard-skills td {
+  padding: 0.2rem 0.35rem;
+  border-top: 1px solid var(--clash-border);
+}
+
+.clash-wizard-skills .row-number {
+  width: 1.5rem;
+  text-align: center;
+  color: var(--clash-text-dim);
+}
+
+.clash-wizard-skills input,
+.clash-wizard-skills select {
+  width: 100%;
+}
+
+.clash-wizard-granted {
+  margin-top: 0.6rem;
+  border: 1px dashed var(--clash-border);
+  padding: 0.4rem 0.6rem;
+}
+
+.clash-wizard-granted h3 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 0.2rem;
+}
+
+.clash-wizard-granted ul {
+  margin: 0;
+  padding-left: 1rem;
+  font-size: 0.8rem;
+}
+
+.clash-wizard-errors {
+  list-style: none;
+  margin: 0;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--clash-white);
+  font-size: 0.8rem;
+}
+
+.clash-wizard-errors li + li {
+  margin-top: 0.2rem;
+}
+
+.clash-wizard-review h3 {
+  font-size: 1.05rem;
+  margin: 0 0 0.2rem;
+}
+
+.clash-wizard-review h4 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--clash-text-dim);
+  border-bottom: 1px solid var(--clash-border);
+  padding-bottom: 0.15rem;
+  margin: 0.6rem 0 0.3rem;
+}
+
+.clash-wizard-review-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.85rem;
+}
+
+.clash-wizard-review-list li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+
+.clash-wizard-review-list .dim {
+  color: var(--clash-text-dim);
+  font-size: 0.75rem;
+}
+
+.clash-wizard-review-list li.granted {
+  border-left: 2px solid var(--clash-border);
+  padding-left: 0.5rem;
+}
+
+.clash-wizard-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-top: 1px solid var(--clash-border);
+  padding-top: 0.6rem;
+}
+
+.clash-wizard-nav {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.clash-wizard-footer button {
+  width: auto;
+}
+
+.clash-wizard-paths {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.clash-wizard-path {
+  flex: 1 1 18rem;
+  min-width: 0;
+  display: block;
+  width: auto;
+  height: auto;
+  min-height: 6.5rem;
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  white-space: normal;
+  line-height: 1.3;
+  overflow: visible;
+  border: 1px solid var(--clash-border);
+  background: var(--clash-bg-raised);
+}
+
+.clash-wizard-path i {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 1.1rem;
+}
+
+.clash-wizard-path strong {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.8rem;
+}
+
+.clash-wizard-path span {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.75rem;
+  color: var(--clash-text-dim);
+}
+
+.clash-wizard-path.selected {
+  border-color: var(--clash-white);
+  box-shadow: inset 0 0 0 1px var(--clash-white);
+}
+
+.clash-wizard-empower {
+  border: 1px solid var(--clash-border);
+  padding: 0.5rem 0.75rem;
+}
+
+.clash-wizard-empower h3 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 0.4rem;
+}
+
+.clash-wizard-gateway {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--clash-border);
+  background: var(--clash-bg-inset);
+  padding: 0.35rem 0.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.clash-wizard-gateway .dim {
+  color: var(--clash-text-dim);
+  font-size: 0.75rem;
+}
+
+.clash-wizard-skills tr.skill-description-row td {
+  border-top: none;
+  padding-top: 0;
+  padding-bottom: 0.35rem;
+}
+
+.clash-wizard-skills tr.skill-description-row input {
+  font-size: 0.8rem;
+}
+
+.clash-wizard-grants {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.clash-wizard-grants li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  border-top: 1px dashed var(--clash-border);
+  padding-top: 0.35rem;
+}
+
+.clash-wizard-grants .grant-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.clash-wizard-grants .dim {
+  color: var(--clash-text-dim);
+  font-size: 0.75rem;
+}
+
+.clash-npc-power-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+
+.clash-npc-power {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  width: auto;
+  height: auto;
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+  border: 1px solid var(--clash-border);
+  background: var(--clash-bg-raised);
+}
+
+.clash-npc-power strong {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.75rem;
+}
+
+.clash-npc-power span {
+  font-size: 0.72rem;
+  color: var(--clash-text-dim);
+}
+
+.clash-npc-power.selected {
+  border-color: var(--clash-white);
+  box-shadow: inset 0 0 0 1px var(--clash-white);
+}
+
+.clash-npc-power-summary {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.2rem 0.75rem;
+  font-size: 0.85rem;
+  border: 1px solid var(--clash-border);
+  padding: 0.4rem 0.6rem;
+}
+
+.clash-npc-power-summary dt {
+  color: var(--clash-text-dim);
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+}
+
+.clash-npc-power-summary dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.clash-npc-skills .skill-remove {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.clash-npc-skills .skill-cost {
+  font-size: 0.7rem;
+  color: var(--clash-text-dim);
+}
+
+.clash-npc-skills .skill-remove button {
+  width: auto;
+  padding: 0.05rem 0.3rem;
+}
+
+.clash-npc-add-skill {
+  width: auto;
+  margin-top: 0.4rem;
+}
+
+.clash-wizard-attributes li.fixed {
+  opacity: 0.9;
+}
+

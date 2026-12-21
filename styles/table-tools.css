@@ -1,0 +1,669 @@
+/* --------------------------------------------------------------------------
+   Secret CLASH
+   -------------------------------------------------------------------------- */
+
+.clash-secret-config {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: min(68vh, 640px);
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.clash-secret-config .form-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.clash-secret-config .form-group label {
+  flex: 1;
+  font-size: 0.85rem;
+}
+
+.clash-secret-config .form-group input[type="number"] {
+  flex: 0 0 3.2rem;
+  width: 3.2rem;
+  text-align: center;
+}
+
+.clash-secret-config .form-group select {
+  flex: 0 0 60%;
+}
+
+.clash-secret-opposition,
+.clash-secret-characters {
+  margin: 0;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--clash-border);
+  border-radius: 4px;
+  background: var(--clash-bg-inset);
+}
+
+.clash-secret-opposition legend,
+.clash-secret-characters legend {
+  padding: 0 0.3rem;
+  font-size: 0.7rem;
+  color: var(--clash-text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.clash-secret-opposition .form-group {
+  margin-bottom: 0.3rem;
+}
+
+.clash-secret-opposition .clash-pool-line {
+  margin-top: 0.35rem;
+  background: var(--clash-bg);
+}
+
+.clash-secret-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 15rem;
+  overflow-y: auto;
+}
+
+.clash-secret-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.2rem 0.15rem;
+  border-bottom: 1px solid rgb(200 198 192 / 20%);
+  cursor: pointer;
+}
+
+.clash-secret-row:last-child {
+  border-bottom: none;
+}
+
+.clash-secret-row:hover {
+  background: rgb(255 255 255 / 4%);
+}
+
+.clash-secret-row input[type="checkbox"] {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.clash-secret-row img {
+  width: 26px;
+  height: 26px;
+  object-fit: cover;
+  border: 1px solid var(--clash-border);
+  border-radius: 3px;
+  flex: 0 0 auto;
+}
+
+.clash-secret-row .clash-secret-name {
+  flex: 1;
+  font-size: 0.85rem;
+}
+
+.clash-secret-row .clash-secret-pool {
+  flex: 0 0 auto;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--clash-gold);
+}
+
+.clash-secret-unowned {
+  font-size: 0.62rem;
+  color: var(--clash-text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.clash-secret-card .clash-card-header h3 {
+  flex: 1;
+}
+
+.clash-secret-badge {
+  flex: 0 0 auto;
+  padding: 0.05rem 0.35rem;
+  border: 1px solid var(--clash-white);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.clash-secret-label {
+  margin: 0;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.clash-secret-meta {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--clash-text-dim);
+}
+
+.clash-secret-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.clash-secret-table th {
+  padding: 0.25rem 0.3rem;
+  border-bottom: 1px solid var(--clash-white);
+  color: var(--clash-text-dim);
+  font-size: 0.65rem;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.clash-secret-table td {
+  padding: 0.25rem 0.3rem;
+  border-bottom: 1px solid rgb(200 198 192 / 20%);
+  vertical-align: middle;
+}
+
+.clash-secret-table tr.fail {
+  color: var(--clash-text-dim);
+}
+
+.clash-secret-rank {
+  color: var(--clash-text-dim);
+  width: 1.5rem;
+}
+
+.clash-secret-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.clash-secret-name img {
+  width: 22px;
+  height: 22px;
+  object-fit: cover;
+  border: 1px solid var(--clash-border);
+  border-radius: 3px;
+}
+
+.clash-secret-total,
+.clash-multi-total {
+  font-weight: 700;
+  color: var(--clash-gold);
+}
+
+.clash-secret-outcome {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.clash-secret-table tr.pass .clash-secret-outcome {
+  color: var(--clash-white);
+}
+
+.clash-secret-table tr.fail .clash-secret-outcome {
+  color: var(--clash-text-dim);
+}
+
+.clash-secret-summary,
+.clash-multi-summary {
+  margin: 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--clash-gold);
+}
+
+.clash-multi-formula {
+  color: var(--clash-text-dim);
+  font-size: 0.72rem;
+}
+
+.clash-multi-penalty {
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--clash-gold);
+}
+
+.clash-multi-result-card .clash-severity {
+  font-size: 0.7rem;
+  padding: 0.05rem 0.3rem;
+  border: 1px solid var(--clash-border);
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+/* Multi-target card: stacked rows that stay legible in the chat sidebar. */
+.clash-multi-attack {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.2rem 0;
+  font-size: 0.85rem;
+}
+
+.clash-multi-attack img {
+  width: 26px;
+  height: 26px;
+  object-fit: cover;
+  border: 1px solid var(--clash-border);
+  border-radius: 3px;
+}
+
+.clash-multi-attack-name {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.clash-multi-attack .clash-multi-total {
+  margin-left: auto;
+}
+
+.clash-multi-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 0.35rem 0;
+}
+
+.clash-multi-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.15rem;
+  border-bottom: 1px solid rgb(200 198 192 / 20%);
+}
+
+.clash-multi-row.fail {
+  color: var(--clash-text-dim);
+}
+
+.clash-multi-row-img {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  object-fit: cover;
+  border: 1px solid var(--clash-border);
+  border-radius: 3px;
+}
+
+.clash-multi-row-main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.clash-multi-row-name {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.clash-multi-row-detail {
+  font-size: 0.72rem;
+  color: var(--clash-text-dim);
+  overflow-wrap: anywhere;
+}
+
+.clash-multi-row-state {
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+  color: var(--clash-text-dim);
+  white-space: nowrap;
+}
+
+.clash-multi-row.pass .clash-multi-row-state {
+  color: var(--clash-gold);
+}
+
+.clash-multi-button {
+  width: auto;
+  align-self: flex-start;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.clash-multi-roll-details {
+  margin: 0 0 0.25rem;
+}
+
+.clash-multi-roll-details summary {
+  cursor: pointer;
+  font-size: 0.72rem;
+  color: var(--clash-text-dim);
+}
+
+.clash-multi-roll-details .dice-roll {
+  margin: 0.2rem 0;
+}
+
+.clash-multi-roll-details .dice-roll .dice-total {
+  font-size: 1rem;
+}
+
+.clash-multi-card .clash-multi-summary,
+.clash-multi-result-card .clash-multi-summary {
+  margin-top: 0.35rem;
+}
+
+/* Called CLASH: GM-initiated challenge answered by player responses. */
+.clash-called-opposition .clash-multi-attack-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.clash-called-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.clash-called-shine,
+.clash-called-shine-button {
+  color: var(--clash-gold);
+}
+
+.clash-called-shine-button {
+  border-color: var(--clash-gold);
+}
+
+.clash-called-margin {
+  font-weight: 700;
+}
+
+.clash-called-margin.positive {
+  color: var(--clash-gold);
+}
+
+.clash-called-margin.negative {
+  color: var(--clash-text-dim);
+}
+
+.clash-opposition-fieldset.clash-scale-disabled {
+  opacity: 0.45;
+}
+
+.clash-scale-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.clash-scale-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+}
+
+.clash-scale-choice img {
+  width: 22px;
+  height: 22px;
+  object-fit: cover;
+  border: 1px solid var(--clash-border);
+  border-radius: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   Combat tracker: initiative
+   -------------------------------------------------------------------------- */
+
+/* Status banner above the turn order: who still owes a roll, or that the
+   round's initiative is complete. */
+.clash-initiative-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.3rem 0.4rem 0;
+  padding: 0.3rem 0.5rem;
+  background: var(--clash-bg-raised);
+  color: var(--clash-paper);
+  border: 1px solid var(--clash-border);
+  border-left: 3px solid var(--clash-mid);
+  border-radius: 3px;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.clash-initiative-banner > i {
+  flex: 0 0 auto;
+}
+
+.clash-initiative-banner > span {
+  flex: 1;
+}
+
+.clash-initiative-banner.waiting {
+  border-left-color: var(--clash-paper);
+}
+
+.clash-initiative-banner.mine,
+.clash-initiative-banner.complete {
+  border-color: var(--clash-white);
+  border-left-color: var(--clash-white);
+}
+
+.clash-initiative-banner.waiting > i,
+.combatant.clash-initiative-pending .token-initiative .roll {
+  animation: clash-initiative-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes clash-initiative-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.clash-initiative-banner button {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--clash-white);
+  background: var(--clash-black);
+  border: 1px solid var(--clash-white);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.clash-initiative-banner button:hover {
+  color: var(--clash-ink);
+  background: var(--clash-white);
+}
+
+/* Tracker rows: a combatant that owes a roll, and members of an initiative group. */
+.combatant.clash-initiative-pending .token-name .name {
+  font-style: italic;
+}
+
+.combatant.clash-initiative-grouped {
+  box-shadow: inset 3px 0 0 var(--clash-mid);
+}
+
+.clash-group-badge {
+  margin-right: 0.3rem;
+  color: var(--clash-paper);
+  font-size: 0.8em;
+}
+
+.clash-group-config .clash-secret-list {
+  max-height: 18rem;
+}
+
+/* Round summary card: the turn order of the round just opened. */
+.clash-initiative-summary {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--clash-text-dim);
+}
+
+.clash-initiative-order {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+  gap: 3px;
+}
+
+.clash-initiative-order li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.15rem 0.4rem;
+  background: var(--clash-bg-raised);
+  border: 1px solid var(--clash-border);
+  border-radius: 3px;
+  font-size: 0.8rem;
+}
+
+.clash-initiative-order li.first {
+  border: 2px solid var(--clash-white);
+  background: var(--clash-black);
+}
+
+.clash-initiative-order img {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  object-fit: cover;
+  border: 1px solid var(--clash-border);
+  border-radius: 3px;
+}
+
+.clash-initiative-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.clash-initiative-name i {
+  color: var(--clash-text-dim);
+  font-size: 0.75em;
+}
+
+.clash-initiative-formula {
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+  color: var(--clash-text-dim);
+}
+
+.clash-initiative-total {
+  flex: 0 0 auto;
+  min-width: 1.6rem;
+  text-align: right;
+  font-weight: 700;
+  color: var(--clash-gold);
+}
+
+/* --------------------------------------------------------------------------
+   High-Stakes Spotlight
+   -------------------------------------------------------------------------- */
+
+#clash-high-stakes-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-index-canvas) + 1);
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, transparent 42%, rgba(0, 0, 0, 0.62) 100%);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.22), inset 0 0 120px rgba(0, 0, 0, 0.55);
+  animation: clash-high-stakes-fade 500ms ease-out both;
+}
+
+#clash-high-stakes-overlay .clash-high-stakes-mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.35);
+  font-family: var(--clash-font-display);
+  font-size: clamp(2.5rem, 8vw, 7rem);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  opacity: 0.22;
+  animation: clash-high-stakes-breathe 4s ease-in-out infinite;
+}
+
+#clash-high-stakes-overlay .clash-high-stakes-mark i {
+  color: rgba(255, 255, 255, 0.25);
+  -webkit-text-stroke: 0;
+  font-size: 0.8em;
+}
+
+@keyframes clash-high-stakes-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes clash-high-stakes-breathe {
+  0%, 100% { opacity: 0.16; }
+  50% { opacity: 0.3; }
+}
+
+.chat-message.clash-high-stakes .clash-card {
+  border-width: 3px;
+  box-shadow: 0 0 0 1px var(--clash-black), 0 0 22px rgba(255, 255, 255, 0.22);
+}
+
+.chat-message.clash-high-stakes .clash-high-stakes-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin: -0.5rem -0.5rem 0.35rem;
+  padding: 0.3rem 0.5rem;
+  background: var(--clash-white);
+  color: var(--clash-black);
+  border-bottom: 2px solid var(--clash-black);
+  font-family: var(--clash-font-display);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.chat-message.clash-high-stakes .clash-card .dice-total {
+  background: var(--clash-white);
+  color: var(--clash-black);
+  border-color: var(--clash-white);
+}
+
+.chat-message.clash-high-stakes .clash-total {
+  color: var(--clash-white);
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.chat-message.clash-high-stakes .clash-vs-side {
+  border-color: var(--clash-white);
+}
+
+.clash-high-stakes .clash-roll-dialog {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35), 0 0 30px rgba(255, 255, 255, 0.2);
+}
+
+.clash-high-stakes .clash-roll-dialog .window-header {
+  border-bottom: 2px solid var(--clash-white);
+}
+

@@ -17,7 +17,11 @@
     "module/clash.mjs"
   ],
   "styles": [
-    "styles/clash.css"
+    "styles/base.css",
+    "styles/sheets.css",
+    "styles/rolls.css",
+    "styles/table-tools.css",
+    "styles/wizard.css"
   ],
   "languages": [
     {

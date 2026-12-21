@@ -1,0 +1,786 @@
+/* --------------------------------------------------------------------------
+   Item sheets
+   -------------------------------------------------------------------------- */
+
+.clash.item-sheet .window-content {
+  padding: 0;
+}
+
+.clash-item-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.75rem;
+  overflow-y: auto;
+}
+
+.clash-item-header {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  border-bottom: 3px solid var(--clash-white);
+  padding-bottom: 0.5rem;
+}
+
+.clash-item-header img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border: 1px solid var(--clash-border);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.clash-item-header img:hover {
+  border-color: var(--clash-white);
+}
+
+.clash-item-title {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.clash-item-title input {
+  font-size: 1.2rem;
+  font-weight: 700;
+  height: 2rem;
+}
+
+.clash-item-subtitle {
+  font-size: 0.75rem;
+  color: var(--clash-text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.clash-item-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.4rem 0.8rem;
+}
+
+.clash-item-grid .form-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.clash-item-grid .form-group label {
+  flex: 0 0 40%;
+  font-size: 0.8rem;
+  color: var(--clash-text-dim);
+}
+
+.clash-uses-inputs {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.clash-uses-inputs input {
+  width: 3.2rem;
+  text-align: center;
+}
+
+.clash-item-description label {
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--clash-text-dim);
+  margin-bottom: 0.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   Roll dialog
+   -------------------------------------------------------------------------- */
+
+.clash-roll-dialog .window-content {
+  background: var(--clash-bg);
+  color: var(--clash-text);
+}
+
+.clash-roll-config {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.clash-roll-skill-line {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--clash-border);
+  padding-bottom: 0.35rem;
+}
+
+.clash-roll-skill-line strong {
+  font-size: 1.1rem;
+  color: var(--clash-white);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.clash-roll-skill-line span {
+  font-size: 0.78rem;
+  color: var(--clash-text-dim);
+}
+
+.clash-roll-config .form-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.clash-opposition-fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.4rem 0.55rem 0.5rem;
+  border: 1px solid var(--clash-border);
+  border-radius: 4px;
+  background: var(--clash-bg-raised);
+}
+
+.clash-opposition-fieldset legend {
+  padding: 0 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--clash-gold);
+}
+
+.clash-roll-config .form-group select {
+  flex: 1;
+  min-width: 0;
+}
+
+.clash-roll-config .clash-hint-invalid {
+  color: var(--clash-white);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.clash-roll-config .form-group label {
+  flex: 1;
+  font-size: 0.85rem;
+}
+
+.clash-roll-config .form-group .clash-stepper {
+  flex: 0 0 auto;
+}
+
+.clash-roll-config .form-group input[type="number"] {
+  flex: 0 0 3.2rem;
+  width: 3.2rem;
+  text-align: center;
+}
+
+.clash-stepper {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 0;
+}
+
+.clash-roll-dialog .clash-stepper .clash-step,
+.clash .clash-stepper .clash-step {
+  --button-text-color: var(--clash-white);
+  --button-background-color: var(--clash-black);
+  --button-border-color: var(--clash-white);
+  --button-hover-text-color: var(--clash-ink);
+  --button-hover-background-color: var(--clash-white);
+  width: 1.7rem;
+  min-width: 1.7rem;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
+  border: 1px solid var(--clash-white);
+  border-radius: 0;
+  background: var(--clash-black);
+  color: var(--clash-white);
+}
+
+.clash-roll-dialog .clash-stepper .clash-step:hover:not(:disabled),
+.clash .clash-stepper .clash-step:hover:not(:disabled) {
+  background: var(--clash-white);
+  color: var(--clash-ink);
+}
+
+.clash-stepper input[type="number"] {
+  width: 3.2rem;
+  flex: 0 0 3.2rem;
+  text-align: center;
+  border-left: none;
+  border-right: none;
+  border-radius: 0;
+  margin: 0;
+}
+
+.clash-stepper .clash-step:first-child {
+  border-right: none;
+}
+
+.clash-stepper .clash-step:last-child {
+  border-left: none;
+}
+
+.clash-roll-config .form-group select {
+  flex: 0 0 60%;
+}
+
+.clash-roll-config .form-group input[type="checkbox"] {
+  flex: 0 0 auto;
+}
+
+.clash-pool-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  background: var(--clash-bg-inset);
+  border: 1px solid var(--clash-border);
+  border-radius: 4px;
+  padding: 0.35rem 0.6rem;
+}
+
+.clash-pool-line label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--clash-text-dim);
+}
+
+.clash-pool-value {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--clash-gold);
+}
+
+.clash-pool-penalty {
+  font-size: 0.8rem;
+  color: var(--clash-failure);
+}
+
+.clash-burn-fieldset {
+  border: 1px solid var(--clash-border);
+  border-radius: 4px;
+  padding: 0.4rem 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.clash-burn-fieldset legend {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--clash-white);
+  padding: 0 0.3rem;
+}
+
+.clash-burn-cost-line {
+  font-size: 0.8rem;
+  color: var(--clash-text-dim);
+  text-align: right;
+}
+
+.clash-burn-cost {
+  font-weight: 700;
+  color: var(--clash-white);
+}
+
+.clash-burn-cost.over-budget {
+  color: var(--clash-ink);
+  background: var(--clash-white);
+  padding: 0 0.35rem;
+}
+
+.clash-roll-config .hidden {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Chat cards
+   -------------------------------------------------------------------------- */
+
+.chat-message.clash-message {
+  --button-text-color: var(--clash-white);
+  --button-text-shadow-color: transparent;
+  --button-background-color: var(--clash-black);
+  --button-border-color: var(--clash-white);
+  --button-hover-text-color: var(--clash-ink);
+  --button-hover-background-color: var(--clash-white);
+  --button-hover-border-color: var(--clash-white);
+  --button-hover-text-shadow-color: transparent;
+}
+
+.clash-message .message-content {
+  overflow: visible;
+}
+
+.clash-card {
+  background: var(--clash-bg);
+  color: var(--clash-text);
+  border: 2px solid var(--clash-white);
+  border-radius: 0;
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+}
+
+.clash-card h3 {
+  margin: 0;
+  border: none;
+  font-size: 1rem;
+  color: var(--clash-white);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-family: var(--clash-font-display);
+}
+
+.clash-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--clash-border);
+  padding-bottom: 0.35rem;
+}
+
+.clash-card-header img {
+  width: 36px;
+  height: 36px;
+  object-fit: cover;
+  border: 1px solid var(--clash-border);
+  border-radius: 4px;
+  flex: 0 0 auto;
+}
+
+.clash-card-title {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.clash-card-subtitle {
+  font-size: 0.72rem;
+  color: var(--clash-text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.clash-card-vs {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.clash-card-vs .vs {
+  font-size: 0.7rem;
+  color: var(--clash-accent-bright);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.clash-card-target {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--clash-text-dim);
+}
+
+.clash-card .dice-roll .dice-total {
+  background: var(--clash-bg-inset);
+  color: var(--clash-gold);
+  border-color: var(--clash-border);
+  font-weight: 700;
+}
+
+.clash-card-buttons {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.clash-card-buttons button {
+  flex: 1;
+  padding: 0.4rem 0.5rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.clash-card-buttons button.consumed {
+  color: var(--clash-paper);
+  border-style: dashed;
+}
+
+.clash-burn-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.burn-tag {
+  font-size: 0.7rem;
+  border: 1px solid var(--clash-white);
+  color: var(--clash-white);
+  border-radius: 0;
+  padding: 0.05rem 0.45rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.burn-tag.gambit {
+  border-color: var(--clash-white);
+  color: var(--clash-ink);
+  background: var(--clash-white);
+  font-weight: 700;
+}
+
+.clash-held-pool {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--clash-bg-inset);
+  border: 1px dashed var(--clash-border);
+  border-radius: 4px;
+  padding: 0.35rem 0.6rem;
+}
+
+.clash-held-pool i {
+  color: var(--clash-accent-bright);
+}
+
+.clash-held-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--clash-text-dim);
+}
+
+.clash-held-formula {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--clash-gold);
+  margin-left: auto;
+}
+
+.clash-roll-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+}
+
+.clash-roll-pair .clash-roll-block {
+  min-width: 0;
+}
+
+.clash-roll-pair .clash-roll-block > label {
+  display: block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--clash-text-dim);
+  margin-bottom: 0.15rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.clash-supporters > label {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--clash-text-dim);
+  margin-bottom: 0.15rem;
+}
+
+.clash-supporters ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.clash-supporters li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--clash-bg-inset);
+  border-radius: 4px;
+  padding: 0.2rem 0.45rem;
+}
+
+.clash-supporters li img {
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 3px;
+  object-fit: cover;
+}
+
+.clash-support-die {
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--clash-gold);
+}
+
+.clash-group-breakdown {
+  background: var(--clash-bg-inset);
+  border-radius: 4px;
+  padding: 0.4rem 0.55rem;
+}
+
+.clash-group-lead-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.clash-group-lead-line .clash-group-value {
+  font-weight: 700;
+  color: var(--clash-gold);
+}
+
+.clash-cutoff-note {
+  margin: 0.25rem 0;
+  font-size: 0.75rem;
+  color: var(--clash-text-dim);
+}
+
+.clash-support-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.clash-support-results li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.15rem 0.3rem;
+  border-radius: 3px;
+  font-size: 0.82rem;
+}
+
+.clash-support-results li img {
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 3px;
+  object-fit: cover;
+}
+
+.clash-support-results li.success {
+  background: rgb(255 255 255 / 12%);
+}
+
+.clash-support-results li.failure {
+  background: rgb(0 0 0 / 35%);
+  opacity: 1;
+}
+
+.clash-support-roll {
+  margin-left: auto;
+  color: var(--clash-text-dim);
+}
+
+.clash-support-outcome {
+  min-width: 2.5rem;
+  text-align: right;
+  font-weight: 700;
+}
+
+.clash-support-results li.success .clash-support-outcome {
+  color: var(--clash-white);
+}
+
+.clash-support-results li.failure .clash-support-outcome {
+  color: var(--clash-text-dim);
+}
+
+.clash-complication {
+  background: var(--clash-black);
+  border: 2px solid var(--clash-white);
+  border-radius: 0;
+  padding: 0.4rem 0.55rem;
+  font-size: 0.82rem;
+  color: var(--clash-white);
+}
+
+.clash-complication i {
+  margin-right: 0.3rem;
+}
+
+.clash-vs-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-content: space-between;
+}
+
+.clash-vs-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  background: var(--clash-bg-raised);
+  border: 1px solid var(--clash-border);
+  border-radius: 6px;
+  padding: 0.4rem;
+  text-align: center;
+}
+
+.clash-vs-side.winner {
+  border-color: var(--clash-white);
+  border-width: 2px;
+  box-shadow: none;
+  background: var(--clash-black);
+}
+
+.clash-vs-side img {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border: 1px solid var(--clash-border);
+  border-radius: 4px;
+}
+
+.clash-vs-side > .clash-vs-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--clash-border);
+  border-radius: 4px;
+  background: var(--clash-bg-inset);
+  font-size: 1.2rem;
+  color: var(--clash-gold);
+}
+
+.clash-card-vs .clash-opposition-icon {
+  font-size: 1.4rem;
+  color: var(--clash-gold);
+}
+
+.clash-vs-side label {
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.clash-vs-skill {
+  font-size: 0.68rem;
+  color: var(--clash-text-dim);
+}
+
+.clash-total {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--clash-gold);
+}
+
+.clash-vs {
+  font-weight: 800;
+  color: var(--clash-accent-bright);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+.clash-outcome {
+  margin: 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.clash-damage-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: var(--clash-bg-inset);
+  border-radius: 4px;
+  padding: 0.3rem;
+}
+
+.clash-damage {
+  font-size: 0.9rem;
+}
+
+.clash-severity {
+  font-weight: 700;
+  padding: 0.05rem 0.5rem;
+  border-radius: 8px;
+  border: 1px solid currentcolor;
+}
+
+.severity-1,
+.severity-2 {
+  color: var(--clash-mid);
+}
+
+.severity-3,
+.severity-4 {
+  color: var(--clash-paper);
+}
+
+.severity-5,
+.severity-6 {
+  color: var(--clash-white);
+  background: var(--clash-black);
+}
+
+.clash-death,
+.clash-death-warning {
+  border-color: var(--clash-failure);
+}
+
+.clash-death h3 {
+  color: var(--clash-white);
+}
+
+.clash-shine.clash-card h3,
+.clash-card.clash-shine h3 {
+  color: var(--clash-white);
+}
+
+.clash-rest h3 {
+  color: var(--clash-white);
+}
+
+.clash-treatment-card.success .clash-outcome,
+.clash-breakthrough.success .clash-outcome {
+  color: var(--clash-success);
+}
+
+.clash-treatment-card.failure .clash-outcome,
+.clash-breakthrough.failure .clash-outcome {
+  color: var(--clash-failure);
+}
+
+.clash-item-card .clash-item-description {
+  font-size: 0.8rem;
+}
+
+.clash-uses {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--clash-gold);
+  text-align: right;
+}
+
