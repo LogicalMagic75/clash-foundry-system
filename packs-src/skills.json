@@ -2,6 +2,7 @@
   "type": "Item",
   "documents": [
     {
+      "_id": "tgywpoIvhiiMQ16Y",
       "name": "Swordplay",
       "type": "skill",
       "img": "icons/svg/sword.svg",
@@ -11,6 +12,7 @@
       }
     },
     {
+      "_id": "c0ey3v9i1kRBAgGu",
       "name": "Archery",
       "type": "skill",
       "img": "icons/svg/target.svg",
@@ -20,6 +22,7 @@
       }
     },
     {
+      "_id": "HKxWMEiXOAevnngG",
       "name": "Armor",
       "type": "skill",
       "img": "icons/svg/shield.svg",
@@ -29,6 +32,7 @@
       }
     },
     {
+      "_id": "jNtIcSswkf9nEflq",
       "name": "Blocking",
       "type": "skill",
       "img": "icons/svg/shield.svg",
@@ -38,6 +42,7 @@
       }
     },
     {
+      "_id": "2ouu8ndzATlrkMY4",
       "name": "Dodging",
       "type": "skill",
       "img": "icons/svg/walk.svg",
@@ -47,6 +52,7 @@
       }
     },
     {
+      "_id": "8BIT2jEMtbCpB9df",
       "name": "Sneaking",
       "type": "skill",
       "img": "icons/svg/cowled.svg",
@@ -56,6 +62,7 @@
       }
     },
     {
+      "_id": "bDxUvikEMSZx1GaL",
       "name": "Persuasion",
       "type": "skill",
       "img": "icons/svg/silenced.svg",
@@ -65,6 +72,7 @@
       }
     },
     {
+      "_id": "jICyVtR9wRKQXcwP",
       "name": "Fireshot",
       "type": "skill",
       "img": "icons/svg/fire.svg",
@@ -74,6 +82,7 @@
       }
     },
     {
+      "_id": "w3nLbD9vpZfsOyev",
       "name": "First Aid",
       "type": "skill",
       "img": "icons/svg/heal.svg",
@@ -83,6 +92,7 @@
       }
     },
     {
+      "_id": "yIMo9kwCu4YqvpHK",
       "name": "Triage",
       "type": "skill",
       "img": "icons/svg/regen.svg",
@@ -92,6 +102,7 @@
       }
     },
     {
+      "_id": "a9OQRDXmdS07BnIK",
       "name": "Grit",
       "type": "skill",
       "img": "icons/svg/terror.svg",
@@ -101,6 +112,7 @@
       }
     },
     {
+      "_id": "aNnkvJA6Pc7C2b2c",
       "name": "Examination",
       "type": "skill",
       "img": "icons/svg/eye.svg",
@@ -110,6 +122,7 @@
       }
     },
     {
+      "_id": "kTMVdocwJebSeGeg",
       "name": "Intimidation",
       "type": "skill",
       "img": "icons/svg/skull.svg",
@@ -119,6 +132,7 @@
       }
     },
     {
+      "_id": "8zQoXRseLHlYQiNp",
       "name": "Lock Picking",
       "type": "skill",
       "img": "icons/svg/padlock.svg",
@@ -128,6 +142,7 @@
       }
     },
     {
+      "_id": "X3YdEhdHl8SHz5eq",
       "name": "Wizardry",
       "type": "skill",
       "img": "icons/svg/book.svg",
@@ -137,6 +152,7 @@
       }
     },
     {
+      "_id": "ZG7SVgjz8He11mPU",
       "name": "Reaction",
       "type": "skill",
       "img": "icons/svg/lightning.svg",
@@ -146,6 +162,7 @@
       }
     },
     {
+      "_id": "Q8fKmqaki91dPYNI",
       "name": "Readiness",
       "type": "skill",
       "img": "icons/svg/lightning.svg",
@@ -155,6 +172,7 @@
       }
     },
     {
+      "_id": "bDJmsCN8ScTqb8Iy",
       "name": "Power Attack (Adjacent)",
       "type": "skill",
       "img": "icons/svg/explosion.svg",
@@ -164,6 +182,7 @@
       }
     },
     {
+      "_id": "IL6HrWlvhh3KRc0z",
       "name": "Power Attack (Distant)",
       "type": "skill",
       "img": "icons/svg/explosion.svg",

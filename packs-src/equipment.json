@@ -2,6 +2,7 @@
   "type": "Item",
   "documents": [
     {
+      "_id": "1JhICr43j6PmDyVW",
       "name": "Stimpack",
       "type": "equipment",
       "img": "icons/svg/heal.svg",
@@ -12,6 +13,7 @@
       }
     },
     {
+      "_id": "LQqfM4DhDjw42Se4",
       "name": "Strength Potion",
       "type": "equipment",
       "img": "icons/svg/regen.svg",
@@ -22,6 +24,7 @@
       }
     },
     {
+      "_id": "6nty0L9TesN11lbD",
       "name": "Frag Grenade",
       "type": "equipment",
       "img": "icons/svg/explosion.svg",
@@ -32,6 +35,7 @@
       }
     },
     {
+      "_id": "ldE1cjIJwWv818eQ",
       "name": "Tactical Vest",
       "type": "equipment",
       "img": "icons/svg/shield.svg",
@@ -42,6 +46,7 @@
       }
     },
     {
+      "_id": "isslaOtWuu0O6c51",
       "name": "Elven Cloak",
       "type": "equipment",
       "img": "icons/svg/cowled.svg",
@@ -52,6 +57,7 @@
       }
     },
     {
+      "_id": "DOEToT0EjHxZqjYd",
       "name": "Cybernetic Eye",
       "type": "equipment",
       "img": "icons/svg/eye.svg",
@@ -62,6 +68,7 @@
       }
     },
     {
+      "_id": "ZtSddaukuOsIDn9w",
       "name": "Lucky Coin",
       "type": "equipment",
       "img": "icons/svg/coins.svg",
@@ -72,6 +79,7 @@
       }
     },
     {
+      "_id": "F5uXr7hHK26xus0p",
       "name": "Excalibur",
       "type": "equipment",
       "img": "icons/svg/sword.svg",
@@ -82,6 +90,7 @@
       }
     },
     {
+      "_id": "ODVljrSGrveMnMIu",
       "name": "Gravity Gun",
       "type": "equipment",
       "img": "icons/svg/anchor.svg",

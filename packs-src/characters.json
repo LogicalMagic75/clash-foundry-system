@@ -2,6 +2,7 @@
   "type": "Actor",
   "documents": [
     {
+      "_id": "9xT06a92OKsTsw4x",
       "name": "The Warrior",
       "type": "character",
       "img": "icons/svg/combat.svg",
@@ -13,15 +14,16 @@
         "biography": "<p>A frontline fighter built around Force and Resilience. Excels at melee combat and holding the line.</p>"
       },
       "items": [
-        { "name": "Swordplay", "type": "skill", "img": "icons/svg/sword.svg", "system": { "level": 2, "attribute": "force", "type": "attack", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Shield Block", "type": "skill", "img": "icons/svg/shield.svg", "system": { "level": 2, "attribute": "resilience", "type": "defense", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Athletics", "type": "skill", "img": "icons/svg/walk.svg", "system": { "level": 2, "attribute": "force", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Battle Instincts", "type": "skill", "img": "icons/svg/lightning.svg", "system": { "level": 2, "attribute": "deftness", "type": "initiative", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Intimidation", "type": "skill", "img": "icons/svg/skull.svg", "system": { "level": 2, "attribute": "force", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Endurance", "type": "skill", "img": "icons/svg/regen.svg", "system": { "level": 2, "attribute": "resilience", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } }
+        { "_id": "wof5OVmxszgF44Cd", "name": "Swordplay", "type": "skill", "img": "icons/svg/sword.svg", "system": { "level": 2, "attribute": "force", "type": "attack", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "hp3A3wUWVgzF6VOu", "name": "Shield Block", "type": "skill", "img": "icons/svg/shield.svg", "system": { "level": 2, "attribute": "resilience", "type": "defense", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "cBpbcCUeJjNrhpZ1", "name": "Athletics", "type": "skill", "img": "icons/svg/walk.svg", "system": { "level": 2, "attribute": "force", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "3LLDkEQetEzG0zRO", "name": "Battle Instincts", "type": "skill", "img": "icons/svg/lightning.svg", "system": { "level": 2, "attribute": "deftness", "type": "initiative", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "xhixoZ1ZKyo9Qp5d", "name": "Intimidation", "type": "skill", "img": "icons/svg/skull.svg", "system": { "level": 2, "attribute": "force", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "ZJvBDK5uvx5TkErb", "name": "Endurance", "type": "skill", "img": "icons/svg/regen.svg", "system": { "level": 2, "attribute": "resilience", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } }
       ]
     },
     {
+      "_id": "KVEzodFZVprjmRVk",
       "name": "The Rogue",
       "type": "character",
       "img": "icons/svg/cowled.svg",
@@ -33,15 +35,16 @@
         "biography": "<p>A shadow-dwelling specialist built around Deftness and Acuity. Strikes from hiding and vanishes again.</p>"
       },
       "items": [
-        { "name": "Daggers", "type": "skill", "img": "icons/svg/sword.svg", "system": { "level": 2, "attribute": "deftness", "type": "attack", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Crossbows", "type": "skill", "img": "icons/svg/target.svg", "system": { "level": 2, "attribute": "deftness", "type": "attack", "range": "distant", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Dodging", "type": "skill", "img": "icons/svg/walk.svg", "system": { "level": 2, "attribute": "deftness", "type": "defense", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Stealth", "type": "skill", "img": "icons/svg/cowled.svg", "system": { "level": 2, "attribute": "deftness", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Lock Picking", "type": "skill", "img": "icons/svg/padlock.svg", "system": { "level": 2, "attribute": "acuity", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Perception", "type": "skill", "img": "icons/svg/eye.svg", "system": { "level": 2, "attribute": "acuity", "type": "initiative", "range": "adjacent", "source": "mundane", "success": false, "description": "" } }
+        { "_id": "mkbHKTnS7xMTuebP", "name": "Daggers", "type": "skill", "img": "icons/svg/sword.svg", "system": { "level": 2, "attribute": "deftness", "type": "attack", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "N9ygJy9xPWPEq2n5", "name": "Crossbows", "type": "skill", "img": "icons/svg/target.svg", "system": { "level": 2, "attribute": "deftness", "type": "attack", "range": "distant", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "ZOsfRhYVVMb5iNFS", "name": "Dodging", "type": "skill", "img": "icons/svg/walk.svg", "system": { "level": 2, "attribute": "deftness", "type": "defense", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "egIGqayZYgQyJItQ", "name": "Stealth", "type": "skill", "img": "icons/svg/cowled.svg", "system": { "level": 2, "attribute": "deftness", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "cDd3NthogIdUnDPL", "name": "Lock Picking", "type": "skill", "img": "icons/svg/padlock.svg", "system": { "level": 2, "attribute": "acuity", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "vA7Es2U2pDytZNoc", "name": "Perception", "type": "skill", "img": "icons/svg/eye.svg", "system": { "level": 2, "attribute": "acuity", "type": "initiative", "range": "adjacent", "source": "mundane", "success": false, "description": "" } }
       ]
     },
     {
+      "_id": "LcgTuyqUkIyWs6tL",
       "name": "The Wizard",
       "type": "character",
       "img": "icons/svg/book.svg",
@@ -53,15 +56,16 @@
         "biography": "<p>An arcane caster built around Reason and Will. The Wizardry Empower skill unlocks Power attacks and spectacular Burns.</p>"
       },
       "items": [
-        { "name": "Wizardry", "type": "skill", "img": "icons/svg/book.svg", "system": { "level": 2, "attribute": "reason", "type": "other", "range": "adjacent", "source": "empower", "success": false, "description": "<p>Empower gateway: grants the Power Attacks below and magical Burns.</p>" } },
-        { "name": "Power Attack (Adjacent)", "type": "skill", "img": "icons/svg/explosion.svg", "system": { "level": 2, "attribute": "reason", "type": "attack", "range": "adjacent", "source": "power", "success": false, "description": "" } },
-        { "name": "Power Attack (Distant)", "type": "skill", "img": "icons/svg/explosion.svg", "system": { "level": 2, "attribute": "reason", "type": "attack", "range": "distant", "source": "power", "success": false, "description": "" } },
-        { "name": "Warding", "type": "skill", "img": "icons/svg/mage-shield.svg", "system": { "level": 2, "attribute": "will", "type": "defense", "range": "adjacent", "source": "power", "success": false, "description": "" } },
-        { "name": "Arcana", "type": "skill", "img": "icons/svg/light.svg", "system": { "level": 2, "attribute": "reason", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Resolve", "type": "skill", "img": "icons/svg/terror.svg", "system": { "level": 2, "attribute": "will", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } }
+        { "_id": "o7OYintcpzyqB12T", "name": "Wizardry", "type": "skill", "img": "icons/svg/book.svg", "system": { "level": 2, "attribute": "reason", "type": "other", "range": "adjacent", "source": "empower", "success": false, "description": "<p>Empower gateway: grants the Power Attacks below and magical Burns.</p>" } },
+        { "_id": "uAgZpcRi9KU4RoMi", "name": "Power Attack (Adjacent)", "type": "skill", "img": "icons/svg/explosion.svg", "system": { "level": 2, "attribute": "reason", "type": "attack", "range": "adjacent", "source": "power", "success": false, "description": "" } },
+        { "_id": "C1w3Ze4hxkFTii7t", "name": "Power Attack (Distant)", "type": "skill", "img": "icons/svg/explosion.svg", "system": { "level": 2, "attribute": "reason", "type": "attack", "range": "distant", "source": "power", "success": false, "description": "" } },
+        { "_id": "rgCa2lTyAwYXzAEW", "name": "Warding", "type": "skill", "img": "icons/svg/mage-shield.svg", "system": { "level": 2, "attribute": "will", "type": "defense", "range": "adjacent", "source": "power", "success": false, "description": "" } },
+        { "_id": "BIYiGe9YZ7fZkF30", "name": "Arcana", "type": "skill", "img": "icons/svg/light.svg", "system": { "level": 2, "attribute": "reason", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "i0anqQaZPE731X62", "name": "Resolve", "type": "skill", "img": "icons/svg/terror.svg", "system": { "level": 2, "attribute": "will", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } }
       ]
     },
     {
+      "_id": "aLPpWZjBvTgn5VIc",
       "name": "The Marine",
       "type": "character",
       "img": "icons/svg/target.svg",
@@ -73,15 +77,16 @@
         "biography": "<p>A sci-fi soldier built around Deftness and Resilience. Rifles at range, grit up close.</p>"
       },
       "items": [
-        { "name": "Rifles", "type": "skill", "img": "icons/svg/target.svg", "system": { "level": 2, "attribute": "deftness", "type": "attack", "range": "distant", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Brawl", "type": "skill", "img": "icons/svg/combat.svg", "system": { "level": 2, "attribute": "force", "type": "attack", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Combat Armor", "type": "skill", "img": "icons/svg/shield.svg", "system": { "level": 2, "attribute": "resilience", "type": "defense", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Combat Drills", "type": "skill", "img": "icons/svg/lightning.svg", "system": { "level": 2, "attribute": "deftness", "type": "initiative", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "First Aid", "type": "skill", "img": "icons/svg/heal.svg", "system": { "level": 2, "attribute": "reason", "type": "stabilization", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Demolitions", "type": "skill", "img": "icons/svg/explosion.svg", "system": { "level": 2, "attribute": "reason", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } }
+        { "_id": "CEzdT0FG2KHWajYF", "name": "Rifles", "type": "skill", "img": "icons/svg/target.svg", "system": { "level": 2, "attribute": "deftness", "type": "attack", "range": "distant", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "mUkoavDfm029F5zm", "name": "Brawl", "type": "skill", "img": "icons/svg/combat.svg", "system": { "level": 2, "attribute": "force", "type": "attack", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "JfOVDy7Hx5XWu9Xn", "name": "Combat Armor", "type": "skill", "img": "icons/svg/shield.svg", "system": { "level": 2, "attribute": "resilience", "type": "defense", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "ThatGMflpfJof5Gz", "name": "Combat Drills", "type": "skill", "img": "icons/svg/lightning.svg", "system": { "level": 2, "attribute": "deftness", "type": "initiative", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "lvBjLGNSJepaGmtA", "name": "First Aid", "type": "skill", "img": "icons/svg/heal.svg", "system": { "level": 2, "attribute": "reason", "type": "stabilization", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "D0ggQIvRXnWsGiy0", "name": "Demolitions", "type": "skill", "img": "icons/svg/explosion.svg", "system": { "level": 2, "attribute": "reason", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } }
       ]
     },
     {
+      "_id": "QccgbmAwBcCHvJQf",
       "name": "The Pilot",
       "type": "character",
       "img": "icons/svg/wing.svg",
@@ -93,15 +98,16 @@
         "biography": "<p>A hotshot built around Deftness and Acuity. Flies anything with an engine and shoots straight when it counts.</p>"
       },
       "items": [
-        { "name": "Piloting", "type": "skill", "img": "icons/svg/wing.svg", "system": { "level": 2, "attribute": "deftness", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Handguns", "type": "skill", "img": "icons/svg/target.svg", "system": { "level": 2, "attribute": "deftness", "type": "attack", "range": "distant", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Evasion", "type": "skill", "img": "icons/svg/walk.svg", "system": { "level": 2, "attribute": "deftness", "type": "defense", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Quick Draw", "type": "skill", "img": "icons/svg/lightning.svg", "system": { "level": 2, "attribute": "acuity", "type": "initiative", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Mechanics", "type": "skill", "img": "icons/svg/clockwork.svg", "system": { "level": 2, "attribute": "reason", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Gambling", "type": "skill", "img": "icons/svg/dice-target.svg", "system": { "level": 2, "attribute": "acuity", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } }
+        { "_id": "Z4l8fyNjcZ71pLLb", "name": "Piloting", "type": "skill", "img": "icons/svg/wing.svg", "system": { "level": 2, "attribute": "deftness", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "sYC8YRE4xm5FwXno", "name": "Handguns", "type": "skill", "img": "icons/svg/target.svg", "system": { "level": 2, "attribute": "deftness", "type": "attack", "range": "distant", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "0vNTD0GxvKpBwHVA", "name": "Evasion", "type": "skill", "img": "icons/svg/walk.svg", "system": { "level": 2, "attribute": "deftness", "type": "defense", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "bEtbX8LUiJva36Fg", "name": "Quick Draw", "type": "skill", "img": "icons/svg/lightning.svg", "system": { "level": 2, "attribute": "acuity", "type": "initiative", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "MLZSb1YzSsroFQUh", "name": "Mechanics", "type": "skill", "img": "icons/svg/clockwork.svg", "system": { "level": 2, "attribute": "reason", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "FcioATpXiyCyvbJv", "name": "Gambling", "type": "skill", "img": "icons/svg/dice-target.svg", "system": { "level": 2, "attribute": "acuity", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } }
       ]
     },
     {
+      "_id": "lETcWcyGho50u90T",
       "name": "The Hacker",
       "type": "character",
       "img": "icons/svg/clockwork.svg",
@@ -113,15 +119,16 @@
         "biography": "<p>A cyberpunk specialist built around Reason and Acuity. The Cyborg Empower skill unlocks integrated weapon systems.</p>"
       },
       "items": [
-        { "name": "Cyborg", "type": "skill", "img": "icons/svg/clockwork.svg", "system": { "level": 2, "attribute": "acuity", "type": "other", "range": "adjacent", "source": "empower", "success": false, "description": "<p>Empower gateway: cybernetic augmentations grant the Power Attacks below and technological Burns.</p>" } },
-        { "name": "Power Attack (Adjacent)", "type": "skill", "img": "icons/svg/explosion.svg", "system": { "level": 2, "attribute": "acuity", "type": "attack", "range": "adjacent", "source": "power", "success": false, "description": "<p>Integrated mecha-arm strike.</p>" } },
-        { "name": "Power Attack (Distant)", "type": "skill", "img": "icons/svg/explosion.svg", "system": { "level": 2, "attribute": "acuity", "type": "attack", "range": "distant", "source": "power", "success": false, "description": "<p>Shoulder-mounted gun drone.</p>" } },
-        { "name": "Hacking", "type": "skill", "img": "icons/svg/padlock.svg", "system": { "level": 2, "attribute": "reason", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Stealth", "type": "skill", "img": "icons/svg/cowled.svg", "system": { "level": 2, "attribute": "deftness", "type": "defense", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Electronics", "type": "skill", "img": "icons/svg/lightning.svg", "system": { "level": 2, "attribute": "reason", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } }
+        { "_id": "rbLE72jH9rmmBD8Y", "name": "Cyborg", "type": "skill", "img": "icons/svg/clockwork.svg", "system": { "level": 2, "attribute": "acuity", "type": "other", "range": "adjacent", "source": "empower", "success": false, "description": "<p>Empower gateway: cybernetic augmentations grant the Power Attacks below and technological Burns.</p>" } },
+        { "_id": "mpXtPrrzJRGLLLnx", "name": "Power Attack (Adjacent)", "type": "skill", "img": "icons/svg/explosion.svg", "system": { "level": 2, "attribute": "acuity", "type": "attack", "range": "adjacent", "source": "power", "success": false, "description": "<p>Integrated mecha-arm strike.</p>" } },
+        { "_id": "JWX2e6xcq743g0s7", "name": "Power Attack (Distant)", "type": "skill", "img": "icons/svg/explosion.svg", "system": { "level": 2, "attribute": "acuity", "type": "attack", "range": "distant", "source": "power", "success": false, "description": "<p>Shoulder-mounted gun drone.</p>" } },
+        { "_id": "uCXavHgtNDaby4lW", "name": "Hacking", "type": "skill", "img": "icons/svg/padlock.svg", "system": { "level": 2, "attribute": "reason", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "63TIXnQM9eeUjbWf", "name": "Stealth", "type": "skill", "img": "icons/svg/cowled.svg", "system": { "level": 2, "attribute": "deftness", "type": "defense", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "wCALMHnRmHJNn1gX", "name": "Electronics", "type": "skill", "img": "icons/svg/lightning.svg", "system": { "level": 2, "attribute": "reason", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } }
       ]
     },
     {
+      "_id": "MF6Rfo3S6tl86V8G",
       "name": "The Investigator",
       "type": "character",
       "img": "icons/svg/eye.svg",
@@ -133,15 +140,16 @@
         "biography": "<p>A mystery-solver built around Reason and Acuity. Sees what others miss and asks the questions no one wants asked.</p>"
       },
       "items": [
-        { "name": "Investigation", "type": "skill", "img": "icons/svg/eye.svg", "system": { "level": 2, "attribute": "acuity", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Handguns", "type": "skill", "img": "icons/svg/target.svg", "system": { "level": 2, "attribute": "deftness", "type": "attack", "range": "distant", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Dodging", "type": "skill", "img": "icons/svg/walk.svg", "system": { "level": 2, "attribute": "deftness", "type": "defense", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Interrogation", "type": "skill", "img": "icons/svg/silenced.svg", "system": { "level": 2, "attribute": "reason", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Psychology", "type": "skill", "img": "icons/svg/book.svg", "system": { "level": 2, "attribute": "acuity", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Research", "type": "skill", "img": "icons/svg/book.svg", "system": { "level": 2, "attribute": "reason", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } }
+        { "_id": "sfy0zfuVyrzP40kJ", "name": "Investigation", "type": "skill", "img": "icons/svg/eye.svg", "system": { "level": 2, "attribute": "acuity", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "vTeNlSmMD2YEasJt", "name": "Handguns", "type": "skill", "img": "icons/svg/target.svg", "system": { "level": 2, "attribute": "deftness", "type": "attack", "range": "distant", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "eih9gv6VSkUoCtc6", "name": "Dodging", "type": "skill", "img": "icons/svg/walk.svg", "system": { "level": 2, "attribute": "deftness", "type": "defense", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "A9qI6ZZJIYd5gydi", "name": "Interrogation", "type": "skill", "img": "icons/svg/silenced.svg", "system": { "level": 2, "attribute": "reason", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "1MejpyWlEKJxYp7P", "name": "Psychology", "type": "skill", "img": "icons/svg/book.svg", "system": { "level": 2, "attribute": "acuity", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "gu2BB6J1n6s9TTES", "name": "Research", "type": "skill", "img": "icons/svg/book.svg", "system": { "level": 2, "attribute": "reason", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } }
       ]
     },
     {
+      "_id": "185HEiV9E6pRS67R",
       "name": "The Occultist",
       "type": "character",
       "img": "icons/svg/skull.svg",
@@ -153,15 +161,16 @@
         "biography": "<p>A student of forbidden lore built around Reason and Will. Strong of mind where flesh is weak.</p>"
       },
       "items": [
-        { "name": "Occult Lore", "type": "skill", "img": "icons/svg/book.svg", "system": { "level": 2, "attribute": "reason", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Rituals", "type": "skill", "img": "icons/svg/light.svg", "system": { "level": 2, "attribute": "will", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Resolve", "type": "skill", "img": "icons/svg/terror.svg", "system": { "level": 2, "attribute": "will", "type": "defense", "range": "adjacent", "source": "mundane", "success": false, "description": "<p>Defends against mental and supernatural assault.</p>" } },
-        { "name": "Ancient Languages", "type": "skill", "img": "icons/svg/book.svg", "system": { "level": 2, "attribute": "reason", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "First Aid", "type": "skill", "img": "icons/svg/heal.svg", "system": { "level": 2, "attribute": "reason", "type": "stabilization", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Perception", "type": "skill", "img": "icons/svg/eye.svg", "system": { "level": 2, "attribute": "acuity", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } }
+        { "_id": "9WGTfD3g0exZqRBQ", "name": "Occult Lore", "type": "skill", "img": "icons/svg/book.svg", "system": { "level": 2, "attribute": "reason", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "pOdhzhTk7pSuAWTG", "name": "Rituals", "type": "skill", "img": "icons/svg/light.svg", "system": { "level": 2, "attribute": "will", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "iMh03eG5RyX9Srg0", "name": "Resolve", "type": "skill", "img": "icons/svg/terror.svg", "system": { "level": 2, "attribute": "will", "type": "defense", "range": "adjacent", "source": "mundane", "success": false, "description": "<p>Defends against mental and supernatural assault.</p>" } },
+        { "_id": "k6RfuFzTy4gHwUxk", "name": "Ancient Languages", "type": "skill", "img": "icons/svg/book.svg", "system": { "level": 2, "attribute": "reason", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "7EbVCXBiFVvWZ7Su", "name": "First Aid", "type": "skill", "img": "icons/svg/heal.svg", "system": { "level": 2, "attribute": "reason", "type": "stabilization", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "gLQN6dHdiv0DU5mf", "name": "Perception", "type": "skill", "img": "icons/svg/eye.svg", "system": { "level": 2, "attribute": "acuity", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } }
       ]
     },
     {
+      "_id": "TkSrTITFfF7dxehu",
       "name": "The Survivor",
       "type": "character",
       "img": "icons/svg/hazard.svg",
@@ -173,15 +182,16 @@
         "biography": "<p>A post-apocalyptic endurer built around Resilience and Will. Whatever the world throws, they get back up.</p>"
       },
       "items": [
-        { "name": "Improvised Weapons", "type": "skill", "img": "icons/svg/combat.svg", "system": { "level": 2, "attribute": "force", "type": "attack", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Toughness", "type": "skill", "img": "icons/svg/shield.svg", "system": { "level": 2, "attribute": "resilience", "type": "defense", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Scavenging", "type": "skill", "img": "icons/svg/chest.svg", "system": { "level": 2, "attribute": "acuity", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Stealth", "type": "skill", "img": "icons/svg/cowled.svg", "system": { "level": 2, "attribute": "deftness", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Grit", "type": "skill", "img": "icons/svg/terror.svg", "system": { "level": 2, "attribute": "will", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Survival Instincts", "type": "skill", "img": "icons/svg/lightning.svg", "system": { "level": 2, "attribute": "will", "type": "initiative", "range": "adjacent", "source": "mundane", "success": false, "description": "" } }
+        { "_id": "FNjyVJOnQ4a3bjcp", "name": "Improvised Weapons", "type": "skill", "img": "icons/svg/combat.svg", "system": { "level": 2, "attribute": "force", "type": "attack", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "HNMIxUnMi0Gaq5Fh", "name": "Toughness", "type": "skill", "img": "icons/svg/shield.svg", "system": { "level": 2, "attribute": "resilience", "type": "defense", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "P9xoa4MFdvb5l7PI", "name": "Scavenging", "type": "skill", "img": "icons/svg/chest.svg", "system": { "level": 2, "attribute": "acuity", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "gszrSs7muQxj0qW7", "name": "Stealth", "type": "skill", "img": "icons/svg/cowled.svg", "system": { "level": 2, "attribute": "deftness", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "bQfv05EOjljXvXDj", "name": "Grit", "type": "skill", "img": "icons/svg/terror.svg", "system": { "level": 2, "attribute": "will", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "QQThdcKjuF8oUPWY", "name": "Survival Instincts", "type": "skill", "img": "icons/svg/lightning.svg", "system": { "level": 2, "attribute": "will", "type": "initiative", "range": "adjacent", "source": "mundane", "success": false, "description": "" } }
       ]
     },
     {
+      "_id": "a5Uyki1QlnZoYkAC",
       "name": "The Face",
       "type": "character",
       "img": "icons/svg/silenced.svg",
@@ -193,12 +203,12 @@
         "biography": "<p>A social specialist built around Reason and Will. Wins the CLASHes that happen before anyone draws a weapon.</p>"
       },
       "items": [
-        { "name": "Persuasion", "type": "skill", "img": "icons/svg/silenced.svg", "system": { "level": 2, "attribute": "reason", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Deception", "type": "skill", "img": "icons/svg/cowled.svg", "system": { "level": 2, "attribute": "reason", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Composure", "type": "skill", "img": "icons/svg/terror.svg", "system": { "level": 2, "attribute": "will", "type": "defense", "range": "adjacent", "source": "mundane", "success": false, "description": "<p>Defends against intimidation, manipulation, and social pressure.</p>" } },
-        { "name": "Handguns", "type": "skill", "img": "icons/svg/target.svg", "system": { "level": 2, "attribute": "deftness", "type": "attack", "range": "distant", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Insight", "type": "skill", "img": "icons/svg/eye.svg", "system": { "level": 2, "attribute": "acuity", "type": "initiative", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
-        { "name": "Streetwise", "type": "skill", "img": "icons/svg/city.svg", "system": { "level": 2, "attribute": "acuity", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } }
+        { "_id": "zDvaSCAh7oDUw2XE", "name": "Persuasion", "type": "skill", "img": "icons/svg/silenced.svg", "system": { "level": 2, "attribute": "reason", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "4J3WL4Y1AYxBljS5", "name": "Deception", "type": "skill", "img": "icons/svg/cowled.svg", "system": { "level": 2, "attribute": "reason", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "LyeAR0IAWaB4Tsuc", "name": "Composure", "type": "skill", "img": "icons/svg/terror.svg", "system": { "level": 2, "attribute": "will", "type": "defense", "range": "adjacent", "source": "mundane", "success": false, "description": "<p>Defends against intimidation, manipulation, and social pressure.</p>" } },
+        { "_id": "jDYYqV6aEZeeNOQY", "name": "Handguns", "type": "skill", "img": "icons/svg/target.svg", "system": { "level": 2, "attribute": "deftness", "type": "attack", "range": "distant", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "DAQjbGMBtDsmfVRo", "name": "Insight", "type": "skill", "img": "icons/svg/eye.svg", "system": { "level": 2, "attribute": "acuity", "type": "initiative", "range": "adjacent", "source": "mundane", "success": false, "description": "" } },
+        { "_id": "xKWAnvLISxu63G0w", "name": "Streetwise", "type": "skill", "img": "icons/svg/city.svg", "system": { "level": 2, "attribute": "acuity", "type": "other", "range": "adjacent", "source": "mundane", "success": false, "description": "" } }
       ]
     }
   ]

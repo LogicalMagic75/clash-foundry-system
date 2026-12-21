@@ -8,10 +8,10 @@
  * Usage: npm run build:packs
  */
 import { compilePack } from "@foundryvtt/foundryvtt-cli";
-import { createHash } from "node:crypto";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import url from "node:url";
+import { makeId } from "./pack-id.mjs";
 
 const ROOT = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), "..");
 const SRC = path.join(ROOT, "packs-src");
@@ -25,15 +25,10 @@ const COLLECTIONS = {
 };
 
 /**
- * Deterministic 16-character alphanumeric id from a seed string.
- * An explicit `_id` in packs-src is always preserved. Before renaming a
- * document, or referencing it from another document, give it an explicit
- * `_id`: otherwise its id is derived from its current name and changes.
+ * An explicit `_id` in packs-src is always preserved; otherwise it is derived
+ * from the document name. Run `npm run freeze:ids` to write ids into packs-src
+ * before renaming a document or referencing it from another document.
  */
-function makeId(seed) {
-  const hash = createHash("sha256").update(seed).digest("base64").replace(/[^a-zA-Z0-9]/g, "");
-  return hash.slice(0, 16);
-}
 
 /** Ensure ids on embedded collections (actor items, journal pages). */
 function prepareDocument(doc, collection, packName) {
