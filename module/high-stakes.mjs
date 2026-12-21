@@ -123,7 +123,10 @@ export function registerHighStakesHooks() {
   // The live signal. The world setting covers reloads and late joiners.
   game.socket.on(`system.${SYS}`, data => {
     if (data?.type !== "highStakes" || data.senderId === game.user.id) return;
-    HighStakes.apply(!!data.active, { sound: true });
+    if (typeof data.active !== "boolean") return;
+    // Sockets carry no authenticated sender, so at least require a GM id.
+    if (!game.users.get(data.senderId)?.isGM) return;
+    HighStakes.apply(data.active, { sound: true });
   });
 
   // While the spotlight is on, CLASH cards are public. Other systems' rolls
