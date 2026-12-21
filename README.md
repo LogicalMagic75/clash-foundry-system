@@ -66,7 +66,7 @@ npm test              # rule constants, pack content, manifest, localization, sy
 npm run verify        # full pack rebuild, then the tests
 ```
 
-Compiled `packs/` are build output and are not committed: run `npm run build:packs` after cloning before launching the system or running `npm test`.
+Compiled `packs/` are build output and are not committed: run `npm run build:packs` after cloning before launching the system or running `npm test`. Stop the Foundry server first — an open world locks the pack files.
 
 The tests use Node's built-in runner and never load Foundry, so they cover data and static checks — not sheets or live rolls. Those still need an in-world `F5` playtest.
 

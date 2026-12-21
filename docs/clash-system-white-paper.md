@@ -72,7 +72,7 @@ Modifiers that **change the formula**:
 | Situational modifier | flat `+` / `−` |
 | Injury penalty | flat `−` equal to the character's **injury level** |
 
-Formula construction lives in `ClashRoller.#buildRoll` (`module/apps/clash-roller.mjs`).
+Formula construction lives in `RollDialog.#buildRoll` (`module/apps/roll-dialog.mjs`).
 
 ### 2.2 Opposed CLASHes
 
@@ -441,8 +441,8 @@ See [§12](#12-combat-and-initiative).
 
 ## 9. The roll engine
 
-**File:** `module/apps/clash-roller.mjs`  
-**Class:** `ClashRoller` — all static methods. This is the largest and most important file.
+**Files:** `module/apps/clash-roller.mjs` (resolution flows) and `module/apps/roll-dialog.mjs` (pool configuration dialog)  
+**Classes:** `ClashRoller` and `RollDialog` — all static methods.
 
 ### 9.1 Entry points
 
@@ -1106,7 +1106,10 @@ Use this list when a “bug” is actually a missing feature, or when adding aut
 | `module/apps/character-wizard.mjs` | Optional guided character creation window |
 | `module/apps/npc-wizard.mjs` | GM-only guided NPC creation window |
 | `module/apps/item-sheet.mjs` | Skill/equipment ApplicationV2 sheets |
-| `module/apps/clash-roller.mjs` | Dialogs, pools, opposed/group/treatment/breakthrough |
+| `module/apps/clash-roller.mjs` | Opposed/group/treatment/breakthrough resolution flows |
+| `module/apps/roll-dialog.mjs` | Shared skill/pool configuration dialog (`RollDialog`) |
+| `module/pools.mjs` | Pure pool, Scale and target-selection helpers |
+| `module/utils.mjs` | Serialized card queue and localized select options |
 | `module/apps/called-clash.mjs` | GM-called public CLASH card, player responses, Shine, combined resolution |
 | `module/apps/secret-clash.mjs` | GM Secret CLASH checklist, rolls, whispered table |
 | `module/apps/multi-target-defense.mjs` | Public multi-target defense table, per-defender rolls, damage |
