@@ -1108,12 +1108,14 @@ Use this list when a “bug” is actually a missing feature, or when adding aut
 | `module/apps/character-wizard.mjs` | Optional guided character creation window |
 | `module/apps/npc-wizard.mjs` | GM-only guided NPC creation window |
 | `module/apps/item-sheet.mjs` | Skill/equipment ApplicationV2 sheets |
-| `module/apps/clash-roller.mjs` | Opposed/group/treatment/breakthrough resolution flows |
+| `module/apps/clash-roller.mjs` | Opposed CLASH resolution, action dispatch and public API delegates |
 | `module/apps/roll-dialog.mjs` | Shared skill/pool configuration dialog (`RollDialog`) |
 | `module/apps/opposition-dialog.mjs` | GM opposition / task-pool dialog (`OppositionDialog`) |
 | `module/apps/roll-utils.mjs` | Shared pool evaluation and result-message lookup |
 | `module/apps/treatment.mjs` | Treatment CLASH resolution card |
 | `module/apps/breakthrough.mjs` | End-of-session Breakthrough attempt |
+| `module/apps/group-clash.mjs` | Group CLASH card, supporter joins, GM resolution (`GroupClash`) |
+| `module/apps/defense-prompt.mjs` | Shared defender pool prompt |
 | `module/pools.mjs` | Pure pool, Scale and target-selection helpers |
 | `module/utils.mjs` | Serialized card queue and localized select options |
 | `module/apps/called-clash.mjs` | GM-called public CLASH card, player responses, Shine, combined resolution |
