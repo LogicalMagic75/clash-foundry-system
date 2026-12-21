@@ -1,17 +1,9 @@
 import { CLASH } from "../config.mjs";
+import { selectOptions } from "../utils.mjs";
 
 const SYS = "clash-system";
 const CARD = `systems/${SYS}/templates/chat/training-card.hbs`;
 const DIALOG = `systems/${SYS}/templates/dialog/training-dialog.hbs`;
-
-/** Localized select options from a config record. */
-function selectOptions(record, current) {
-  return Object.entries(record).map(([value, label]) => ({
-    value,
-    label: game.i18n.localize(label),
-    selected: value === current
-  }));
-}
 
 /**
  * Training after a kept Breakthrough (Core Rules §8.3). The GM offers training

@@ -21,7 +21,7 @@ import { EndOfSession } from "./apps/end-of-session.mjs";
 import { CharacterWizard } from "./apps/character-wizard.mjs";
 import { NpcWizard } from "./apps/npc-wizard.mjs";
 import { Training } from "./apps/training.mjs";
-import { ClashInitiative, registerCombatHooks } from "./combat.mjs";
+import { ClashInitiative, registerCombatHooks } from "./initiative-flow.mjs";
 import { registerChatHooks } from "./chat.mjs";
 import { registerDiceSoNiceHooks } from "./dice-appearance.mjs";
 import { registerHotbarHooks } from "./hotbar.mjs";

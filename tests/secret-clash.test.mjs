@@ -1,10 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  actorPoolFormula,
-  buildSecretClashRows,
-  poolFormula
-} from "../module/apps/secret-clash.mjs";
+import { buildSecretClashRows } from "../module/apps/secret-clash.mjs";
+import { actorPoolFormula, poolFormula } from "../module/pools.mjs";
 
 test("poolFormula builds D&D-free dice formulas with flat modifiers", () => {
   assert.equal(poolFormula(3, "d8"), "3d8");

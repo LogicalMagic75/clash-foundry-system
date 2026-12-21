@@ -1,7 +1,8 @@
 import { CLASH, severityForDamage } from "../config.mjs";
 import { attributeRoll } from "../dice-appearance.mjs";
+import { isPoolFormula, poolFormula } from "../pools.mjs";
+import { serialize } from "../utils.mjs";
 import { ClashRoller } from "./clash-roller.mjs";
-import { poolFormula } from "./secret-clash.mjs";
 
 const SYS = "clash-system";
 const TEMPLATES = {
@@ -9,9 +10,6 @@ const TEMPLATES = {
   card: `systems/${SYS}/templates/chat/multi-target-defense-card.hbs`,
   result: `systems/${SYS}/templates/chat/multi-target-defense-result.hbs`
 };
-const DEFENDER_TYPES = new Set(["character", "npc"]);
-const POOL_FORMULA = /^\d{1,2}d(?:4|6|8|10|12|20)(?:\s*[+-]\s*\d+)?$/;
-
 /**
  * Compare one defender's total against the attacker's fixed total.
  * A tie is not a defense; the live flow rerolls ties before calling this.
@@ -25,36 +23,6 @@ export function defenseOutcome(attackerTotal, defenseTotal) {
   const passed = defense > attack;
   const damage = passed ? 0 : Math.max(0, attack - defense);
   return { passed, damage, severity: severityForDamage(damage) };
-}
-
-/** How many enemies one Scale Burn charge can affect (Core Rules §3.2). */
-export function scaleTargetCap(charges) {
-  return Math.max(1, Math.trunc(Number(charges) || 0)) * 4;
-}
-
-/**
- * Pick the defenders of a Scale attack: unique defender actors other than the
- * attacker, capped at four per charge spent.
- * @param {Actor[]} actors  Every targeted actor.
- * @param {Actor|null} attacker
- * @param {number} charges  Scale charges bought.
- * @returns {{targets: Actor[], dropped: number}}  Kept targets and how many were over the cap.
- */
-export function selectScaleTargets(actors, attacker, charges) {
-  const seen = new Set();
-  const unique = [];
-  for (const actor of actors ?? []) {
-    if (!actor || actor === attacker || !DEFENDER_TYPES.has(actor.type) || seen.has(actor.uuid)) continue;
-    seen.add(actor.uuid);
-    unique.push(actor);
-  }
-  const cap = scaleTargetCap(charges);
-  return { targets: unique.slice(0, cap), dropped: Math.max(0, unique.length - cap) };
-}
-
-/** Whether a pool formula relayed between clients is a plain CLASH dice pool. */
-export function isPoolFormula(formula) {
-  return POOL_FORMULA.test(String(formula ?? "").trim());
 }
 
 /**
@@ -334,15 +302,8 @@ export class MultiTargetDefense {
     if (!game.user.isGM) return null;
     if (!isPoolFormula(formula)) return null;
 
-    const previous = this.#queue.get(message.id) ?? Promise.resolve();
-    const next = previous.catch(() => {}).then(() => this.#applyChoice(message, actorUuid, { formula, skillName, attribute }));
-    this.#queue.set(message.id, next);
-
-    try {
-      return await next;
-    } finally {
-      if (this.#queue.get(message.id) === next) this.#queue.delete(message.id);
-    }
+    return serialize(this.#queue, message.id,
+      () => this.#applyChoice(message, actorUuid, { formula, skillName, attribute }));
   }
 
   /** Apply one locked-in defense. Runs serialised via {@link applyChoice}. */

@@ -1,8 +1,8 @@
 import { CLASH } from "../config.mjs";
 import { attributeRoll } from "../dice-appearance.mjs";
+import { isPoolFormula, poolFormula } from "../pools.mjs";
+import { serialize } from "../utils.mjs";
 import { ClashRoller } from "./clash-roller.mjs";
-import { isPoolFormula } from "./multi-target-defense.mjs";
-import { poolFormula } from "./secret-clash.mjs";
 
 const SYS = "clash-system";
 const TEMPLATES = {
@@ -384,14 +384,7 @@ export class CalledClash {
 
   /** Run card work in order, one update at a time per message. */
   static async #serialize(messageId, work) {
-    const previous = this.#queue.get(messageId) ?? Promise.resolve();
-    const next = previous.catch(() => {}).then(work);
-    this.#queue.set(messageId, next);
-    try {
-      return await next;
-    } finally {
-      if (this.#queue.get(messageId) === next) this.#queue.delete(messageId);
-    }
+    return serialize(this.#queue, messageId, work);
   }
 
   /** Apply one locked-in response. Runs serialised via {@link applyResponse}. */

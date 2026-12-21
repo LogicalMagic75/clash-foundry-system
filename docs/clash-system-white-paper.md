@@ -812,7 +812,7 @@ Handlebars helpers (registered in `clash.mjs`): `clashEq`, `clashMul`, `clashLoc
 
 ## 12. Combat and initiative
 
-**Files:** `module/documents/combat.mjs` (document classes), `module/combat.mjs` (cross-client orchestration and hooks), `module/initiative.mjs` (pure rules helpers), `module/apps/initiative-groups.mjs` (GM grouping dialog).
+**Files:** `module/documents/combat.mjs` (document classes), `module/initiative-flow.mjs` (cross-client orchestration and hooks), `module/initiative.mjs` (pure rules helpers), `module/apps/initiative-groups.mjs` (GM grouping dialog).
 
 Initiative is rolled at the start of every round (Core Rules §6.2). Because every participant rolls each round, the round opens with **no active turn** (`turn: null`) until the last score is in.
 
@@ -990,7 +990,7 @@ They need an assigned character or a selected owned token. If they don’t own t
 
 ### 16.10 Change initiative to once per combat
 
-Initiative is opened by the `combatStart` / `combatRound` hooks in `module/combat.mjs` (`openWithNoTurn`, then `ClashInitiative.openRound` on the GM's client from `updateCombat`). The `updateCombat` hook runs whenever the round advances (`changed.round > combat.previous.round`). To roll only once per combat, make that branch ignore `round > 1` (for example, only call `openRound` when the combat was previously unstarted) and keep `startInitiative` for round 1. Leave the rest of the pipeline (prompts, completion, groups) unchanged.
+Initiative is opened by the `combatStart` / `combatRound` hooks in `module/initiative-flow.mjs` (`openWithNoTurn`, then `ClashInitiative.openRound` on the GM's client from `updateCombat`). The `updateCombat` hook runs whenever the round advances (`changed.round > combat.previous.round`). To roll only once per combat, make that branch ignore `round > 1` (for example, only call `openRound` when the combat was previously unstarted) and keep `startInitiative` for round 1. Leave the rest of the pipeline (prompts, completion, groups) unchanged.
 
 ---
 
@@ -1099,7 +1099,7 @@ Use this list when a “bug” is actually a missing feature, or when adding aut
 | `module/documents/actor.mjs` | Burn, injuries, rests, Shine, token defaults |
 | `module/documents/item.mjs` | Equip limit, use, markSuccess, slot warning |
 | `module/documents/combat.mjs` | Per-round initiative engine, groups, reset/next hooks, sorting, formula |
-| `module/combat.mjs` | Initiative hooks, player prompts, completion notice, summary card, tracker banner, grouping menus |
+| `module/initiative-flow.mjs` | Initiative hooks, player prompts, completion notice, summary card, tracker banner, grouping menus |
 | `module/initiative.mjs` | Pure initiative rules helpers (pools, sorting, group roller, summary rows) |
 | `module/apps/initiative-groups.mjs` | GM initiative group dialog |
 | `module/apps/actor-sheet.mjs` | Character/NPC ApplicationV2 sheets |

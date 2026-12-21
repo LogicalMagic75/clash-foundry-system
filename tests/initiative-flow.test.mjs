@@ -8,7 +8,7 @@ import { initiativeFormula, initiativePool } from "../module/initiative.mjs";
  *
  * The suite never loads Foundry. This file stands in for the handful of globals
  * the initiative flow touches (Combat, Roll, Hooks, game, ui, ChatMessage) and
- * loads the real `module/combat.mjs` once per simulated client, so a GM's
+ * loads the real `module/initiative-flow.mjs` once per simulated client, so a GM's
  * client and a player's client each keep their own state exactly as they would
  * at the table. A document update is applied to every client's copy of the
  * combat, then the matching hooks are dispatched on every client without
@@ -439,8 +439,8 @@ async function openTable({ playerRolls = true, playerAnswers = true } = {}) {
   const table = new Table();
   // A unique module instance per table: `ClashInitiative` keeps per-client state.
   const instance = tableSerial++;
-  const gm = table.add("gm", GM, await import(`../module/combat.mjs?client=gm&table=${instance}`));
-  const pc = table.add("pc", PC, await import(`../module/combat.mjs?client=pc&table=${instance}`));
+  const gm = table.add("gm", GM, await import(`../module/initiative-flow.mjs?client=gm&table=${instance}`));
+  const pc = table.add("pc", PC, await import(`../module/initiative-flow.mjs?client=pc&table=${instance}`));
   for (const world of table.worlds) world.game.users.activeGM = GM;
   for (const world of table.worlds) {
     world.combat = new ClashCombat(world);

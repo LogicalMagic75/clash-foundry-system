@@ -1,7 +1,7 @@
 import { CLASH, severityForDamage, dieSize } from "../config.mjs";
 import { breakthroughUpdates } from "../advancement.mjs";
 import { attributeRoll } from "../dice-appearance.mjs";
-import { MultiTargetDefense, scaleTargetCap, selectScaleTargets } from "./multi-target-defense.mjs";
+import { scaleTargetCap, selectScaleTargets } from "../pools.mjs";
 
 const SYS = "clash-system";
 const TEMPLATES = {
@@ -576,6 +576,9 @@ export class ClashRoller {
         dropped
       }));
     }
+    // Lazy import: multi-target-defense depends on this module for its defense
+    // prompt, so a static import here would close an import cycle.
+    const { MultiTargetDefense } = await import("./multi-target-defense.mjs");
     return MultiTargetDefense.start({
       actorUuids: allowed.map(target => target.uuid),
       label: pkg.skill?.name ?? game.i18n.format("CLASH.Roll.UntrainedLabel", {

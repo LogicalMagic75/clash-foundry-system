@@ -1,5 +1,6 @@
 import { CLASH } from "../config.mjs";
 import { attributeRoll } from "../dice-appearance.mjs";
+import { actorPoolFormula, poolFormula } from "../pools.mjs";
 
 const SYS = "clash-system";
 const TEMPLATES = {
@@ -7,22 +8,6 @@ const TEMPLATES = {
   card: `systems/${SYS}/templates/chat/secret-clash-card.hbs`
 };
 const DEFAULT_ATTRIBUTE = "acuity";
-
-/** Build a dice-pool formula from a count, die size and flat modifier. */
-export function poolFormula(count, die, modifier = 0) {
-  const dice = Math.max(1, Math.trunc(Number(count) || 1));
-  let formula = `${dice}${die}`;
-  const flat = Math.trunc(Number(modifier) || 0);
-  if (flat > 0) formula += ` + ${flat}`;
-  else if (flat < 0) formula += ` - ${Math.abs(flat)}`;
-  return formula;
-}
-
-/** The untrained pool a character rolls for an attribute, minus injury. */
-export function actorPoolFormula(die, penalty = 0) {
-  const injury = Math.max(0, Math.trunc(Number(penalty) || 0));
-  return poolFormula(1, die, -injury);
-}
 
 /**
  * Compare each rolled character to the opposition and order the table.

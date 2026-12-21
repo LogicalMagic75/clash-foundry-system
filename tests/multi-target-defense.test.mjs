@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildDefenseRows, defenseOutcome, isPoolFormula, scaleTargetCap, selectScaleTargets } from "../module/apps/multi-target-defense.mjs";
+import { buildDefenseRows, defenseOutcome } from "../module/apps/multi-target-defense.mjs";
+import { isPoolFormula, scaleTargetCap, selectScaleTargets } from "../module/pools.mjs";
 
 test("defenseOutcome handles a defender who beats the fixed attacker total", () => {
   assert.deepEqual(defenseOutcome(15, 18), { passed: true, damage: 0, severity: 0 });

@@ -26,7 +26,7 @@ async function postInitiativeRoll({ roll, name, combatant }) {
  * 1. The round advances with no active turn while initiative is rolled.
  * 2. On the GM's client, `startInitiative` clears every score, then rolls for
  *    each group and combatant that players do not roll for themselves.
- * 3. Players who own combatants are prompted to roll (module/combat.mjs).
+ * 3. Players who own combatants are prompted to roll (module/initiative-flow.mjs).
  * 4. When the last roll lands the turn moves to the first combatant and the
  *    round is announced.
  */

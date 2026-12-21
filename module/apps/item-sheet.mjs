@@ -1,4 +1,5 @@
 import { CLASH } from "../config.mjs";
+import { selectOptions } from "../utils.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ItemSheetV2 } = foundry.applications.sheets;
@@ -48,14 +49,6 @@ class ClashItemSheetBase extends HandlebarsApplicationMixin(ItemSheetV2) {
     return fp.browse();
   }
 
-  /** Build localized select options from a config record. */
-  static selectOptions(record, current) {
-    return Object.entries(record).map(([value, label]) => ({
-      value,
-      label: game.i18n.localize(label),
-      selected: value === current
-    }));
-  }
 }
 
 /**
@@ -72,10 +65,10 @@ export class ClashSkillSheet extends ClashItemSheetBase {
     const system = this.item.system;
     return {
       ...context,
-      attributeOptions: ClashItemSheetBase.selectOptions(CLASH.attributes, system.attribute),
-      typeOptions: ClashItemSheetBase.selectOptions(CLASH.skillTypes, system.type),
-      rangeOptions: ClashItemSheetBase.selectOptions(CLASH.skillRanges, system.range),
-      sourceOptions: ClashItemSheetBase.selectOptions(CLASH.skillSources, system.source),
+      attributeOptions: selectOptions(CLASH.attributes, system.attribute),
+      typeOptions: selectOptions(CLASH.skillTypes, system.type),
+      rangeOptions: selectOptions(CLASH.skillRanges, system.range),
+      sourceOptions: selectOptions(CLASH.skillSources, system.source),
       levelOptions: CLASH.skillLevels.map(l => ({ value: l, selected: l === system.level })),
       pool: this.item.actor ? `${system.level}${this.item.actor.attributeDie(system.attribute)}` : `${system.level}dX`
     };
@@ -96,9 +89,9 @@ export class ClashEquipmentSheet extends ClashItemSheetBase {
     const system = this.item.system;
     return {
       ...context,
-      rarityOptions: ClashItemSheetBase.selectOptions(CLASH.rarities, system.rarity),
-      effectTypeOptions: ClashItemSheetBase.selectOptions(CLASH.effectTypes, system.effectType),
-      usageOptions: ClashItemSheetBase.selectOptions(CLASH.usageTypes, system.usage.type),
+      rarityOptions: selectOptions(CLASH.rarities, system.rarity),
+      effectTypeOptions: selectOptions(CLASH.effectTypes, system.effectType),
+      usageOptions: selectOptions(CLASH.usageTypes, system.usage.type),
       hasUses: system.usage.type !== "passive"
     };
   }
