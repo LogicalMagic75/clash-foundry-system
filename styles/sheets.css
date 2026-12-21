@@ -641,6 +641,26 @@ nav.clash-tabs a.active {
   flex-direction: column;
   gap: 0.75rem;
   padding: 0.75rem;
+  max-height: calc(100vh - 8rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--clash-white) transparent;
+}
+
+/* White scrollbar for the End of Session harness (Firefox uses the standard
+   properties above; Chromium/Electron needs the pseudo-elements). */
+.clash-end-of-session::-webkit-scrollbar {
+  width: 10px;
+}
+
+.clash-end-of-session::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.clash-end-of-session::-webkit-scrollbar-thumb {
+  background: var(--clash-white);
+  border: 2px solid var(--clash-bg);
+  border-radius: 5px;
 }
 
 .clash-eos-character {
