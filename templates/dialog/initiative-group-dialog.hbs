@@ -1,0 +1,32 @@
+<div class="clash-secret-config clash-group-config">
+  <p class="clash-hint">{{clashLoc "CLASH.Initiative.GroupHint"}}</p>
+
+  <div class="form-group">
+    <label>{{clashLoc "CLASH.Initiative.GroupName"}}</label>
+    <input type="text" name="name" value="{{name}}" placeholder="{{clashLoc 'CLASH.Initiative.GroupNamePlaceholder'}}"/>
+  </div>
+
+  <div class="form-group">
+    <label>{{clashLoc "CLASH.Initiative.GroupRoller"}}</label>
+    <select name="roller">
+      <option value=""></option>
+      {{#each choices}}
+      <option value="{{id}}" data-expected="{{expected}}" {{#if selected}}selected{{/if}}>{{name}} ({{pool}})</option>
+      {{/each}}
+    </select>
+  </div>
+
+  <fieldset class="clash-secret-characters">
+    <legend><i class="fa-solid fa-users"></i> {{clashLoc "CLASH.Initiative.GroupMembers"}}</legend>
+    <div class="clash-secret-list">
+      {{#each choices}}
+      <label class="clash-secret-row">
+        <input type="checkbox" name="members" value="{{id}}" {{#if checked}}checked{{/if}}/>
+        <img src="{{img}}" alt=""/>
+        <span class="clash-secret-name">{{name}}</span>
+        <span class="clash-secret-pool">{{pool}}</span>
+      </label>
+      {{/each}}
+    </div>
+  </fieldset>
+</div>

@@ -5,6 +5,14 @@
     </header>
     <p class="clash-hint">{{clashLoc "CLASH.Advancement.Hint"}}</p>
 
+    {{#if isGM}}
+    <label class="clash-creation-toggle">
+      <input type="checkbox" data-action="toggleCreationMode" {{#if creationMode}}checked{{/if}}/>
+      <span>{{clashLoc "CLASH.Advancement.CreationMode"}}</span>
+    </label>
+    <p class="clash-hint">{{clashLoc "CLASH.Advancement.CreationModeHint"}}</p>
+    {{/if}}
+
     {{#if advancementSkills.length}}
     <table class="clash-advancement-table">
       <thead>
@@ -22,18 +30,27 @@
           <td class="skill-pool">{{entry.pool}}</td>
           <td class="skill-successes">
             {{#if @root.editable}}
-            <a data-action="markSuccess" data-delta="-1" title="{{clashLoc 'CLASH.Advancement.RemoveSuccess'}}"><i class="fa-solid fa-minus"></i></a>
+            <a data-action="markSuccess" title="{{clashLoc 'CLASH.Advancement.ToggleSuccess'}}">
+              <i class="fa-{{#if entry.item.system.success}}solid fa-circle-check{{else}}regular fa-circle{{/if}}"></i>
+            </a>
+            {{else}}
+            <span class="success-count {{#if entry.item.system.success}}has-successes{{/if}}">
+              <i class="fa-{{#if entry.item.system.success}}solid fa-circle-check{{else}}regular fa-circle{{/if}}"></i>
+            </span>
             {{/if}}
-            <span class="success-count {{#if entry.canBreakthrough}}has-successes{{/if}}">{{entry.item.system.successes}}</span>
-            {{#if @root.editable}}
-            <a data-action="markSuccess" data-delta="1" title="{{clashLoc 'CLASH.Advancement.AddSuccess'}}"><i class="fa-solid fa-plus"></i></a>
+            {{#if entry.item.system.trainable}}
+            <span class="tag trainable" title="{{clashLoc 'CLASH.Advancement.TrainableHint'}}">{{clashLoc "CLASH.Advancement.Trainable"}}</span>
             {{/if}}
           </td>
           <td class="skill-breakthrough">
+            {{#if entry.item.system.breakthrough}}
+            <span class="tag breakthrough">{{clashLoc "CLASH.Advancement.BreakthroughAchieved"}}</span>
+            {{else}}
             <button type="button" data-action="breakthrough" {{#unless entry.canBreakthrough}}disabled{{/unless}}
                     title="{{clashLoc 'CLASH.Advancement.BreakthroughHint'}}">
               <i class="fa-solid fa-arrow-trend-up"></i> {{clashLoc "CLASH.Advancement.Breakthrough"}}
             </button>
+            {{/if}}
           </td>
         </tr>
         {{/each}}

@@ -1,0 +1,236 @@
+<section class="clash-wizard">
+  <header class="clash-wizard-header">
+    <ol class="clash-wizard-steps">
+      {{#each steps as |entry|}}
+      <li class="{{#if entry.active}}active{{/if}} {{#if entry.done}}done{{/if}}">
+        <span class="step-index">{{#if entry.done}}<i class="fa-solid fa-check"></i>{{else}}{{entry.index}}{{/if}}</span>
+        <span class="step-label">{{entry.label}}</span>
+      </li>
+      {{/each}}
+    </ol>
+  </header>
+
+  <div class="clash-wizard-body">
+
+    {{#if (clashEq step "power")}}
+    <section class="clash-wizard-step">
+      <h2>{{clashLoc "CLASH.NpcCreation.Step.power"}}</h2>
+      <p class="clash-hint">{{clashLoc "CLASH.NpcCreation.PowerHint"}}</p>
+
+      <div class="form-group">
+        <label>{{clashLoc "CLASH.NpcCreation.Name"}}</label>
+        <input type="text" name="name" value="{{draft.name}}" placeholder="{{clashLoc 'CLASH.NpcCreation.NamePlaceholder'}}"/>
+      </div>
+
+      <div class="clash-npc-power-grid">
+        {{#each powerLevels as |level|}}
+        <button type="button" class="clash-npc-power {{#if level.selected}}selected{{/if}}"
+                data-action="setPowerLevel" data-power-level="{{level.key}}">
+          <strong>{{level.label}}</strong>
+          <span><i class="fa-solid fa-shield-halved"></i> {{level.die}}</span>
+          <span><i class="fa-solid fa-coins"></i> {{level.points}}</span>
+        </button>
+        {{/each}}
+      </div>
+
+      <dl class="clash-npc-power-summary">
+        <dt>{{clashLoc "CLASH.NpcCreation.Will"}}</dt><dd>{{willDie}}</dd>
+        <dt>{{clashLoc "CLASH.NpcCreation.BuildPoints"}}</dt><dd>{{budget}}</dd>
+      </dl>
+    </section>
+    {{/if}}
+
+    {{#if (clashEq step "attributes")}}
+    <section class="clash-wizard-step">
+      <h2>{{clashLoc "CLASH.NpcCreation.Step.attributes"}}</h2>
+      <p class="clash-hint">{{clashLoc "CLASH.NpcCreation.AttributeHint"}}</p>
+
+      <div class="clash-wizard-budget {{#if remaining}}unspent{{/if}}">
+        {{clashLoc "CLASH.NpcCreation.PointsRemaining"}}
+        <strong>{{remaining}}</strong> / {{budget}}
+      </div>
+
+      <ul class="clash-wizard-attributes">
+        {{#each attributes as |attribute|}}
+        <li class="{{#if attribute.fixed}}fixed{{/if}}">
+          <span class="attr-name">{{attribute.label}}</span>
+          <button type="button" data-action="adjustAttribute" data-attribute="{{attribute.key}}" data-delta="-1"
+                  {{#unless attribute.canLower}}disabled{{/unless}} title="{{clashLoc 'CLASH.Creation.Lower'}}">
+            <i class="fa-solid fa-minus"></i>
+          </button>
+          <span class="attr-die">{{attribute.die}}</span>
+          <span class="attr-rank">{{attribute.rank}}</span>
+          <button type="button" data-action="adjustAttribute" data-attribute="{{attribute.key}}" data-delta="1"
+                  {{#unless attribute.canRaise}}disabled{{/unless}} title="{{clashLoc 'CLASH.Creation.Raise'}}">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+          <span class="attr-slots">
+            {{#if attribute.fixed}}<i class="fa-solid fa-lock"></i> {{clashLoc "CLASH.NpcCreation.Fixed"}}{{else}}{{attribute.cost}} {{clashLoc "CLASH.NpcCreation.BuildPointsShort"}}{{/if}}
+          </span>
+        </li>
+        {{/each}}
+      </ul>
+    </section>
+    {{/if}}
+
+    {{#if (clashEq step "skills")}}
+    <section class="clash-wizard-step">
+      <h2>{{clashLoc "CLASH.NpcCreation.Step.skills"}}</h2>
+      <p class="clash-hint">{{clashLoc "CLASH.NpcCreation.SkillHint"}}</p>
+
+      <div class="clash-wizard-budget {{#if remaining}}unspent{{/if}}">
+        {{clashLoc "CLASH.NpcCreation.PointsRemaining"}}
+        <strong>{{remaining}}</strong> / {{budget}}
+      </div>
+
+      <table class="clash-wizard-skills clash-npc-skills">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>{{clashLoc "CLASH.Skill.Name"}}</th>
+            <th>{{clashLoc "CLASH.Skill.Attribute"}}</th>
+            <th>{{clashLoc "CLASH.NpcCreation.Level"}}</th>
+            <th>{{clashLoc "CLASH.Skill.Type"}}</th>
+            <th>{{clashLoc "CLASH.Skill.Range"}}</th>
+            <th>{{clashLoc "CLASH.Skill.Source"}}</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each skills as |skill|}}
+          <tr>
+            <td class="row-number">{{skill.position}}</td>
+            <td><input type="text" name="skills.{{skill.index}}.name" value="{{skill.name}}"
+                       placeholder="{{clashLoc 'CLASH.Skill.Name'}}"/></td>
+            <td>
+              <select name="skills.{{skill.index}}.attribute">
+                {{#each skill.attributeOptions as |choice|}}
+                <option value="{{choice.value}}" {{#if choice.selected}}selected{{/if}}>{{choice.label}}</option>
+                {{/each}}
+              </select>
+            </td>
+            <td>
+              <select name="skills.{{skill.index}}.level">
+                {{#each skill.levelOptions as |choice|}}
+                <option value="{{choice.value}}" {{#if choice.selected}}selected{{/if}}>{{choice.value}}</option>
+                {{/each}}
+              </select>
+            </td>
+            <td>
+              <select name="skills.{{skill.index}}.type">
+                {{#each skill.typeOptions as |choice|}}
+                <option value="{{choice.value}}" {{#if choice.selected}}selected{{/if}}>{{choice.label}}</option>
+                {{/each}}
+              </select>
+            </td>
+            <td>
+              <select name="skills.{{skill.index}}.range">
+                {{#each skill.rangeOptions as |choice|}}
+                <option value="{{choice.value}}" {{#if choice.selected}}selected{{/if}}>{{choice.label}}</option>
+                {{/each}}
+              </select>
+            </td>
+            <td>
+              <select name="skills.{{skill.index}}.source">
+                {{#each skill.sourceOptions as |choice|}}
+                <option value="{{choice.value}}" {{#if choice.selected}}selected{{/if}}>{{choice.label}}</option>
+                {{/each}}
+              </select>
+            </td>
+            <td class="skill-remove">
+              <span class="skill-cost">{{skill.cost}} {{clashLoc "CLASH.NpcCreation.BuildPointsShort"}}</span>
+              <button type="button" data-action="removeSkill" data-index="{{skill.index}}"
+                      title="{{clashLoc 'CLASH.NpcCreation.RemoveSkill'}}">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+          <tr class="skill-description-row">
+            <td></td>
+            <td colspan="7">
+              <input type="text" name="skills.{{skill.index}}.description" value="{{skill.description}}"
+                     placeholder="{{clashLoc 'CLASH.Creation.SkillDescriptionPlaceholder'}}"/>
+            </td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+
+      <button type="button" class="clash-npc-add-skill" data-action="addSkill" {{#unless canAddSkill}}disabled{{/unless}}>
+        <i class="fa-solid fa-plus"></i> {{clashLoc "CLASH.NpcCreation.AddSkill"}}
+      </button>
+    </section>
+    {{/if}}
+
+    {{#if (clashEq step "review")}}
+    <section class="clash-wizard-step">
+      <h2>{{clashLoc "CLASH.NpcCreation.Step.review"}}</h2>
+      <p class="clash-hint">{{clashLoc "CLASH.NpcCreation.ReviewHint"}}</p>
+
+      <div class="clash-wizard-review">
+        <h3>{{draft.name}}</h3>
+        <ul class="clash-wizard-review-list">
+          <li><span>{{clashLoc "CLASH.NpcCreation.PowerLevel"}}</span><strong>{{powerLevelLabel}}</strong></li>
+          <li><span>{{clashLoc "CLASH.NpcCreation.Will"}}</span><strong>{{willDie}}</strong></li>
+          <li><span>{{clashLoc "CLASH.NpcCreation.BuildPoints"}}</span><strong>{{spent}} / {{budget}}</strong></li>
+        </ul>
+
+        <h4>{{clashLoc "CLASH.Creation.AttributeSummary"}}</h4>
+        <ul class="clash-wizard-review-list">
+          {{#each attributes as |attribute|}}
+          <li>
+            <span>{{attribute.label}}</span>
+            <strong>{{attribute.die}}</strong>
+            <span class="dim">{{attribute.rank}}{{#unless attribute.fixed}} &middot; {{attribute.cost}} {{clashLoc "CLASH.NpcCreation.BuildPointsShort"}}{{/unless}}</span>
+          </li>
+          {{/each}}
+        </ul>
+
+        <h4>{{clashLoc "CLASH.Creation.SkillSummary"}}</h4>
+        <ul class="clash-wizard-review-list">
+          {{#each skills as |skill|}}
+          <li>
+            <strong>{{#if skill.name}}{{skill.name}}{{else}}&mdash;{{/if}}</strong>
+            <span class="dim">Level {{skill.level}} &middot; {{skill.cost}} {{clashLoc "CLASH.NpcCreation.BuildPointsShort"}}{{#if skill.description}} &middot; {{skill.description}}{{/if}}</span>
+          </li>
+          {{else}}
+          <li><span class="dim">{{clashLoc "CLASH.NpcCreation.NoSkills"}}</span></li>
+          {{/each}}
+        </ul>
+
+        {{#if hasUnspent}}
+        <p class="clash-hint">{{clashLoc "CLASH.NpcCreation.PointsLeft"}}: {{remaining}}</p>
+        {{/if}}
+      </div>
+    </section>
+    {{/if}}
+
+    {{#if errors.length}}
+    <ul class="clash-wizard-errors">
+      {{#each errors as |error|}}
+      <li><i class="fa-solid fa-triangle-exclamation"></i> {{error}}</li>
+      {{/each}}
+    </ul>
+    {{/if}}
+  </div>
+
+  <footer class="clash-wizard-footer">
+    <button type="button" data-action="cancel">{{clashLoc "CLASH.Cancel"}}</button>
+    <div class="clash-wizard-nav">
+      {{#unless isFirst}}
+      <button type="button" data-action="back">
+        <i class="fa-solid fa-arrow-left"></i> {{clashLoc "CLASH.Creation.Back"}}
+      </button>
+      {{/unless}}
+      {{#if isLast}}
+      <button type="button" data-action="finish">
+        <i class="fa-solid fa-check"></i> {{clashLoc "CLASH.Creation.Finish"}}
+      </button>
+      {{else}}
+      <button type="button" data-action="next">
+        {{clashLoc "CLASH.Creation.Next"}} <i class="fa-solid fa-arrow-right"></i>
+      </button>
+      {{/if}}
+    </div>
+  </footer>
+</section>

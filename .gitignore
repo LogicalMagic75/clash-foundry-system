@@ -1,13 +1,8 @@
 # Node modules
 node_modules/
 
-# Foundry VTT LevelDB files (generated database internals)
-packs/**/LOCK
-packs/**/LOG
-packs/**/LOG.old
-packs/**/MANIFEST-*
-packs/**/CURRENT
-packs/**/*.log
+# Compiled compendium packs are build output (npm run build:packs)
+packs/
 
 # OS files
 .DS_Store

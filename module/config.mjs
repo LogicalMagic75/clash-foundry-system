@@ -117,6 +117,16 @@ CLASH.powerLevels = {
 };
 
 /**
+ * `DialogV2.confirm` button overrides for "do the thing" prompts.
+ * V14 builds the helper with the **No** button autofocused, so pressing Enter
+ * declines. Spreading this into the config makes **Yes** the default instead.
+ */
+export const CONFIRM_YES_DEFAULT = {
+  yes: { default: true },
+  no: { default: false }
+};
+
+/**
  * Determine injury severity level (1-6) for an amount of damage.
  * @param {number} damage
  * @returns {number}

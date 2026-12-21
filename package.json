@@ -7,7 +7,7 @@
   "scripts": {
     "build:packs": "node scripts/build-packs.mjs",
     "test": "node --test",
-    "verify": "npm test && npm run build:packs"
+    "verify": "npm run build:packs && npm test"
   },
   "devDependencies": {
     "@foundryvtt/foundryvtt-cli": "^1.0.3"

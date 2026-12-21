@@ -1,0 +1,272 @@
+<section class="clash-wizard">
+  <header class="clash-wizard-header">
+    <ol class="clash-wizard-steps">
+      {{#each steps as |entry|}}
+      <li class="{{#if entry.active}}active{{/if}} {{#if entry.done}}done{{/if}}">
+        <span class="step-index">{{#if entry.done}}<i class="fa-solid fa-check"></i>{{else}}{{entry.index}}{{/if}}</span>
+        <span class="step-label">{{entry.label}}</span>
+      </li>
+      {{/each}}
+    </ol>
+  </header>
+
+  <div class="clash-wizard-body">
+  {{#if (clashEq step "concept")}}
+  <section class="clash-wizard-step">
+    <h2>{{clashLoc "CLASH.Creation.Step.concept"}}</h2>
+    <p class="clash-hint">{{clashLoc "CLASH.Creation.ConceptHint"}}</p>
+
+    <div class="form-group">
+      <label>{{clashLoc "CLASH.Creation.Name"}}</label>
+      <input type="text" name="name" value="{{draft.name}}" placeholder="{{clashLoc 'CLASH.Creation.NamePlaceholder'}}"/>
+    </div>
+
+    <div class="form-group">
+      <label>{{clashLoc "CLASH.Creation.Concept"}}</label>
+      <textarea name="concept" rows="3" placeholder="{{clashLoc 'CLASH.Creation.ConceptPlaceholder'}}">{{draft.concept}}</textarea>
+      <p class="clash-hint">{{clashLoc "CLASH.Creation.ConceptTemplate"}}</p>
+    </div>
+  </section>
+  {{/if}}
+
+  {{#if (clashEq step "attributes")}}
+  <section class="clash-wizard-step">
+    <h2>{{clashLoc "CLASH.Creation.Step.attributes"}}</h2>
+    <p class="clash-hint">{{clashLoc "CLASH.Creation.AttributeHint"}}</p>
+
+    <div class="clash-wizard-budget {{#if remaining}}unspent{{/if}}">
+      {{clashLoc "CLASH.Creation.PointsRemaining"}}
+      <strong>{{remaining}}</strong> / {{pointTotal}}
+    </div>
+
+    <ul class="clash-wizard-attributes">
+      {{#each attributes as |attribute|}}
+      <li>
+        <span class="attr-name">{{attribute.label}}</span>
+        <button type="button" data-action="adjustAttribute" data-attribute="{{attribute.key}}" data-delta="-1"
+                {{#unless attribute.canLower}}disabled{{/unless}} title="{{clashLoc 'CLASH.Creation.Lower'}}">
+          <i class="fa-solid fa-minus"></i>
+        </button>
+        <span class="attr-die">{{attribute.die}}</span>
+        <span class="attr-rank">{{attribute.rank}}</span>
+        <button type="button" data-action="adjustAttribute" data-attribute="{{attribute.key}}" data-delta="1"
+                {{#unless attribute.canRaise}}disabled{{/unless}} title="{{clashLoc 'CLASH.Creation.Raise'}}">
+          <i class="fa-solid fa-plus"></i>
+        </button>
+        <span class="attr-slots">{{attribute.slots}} {{clashLoc "CLASH.Creation.Slots"}}</span>
+      </li>
+      {{/each}}
+    </ul>
+  </section>
+  {{/if}}
+
+  {{#if (clashEq step "path")}}
+  <section class="clash-wizard-step">
+    <h2>{{clashLoc "CLASH.Creation.Step.path"}}</h2>
+    <p class="clash-hint">{{clashLoc "CLASH.Creation.PathHint"}}</p>
+
+    <div class="clash-wizard-paths">
+      <button type="button" class="clash-wizard-path {{#if pathMundane}}selected{{/if}}"
+              data-action="setPath" data-path="mundane">
+        <i class="fa-solid fa-user"></i>
+        <strong>{{clashLoc "CLASH.Creation.PathMundane"}}</strong>
+        <span>{{clashLoc "CLASH.Creation.PathMundaneHint"}}</span>
+      </button>
+      <button type="button" class="clash-wizard-path {{#if pathEmpowered}}selected{{/if}}"
+              data-action="setPath" data-path="empowered">
+        <i class="fa-solid fa-wand-sparkles"></i>
+        <strong>{{clashLoc "CLASH.Creation.PathEmpowered"}}</strong>
+        <span>{{clashLoc "CLASH.Creation.PathEmpoweredHint"}}</span>
+      </button>
+    </div>
+
+    {{#if pathEmpowered}}
+    <div class="clash-wizard-empower">
+      <h3>{{clashLoc "CLASH.Creation.EmpowerSkill"}}</h3>
+      <div class="form-group">
+        <label>{{clashLoc "CLASH.Skill.Name"}}</label>
+        <input type="text" name="empowerName" value="{{draft.empower.name}}"
+               placeholder="{{clashLoc 'CLASH.Creation.EmpowerPlaceholder'}}"/>
+      </div>
+      <div class="form-group">
+        <label>{{clashLoc "CLASH.Skill.Attribute"}}</label>
+        <select name="empowerAttribute">
+          {{#each empowerAttributeOptions as |choice|}}
+          <option value="{{choice.value}}" {{#if choice.selected}}selected{{/if}}>{{choice.label}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>{{clashLoc "CLASH.Description"}}</label>
+        <input type="text" name="empowerDescription" value="{{draft.empower.description}}"
+               placeholder="{{clashLoc 'CLASH.Creation.SkillDescriptionPlaceholder'}}"/>
+      </div>
+      <p class="clash-hint">{{clashLoc "CLASH.Creation.EmpowerHint"}}</p>
+    </div>
+    {{/if}}
+  </section>
+  {{/if}}
+
+  {{#if (clashEq step "skills")}}
+  <section class="clash-wizard-step">
+    <h2>{{clashLoc "CLASH.Creation.Step.skills"}}</h2>
+    <p class="clash-hint">{{#if pathEmpowered}}{{clashLoc "CLASH.Creation.SkillHintEmpowered"}}{{else}}{{clashLoc "CLASH.Creation.SkillHintMundane"}}{{/if}}</p>
+
+    {{#if gateway}}
+    <div class="clash-wizard-gateway">
+      <span class="tag">{{clashLoc "CLASH.SkillSource.empower"}}</span>
+      <strong>{{gateway.name}}</strong>
+      <span class="dim">{{gateway.attributeLabel}} &middot; {{gateway.pool}}</span>
+    </div>
+    {{/if}}
+
+    <div class="clash-wizard-slots">
+      {{#each slotSummary as |slot|}}
+      <span class="clash-wizard-slot {{#if slot.over}}over{{/if}}">{{slot.label}} {{slot.used}}/{{slot.max}}</span>
+      {{/each}}
+    </div>
+
+    <table class="clash-wizard-skills">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>{{clashLoc "CLASH.Skill.Name"}}</th>
+          <th>{{clashLoc "CLASH.Skill.Attribute"}}</th>
+          <th>{{clashLoc "CLASH.Skill.Type"}}</th>
+          <th>{{clashLoc "CLASH.Skill.Range"}}</th>
+          <th>{{clashLoc "CLASH.Skill.Source"}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each editableSkills as |skill|}}
+        <tr>
+          <td class="row-number">{{skill.position}}</td>
+          <td><input type="text" name="skills.{{skill.index}}.name" value="{{skill.name}}"
+                     placeholder="{{clashLoc 'CLASH.Skill.Name'}}"/></td>
+          <td>
+            <select name="skills.{{skill.index}}.attribute">
+              {{#each skill.attributeOptions as |choice|}}
+              <option value="{{choice.value}}" {{#if choice.selected}}selected{{/if}}>{{choice.label}}</option>
+              {{/each}}
+            </select>
+          </td>
+          <td>
+            <select name="skills.{{skill.index}}.type">
+              {{#each skill.typeOptions as |choice|}}
+              <option value="{{choice.value}}" {{#if choice.selected}}selected{{/if}}>{{choice.label}}</option>
+              {{/each}}
+            </select>
+          </td>
+          <td>
+            <select name="skills.{{skill.index}}.range">
+              {{#each skill.rangeOptions as |choice|}}
+              <option value="{{choice.value}}" {{#if choice.selected}}selected{{/if}}>{{choice.label}}</option>
+              {{/each}}
+            </select>
+          </td>
+          <td>
+            <select name="skills.{{skill.index}}.source">
+              {{#each skill.sourceOptions as |choice|}}
+              <option value="{{choice.value}}" {{#if choice.selected}}selected{{/if}}>{{choice.label}}</option>
+              {{/each}}
+            </select>
+          </td>
+        </tr>
+        <tr class="skill-description-row">
+          <td></td>
+          <td colspan="5">
+            <input type="text" name="skills.{{skill.index}}.description" value="{{skill.description}}"
+                   placeholder="{{clashLoc 'CLASH.Creation.SkillDescriptionPlaceholder'}}"/>
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+
+    {{#if granted.length}}
+    <div class="clash-wizard-granted">
+      <h3>{{clashLoc "CLASH.Creation.Granted"}}</h3>
+      <p class="clash-hint">{{clashLoc "CLASH.Creation.GrantedHint"}}</p>
+      <ul class="clash-wizard-grants">
+        {{#each granted as |grant|}}
+        <li>
+          <div class="grant-heading">
+            <span class="tag">{{grant.attributeLabel}}</span>
+            <span class="dim">{{grant.rangeLabel}}</span>
+          </div>
+          <input type="text" name="grants.{{grant.key}}.name" value="{{grant.name}}"
+                 placeholder="{{clashLoc 'CLASH.Skill.Name'}}"/>
+          <input type="text" name="grants.{{grant.key}}.description" value="{{grant.description}}"
+                 placeholder="{{clashLoc 'CLASH.Creation.SkillDescriptionPlaceholder'}}"/>
+        </li>
+        {{/each}}
+      </ul>
+    </div>
+    {{/if}}
+  </section>
+  {{/if}}
+
+  {{#if (clashEq step "review")}}
+  <section class="clash-wizard-step">
+    <h2>{{clashLoc "CLASH.Creation.Step.review"}}</h2>
+    <p class="clash-hint">{{clashLoc "CLASH.Creation.ReviewHint"}}</p>
+
+    <div class="clash-wizard-review">
+      <h3>{{draft.name}}</h3>
+      <p class="clash-concept-display">{{#if draft.concept}}{{draft.concept}}{{else}}&mdash;{{/if}}</p>
+
+      <h4>{{clashLoc "CLASH.Creation.AttributeSummary"}}</h4>
+      <ul class="clash-wizard-review-list">
+        {{#each attributes as |attribute|}}
+        <li><span>{{attribute.label}}</span><strong>{{attribute.die}}</strong><span class="dim">{{attribute.rank}}</span></li>
+        {{/each}}
+      </ul>
+
+      <h4>{{clashLoc "CLASH.Creation.SkillSummary"}}</h4>
+      <ul class="clash-wizard-review-list">
+        {{#each skills as |skill|}}
+        <li>
+          <strong>{{#if skill.name}}{{skill.name}}{{else}}&mdash;{{/if}}</strong>
+          <span class="dim">{{skill.attributeLabel}} &middot; {{skill.typeLabel}} &middot; {{skill.rangeLabel}} &middot; {{skill.sourceLabel}}{{#if skill.description}} &middot; {{skill.description}}{{/if}}</span>
+        </li>
+        {{/each}}
+        {{#each granted as |grant|}}
+        <li class="granted">
+          <strong>{{grant.name}}</strong>
+          <span class="dim">{{grant.attributeLabel}} &middot; {{grant.rangeLabel}} &middot; {{clashLoc "CLASH.Creation.GrantedTag"}}{{#if grant.description}} &middot; {{grant.description}}{{/if}}</span>
+        </li>
+        {{/each}}
+      </ul>
+    </div>
+  </section>
+  {{/if}}
+
+  {{#if errors.length}}
+  <ul class="clash-wizard-errors">
+    {{#each errors as |error|}}
+    <li><i class="fa-solid fa-triangle-exclamation"></i> {{error}}</li>
+    {{/each}}
+  </ul>
+  {{/if}}
+  </div>
+
+  <footer class="clash-wizard-footer">
+    <button type="button" data-action="cancel">{{clashLoc "CLASH.Cancel"}}</button>
+    <div class="clash-wizard-nav">
+      {{#unless isFirst}}
+      <button type="button" data-action="back">
+        <i class="fa-solid fa-arrow-left"></i> {{clashLoc "CLASH.Creation.Back"}}
+      </button>
+      {{/unless}}
+      {{#if isLast}}
+      <button type="button" data-action="finish">
+        <i class="fa-solid fa-check"></i> {{clashLoc "CLASH.Creation.Finish"}}
+      </button>
+      {{else}}
+      <button type="button" data-action="next">
+        {{clashLoc "CLASH.Creation.Next"}} <i class="fa-solid fa-arrow-right"></i>
+      </button>
+      {{/if}}
+    </div>
+  </footer>
+</section>

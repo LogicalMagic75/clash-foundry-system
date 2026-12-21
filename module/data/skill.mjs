@@ -1,4 +1,5 @@
 import { CLASH } from "../config.mjs";
+import { migrateLegacySuccess } from "../advancement.mjs";
 
 const fields = foundry.data.fields;
 
@@ -29,9 +30,21 @@ export class SkillData extends foundry.abstract.TypeDataModel {
         initial: "mundane",
         choices: Object.keys(CLASH.skillSources)
       }),
-      successes: new fields.NumberField({ required: true, integer: true, min: 0, initial: 0 }),
+      success: new fields.BooleanField({ initial: false }),
+      breakthrough: new fields.BooleanField({ initial: false }),
+      trainable: new fields.BooleanField({ initial: false }),
       description: new fields.HTMLField()
     };
+  }
+
+  /**
+   * Convert the legacy numeric `successes` counter into the binary
+   * session-success flag. Any positive count means the skill succeeded.
+   * @override
+   */
+  static migrateData(source) {
+    source = super.migrateData(source);
+    return migrateLegacySuccess(source);
   }
 
   /** @override */

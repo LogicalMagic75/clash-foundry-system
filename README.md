@@ -1,6 +1,6 @@
 # CLASH — The Opposed-Roll RPG for Foundry VTT
 
-The official Foundry VTT system for **CLASH: The Opposed-Roll, Skill-Based RPG System** (v1 RELEASE rules). Built for Foundry VTT **v13** on the modern application framework (TypeDataModels, ApplicationV2, DialogV2) with full automation of the CLASH engine.
+The official Foundry VTT system for **CLASH: The Opposed-Roll, Skill-Based RPG System** (v1 RELEASE rules). Built for Foundry VTT **v14** on the modern application framework (TypeDataModels, ApplicationV2, DialogV2) with full automation of the CLASH engine.
 
 The rules implemented here are those of the **CLASH Core Rules** (First Edition v1.0 Release), which is the authority for this project: where this system's behavior differs, the rules win.
 
@@ -10,6 +10,10 @@ The rules implemented here are those of the **CLASH Core Rules** (First Edition 
 - **One-click skill rolls** with a full roll dialog: The Upper Hand, situational modifiers, extra dice, and injury penalties applied automatically.
 - **Simultaneous opposed CLASHes**: target a token and roll — your pool is locked in and *held* (Burns committed, dice unrolled). The defense dialog pops up automatically on the defending player's client (or the GM's, for NPCs); when they confirm, both pools roll and reveal in the same instant, ties auto-reroll, and the result card shows both rolls, the winner, damage, and severity.
 - **Group CLASHes**: check *Lead a Group CLASH* in the roll dialog; allies join from the chat card, each adding a single die of their rating in the Lead's attribute. On resolve, everything rolls at once — support dice that meet the cutoff (half the opposing die size) add to the Lead's total, and the result flags a complication when more than half the supports fail.
+- **Secret CLASH (GM only)**: a Token-controls tool for world-originated or concealed challenges. Pick the Attribute and the opposition pool, tick who is tested, and each checked character rolls that Attribute untrained while the opposition rolls once; individual ties reroll, and a sorted Pass/Fail table is whispered to the GM.
+- **Call a CLASH (GM only)**: a Token-controls tool for the GM-initiated CLASH. The GM names the challenge, defines the opposition pool (or reuses a rolled total) and ticks who responds. Each player answers from the public card with any skill or untrained Attribute (Upper Hand, Burns and injury all apply) or declares Shine; every pool is held until the last response, then the opposition and all responses roll together. Individual ties reroll, and the result card lists each responder's margin and pass/fail.
+- **Multi-Target Defense (Scale)**: the Scale Burn's printed procedure. A player who buys Scale and targets enemies starts it straight from the roll dialog (capped at 4 targets per charge), or the GM opens it from the Token controls. The attacker pool is held while each defender locks in a Defense skill or untrained Attribute; when the last defense is in, every pool rolls together in one message, ties reroll that defender only, and each hit's injury is applied automatically.
+- **High-Stakes Spotlight (GM only)**: a Token-controls toggle for a pivotal opposed CLASH. While it is on, every CLASH card and roll is forced public (no whispers or blind rolls), the cards carry a Critical Stakes theme, every client gets a vignette overlay, and an optional sound cue plays. Players need no extra checkboxes.
 - **One-click Apply Injury** for the GM: adds the hit's severity to the character's single injury level and unstabilizes it, with automatic death detection at level 6.
 - **Treatment**: roll a Stabilization skill at an injured target and the system resolves it against their Injury Die for that level (one stabilization for the whole injury).
 
@@ -18,7 +22,7 @@ The rules implemented here are those of the **CLASH Core Rules** (First Edition 
 - Roll-dialog Burns: **Potency** (+1 die/charge), **Scale**, **Reach**, and **Duration**, with live cost preview and automatic charge deduction.
 - **Gambit** flow when the cost exceeds your charges — declare a Trade-Off and burn anyway.
 - **Restoration** burn healing (2 charges per injury level) from the Status tab.
-- **Shine**: once-per-session automatic success, one click to declare, one to reset.
+- **Shine**: once-per-session automatic success, one click to declare, one to reset. A Called CLASH card offers it at the rules' timing and enforces one Shine per CLASH.
 
 ### Rests & Recovery
 - **Break**: restores all Burn Charges and refreshes per-rest items.
@@ -26,12 +30,18 @@ The rules implemented here are those of the **CLASH Core Rules** (First Edition 
 
 ### Combat
 - Initiative uses each combatant's **Initiative skill pool** (or untrained Deftness), minus injury penalties.
-- **Automatic re-roll at the start of every round**, GM-client-only (no duplicate rolls).
-- Tie-breaking sorts player characters ahead of NPCs.
+- **Re-rolled at the start of every round.** The round opens with nobody's turn while scores are collected:
+  - Each player is prompted on their own client to roll for their own characters (through the standard CLASH roll dialog, or instantly with the *Roll initiative without asking* client setting).
+  - The GM's client rolls automatically for NPCs and can force the roll for anyone who hasn't answered (*Roll for them*).
+  - When players roll their own initiative, no one acts until the last score is in; then the turn moves to the first combatant, a summary card is posted, and every client is told **Initiative complete**.
+- **Automatic sorting** by initiative, with group members kept consecutive, player characters ahead of NPCs on ties, then name.
+- **Initiative groups** (GM convenience for swarms and minor characters): group selected combatants from the tracker context menu to share one roll, made with a GM-chosen member's pool. Grouping and ungrouping mid-round rolls the affected combatants immediately.
+- The combat tracker shows who still owes a roll and whether initiative is finalized.
+- Worlds can switch to GM-only rolling with the *Players roll their own initiative* setting.
 
 ### Sheets
-- **Character sheet** (Main / Status / Gear / Advancement / Bio): attribute blocks with die-step selectors and skill-slot tracking, click-to-roll skills, injury management with the corrected severity table (Lethal = N/A), a three-slot active-item loadout, advancement success marks, and Breakthrough rolls.
-- **NPC sheet**: the same engine with Power Level / Build Point budgeting.
+- **Character sheet** (Main / Status / Gear / Advancement / Bio): attribute blocks with die-step selectors and skill-slot tracking, click-to-roll skills, injury management with the corrected severity table (Lethal = N/A), a three-slot active-item loadout, a binary per-session success mark per skill, and Breakthrough rolls. Players attempt Breakthroughs from the sheet; the GM's **End of Session** harness gives an overview, keeps one Breakthrough per character, records it as trainable, and clears the session's marks. The GM can then **offer training** for one of the three printed advancements, and the player chooses. Skill and attribute edits outside training or creation mode are sent to the GM for approval first.
+- **NPC sheet**: the same engine with Power Level / Build Point budgeting and a GM-only NPC creation wizard.
 - Dedicated **skill** and **equipment** item sheets.
 
 ### Content
@@ -43,7 +53,7 @@ Four compendium packs ship with the system:
 
 ## Installation
 
-Copy this folder to your Foundry data directory under `Data/systems/clash-system`, then create a world using the **CLASH** system. Requires Foundry VTT v13+.
+Copy this folder to your Foundry data directory under `Data/systems/clash-system`, then create a world using the **CLASH** system. Requires Foundry VTT v14+.
 
 ## Development
 
@@ -53,8 +63,10 @@ Plain ES modules — no bundler. The only build step is compendium compilation:
 npm install
 npm run build:packs   # compiles packs-src/*.json into packs/ (LevelDB)
 npm test              # rule constants, pack content, manifest, localization, syntax
-npm run verify        # tests, then a full pack rebuild
+npm run verify        # full pack rebuild, then the tests
 ```
+
+Compiled `packs/` are build output and are not committed: run `npm run build:packs` after cloning before launching the system or running `npm test`.
 
 The tests use Node's built-in runner and never load Foundry, so they cover data and static checks — not sheets or live rolls. Those still need an in-world `F5` playtest.
 

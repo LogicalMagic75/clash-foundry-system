@@ -11,7 +11,8 @@ export class CharacterData extends ClashActorBase {
       ...super.defineSchema(),
       shine: new fields.SchemaField({
         used: new fields.BooleanField({ initial: false })
-      })
+      }),
+      creationComplete: new fields.BooleanField({ initial: false })
     };
   }
 }

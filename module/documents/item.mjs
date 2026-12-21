@@ -1,4 +1,12 @@
 import { CLASH } from "../config.mjs";
+import {
+  gatedSkillPaths,
+  inCreationMode,
+  isAuthorizedChange,
+  requestSkillCreate,
+  requestSkillDelete,
+  requestSkillUpdate
+} from "../permissions.mjs";
 
 /**
  * The CLASH Item document (skills and equipment).
@@ -9,6 +17,13 @@ export class ClashItem extends Item {
   async _preCreate(data, options, user) {
     const allowed = await super._preCreate(data, options, user);
     if (allowed === false) return false;
+
+    if (this.type === "skill" && this.parent instanceof Actor
+      && !isAuthorizedChange({ isGM: game.user.isGM, creationMode: inCreationMode(this.parent), options })) {
+      await requestSkillCreate(this, data);
+      ui.notifications.info(game.i18n.localize("CLASH.Permission.Sent"));
+      return false;
+    }
 
     // Default artwork per type.
     if (!data.img || data.img === Item.implementation.DEFAULT_ICON) {
@@ -27,6 +42,29 @@ export class ClashItem extends Item {
         }));
       }
     }
+  }
+
+  /** @override */
+  async _preUpdate(changed, options, user) {
+    const allowed = await super._preUpdate(changed, options, user);
+    if (allowed === false) return false;
+    if (this.type !== "skill" || !(this.parent instanceof Actor)) return;
+    if (isAuthorizedChange({ isGM: game.user.isGM, creationMode: inCreationMode(this.parent), options })) return;
+    if (!gatedSkillPaths(changed).length) return;
+    await requestSkillUpdate(this, changed);
+    ui.notifications.info(game.i18n.localize("CLASH.Permission.Sent"));
+    return false;
+  }
+
+  /** @override */
+  async _preDelete(options, user) {
+    const allowed = await super._preDelete(options, user);
+    if (allowed === false) return false;
+    if (this.type !== "skill" || !(this.parent instanceof Actor)) return;
+    if (isAuthorizedChange({ isGM: game.user.isGM, creationMode: inCreationMode(this.parent), options })) return;
+    await requestSkillDelete(this);
+    ui.notifications.info(game.i18n.localize("CLASH.Permission.Sent"));
+    return false;
   }
 
   /**
@@ -78,12 +116,12 @@ export class ClashItem extends Item {
   }
 
   /**
-   * Mark an advancement success on a skill.
-   * @param {number} [delta=1]
+   * Set the binary session-success mark on a skill.
+   * @param {boolean} [marked=true]
+   * @returns {Promise<void>}
    */
-  async markSuccess(delta = 1) {
+  async markSuccess(marked = true) {
     if (this.type !== "skill") return;
-    const value = Math.max(0, (this.system.successes ?? 0) + delta);
-    await this.update({ "system.successes": value });
+    await this.update({ "system.success": marked !== false });
   }
 }

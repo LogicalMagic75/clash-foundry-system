@@ -142,6 +142,8 @@ Worked example in the book (p.6): Trap Disarming Level 3 on a d8 Deftness pool =
 
 ⚠ **A7:** For Scale, whether charges spent beyond what's needed for the actual target count do anything extra is not stated (the cap reads as 4 targets × charges purchased). For Duration, whether a persisting effect must re-CLASH each Round is not stated.
 
+⚠ **A7b:** The Scale procedure says each enemy "rolls their Defense", but §2's Type list is illustrative (A2) and the book never enumerates which Skills count. `MultiTargetDefense` offers the system's Defense-type Skills plus an untrained Attribute; that narrowing is a system interpretation, not a printed restriction. The attacker total is rolled once and stays fixed, per the printed procedure. A player's Scale attack caps the defender list at 4 targets per charge bought; the GM-run tool does not track the cap.
+
 ### 3.3 The Gambit (Burning without charges)
 
 - **Eligibility as printed: when the character has 0 Burn Charges remaining.** A Gambit performs a Burn without spending a charge, in exchange for a **GM-devised Trade-Off**. Printed examples:
@@ -172,6 +174,9 @@ Worked example in the book (p.6): Trap Disarming Level 3 on a d8 Deftness pool =
 
 - **Resolving Actions:** 1) player Declares the Action and intended outcome → 2) GM Determines whether a CLASH is required (uncertainty + stakes) → 3) CLASH roll if warranted → 4) GM and player collaboratively Describe the result.
 - **Secret CLASH:** the GM may roll both sides secretly (e.g. world-originated or concealed challenges) to preserve tension/surprise.
+  - ⚠ **Not printed:** the book gives no per-character procedure for a party-wide Secret CLASH. The system's `SecretClash` GM tool is an extrapolation - each checked character rolls one chosen Attribute untrained against a single GM pool, with a sorted pass/fail table - not a rule.
+- **Called CLASH (system tool, not printed):** the GM may call a CLASH from the Token controls, defining the challenge and a single opposition pool; each selected player answers with their own Skill pool or declares Shine (§2.9). The opposition is rolled once and every responder is compared to it, with a tying responder rerolling their own pool. The PDF's CLASH procedure (§2.1) is pairwise, so applying one opposition roll to several responders is the system's table procedure, like Secret CLASH.
+- **Naming the opposition (system UI, not printed):** the Foundry roll dialog requires the player to choose a targeted token, *GM decides*, or *Environmental / task pool* before submitting, so an unopposed pool is never rolled silently. These labels are UI conveniences around step 2 above, not new rules; only the GM can let a held pool stand unopposed, and a self-target is labelled as unopposed.
 - **Interpreting results:** Success = narrate what *and how*; Failure = complications/new layers/unexpected choices (failure always moves the story); margin of victory/failure shapes the scene ("shades of success" — narrative only, no mechanical brackets given).
 - **Downtime:** quieter pursuits are often resolved narratively with no rolls at all.
 - Creativity is explicitly rewarded (daring Burns, novel skill combinations).
@@ -341,6 +346,8 @@ When a character succeeds at a meaningful task, mark a **Success** next to the S
 4. **Player total exceeds GM's → Breakthrough achieved.** Ties rerolled (general rule).
 
 ⚠ **A18:** The book never says Successes are *spent/consumed* by an attempt, how many attempts per session/skill are allowed, what marks reset when, or how the GM's "matching pool" is constructed. All unspecified.
+
+**System procedure (table ruling, not book text):** a player attempts a Breakthrough from their sheet, rolling the skill's pool against an identical GM pool. The attempt spends that skill's success mark whether it wins or loses. The GM's End of Session harness then keeps at most **one** won Breakthrough per character, records the kept skill as **trainable**, and clears every remaining success mark and Breakthrough result. Trainable marks persist until training is completed. This resolves A18 at the table; the PDF itself states none of it.
 
 ### 8.3 Training and the advancement choice
 

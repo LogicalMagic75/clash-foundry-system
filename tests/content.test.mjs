@@ -13,7 +13,11 @@ function assertSkill(item, where) {
   assert.ok(Object.hasOwn(CLASH.skillTypes, system.type), `${where}: unknown skill type "${system.type}"`);
   assert.ok(Object.hasOwn(CLASH.skillRanges, system.range), `${where}: unknown range "${system.range}"`);
   assert.ok(Object.hasOwn(CLASH.skillSources, system.source), `${where}: unknown source "${system.source}"`);
-  assert.ok(Number.isInteger(system.successes) && system.successes >= 0, `${where}: invalid successes`);
+  assert.equal(typeof system.success, "boolean", `${where}: success must be boolean`);
+  assert.ok(!Object.hasOwn(system, "successes"), `${where}: legacy successes counter is not allowed`);
+  for (const key of ["breakthrough", "trainable"]) {
+    if (Object.hasOwn(system, key)) assert.equal(typeof system[key], "boolean", `${where}: ${key} must be boolean`);
+  }
 }
 
 function assertEquipment(item, where) {
@@ -62,6 +66,7 @@ test("starting characters have legal attributes, burn, injury and skills", () =>
 
     if (doc.type === "character") {
       assert.equal(typeof system.shine.used, "boolean", `${where}: shine.used must be boolean`);
+      assert.equal(system.creationComplete, true, `${where}: prebuilt characters ship creation-complete`);
     } else {
       assert.ok(Object.hasOwn(CLASH.powerLevels, system.powerLevel), `${where}: unknown power level`);
     }

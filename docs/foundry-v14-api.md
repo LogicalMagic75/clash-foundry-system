@@ -145,5 +145,8 @@ Opposed CLASHes are never evaluated in the dialog callback. The formula string i
 | Create or fetch an Item | `Item.implementation.create(data, { parent })`, `Item.implementation.fromDropData(data)` | `module/apps/actor-sheet.mjs` |
 | Embedded items | `actor.createEmbeddedDocuments("Item", [...])`, `actor.updateEmbeddedDocuments("Item", updates)` | `module/apps/actor-sheet.mjs`, `module/documents/actor.mjs` |
 | Chat hooks | `Hooks.on("renderChatMessageHTML", (message, html) => {})`, `Hooks.on("createChatMessage", ...)` | `module/chat.mjs` |
+| Force public chat | `Hooks.on("preCreateChatMessage", message => message.updateSource({ whisper: [], blind: false }))` | `module/high-stakes.mjs` |
+| Broadcast table state | `game.socket.emit("system.clash-system", data)`, `game.socket.on("system.clash-system", handler)` | `module/chat.mjs`, `module/high-stakes.mjs` |
+| GM-only scene-control toggle | tool `{ toggle: true, active, onChange: (event, active) => {} }` added in `Hooks.on("getSceneControlButtons", controls => {})` | `module/clash.mjs` |
 | Localized text | `game.i18n.localize(key)`, `game.i18n.format(key, data)` | throughout |
 | Utilities | `foundry.utils.getProperty(document, path)`, `foundry.utils.deepClone(obj)` | `module/apps/actor-sheet.mjs`, `module/apps/clash-roller.mjs` |

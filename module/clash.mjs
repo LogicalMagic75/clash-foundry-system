@@ -1,7 +1,8 @@
 /**
- * CLASH — The Opposed-Roll RPG System for Foundry VTT v13.
+ * CLASH — The Opposed-Roll RPG System for Foundry VTT v14.
  */
 import { CLASH } from "./config.mjs";
+import { CREATION_SKILL_COUNT } from "./creation.mjs";
 import { CharacterData } from "./data/character.mjs";
 import { NpcData } from "./data/npc.mjs";
 import { SkillData } from "./data/skill.mjs";
@@ -12,7 +13,19 @@ import { ClashCombat, ClashCombatant } from "./documents/combat.mjs";
 import { ClashCharacterSheet, ClashNpcSheet } from "./apps/actor-sheet.mjs";
 import { ClashSkillSheet, ClashEquipmentSheet } from "./apps/item-sheet.mjs";
 import { ClashRoller } from "./apps/clash-roller.mjs";
+import { CalledClash } from "./apps/called-clash.mjs";
+import { SecretClash } from "./apps/secret-clash.mjs";
+import { MultiTargetDefense } from "./apps/multi-target-defense.mjs";
+import { InitiativeGroups } from "./apps/initiative-groups.mjs";
+import { EndOfSession } from "./apps/end-of-session.mjs";
+import { CharacterWizard } from "./apps/character-wizard.mjs";
+import { NpcWizard } from "./apps/npc-wizard.mjs";
+import { Training } from "./apps/training.mjs";
+import { ClashInitiative, registerCombatHooks } from "./combat.mjs";
 import { registerChatHooks } from "./chat.mjs";
+import { registerDiceSoNiceHooks } from "./dice-appearance.mjs";
+import { registerHotbarHooks } from "./hotbar.mjs";
+import { HighStakes, registerHighStakesHooks } from "./high-stakes.mjs";
 
 const SYS = "clash-system";
 
@@ -20,7 +33,34 @@ Hooks.once("init", () => {
   console.log(`CLASH System | Initializing v${game.system.version}`);
 
   // Expose an API for macros and modules.
-  game.clash = { CLASH, ClashRoller };
+  game.clash = {
+    CLASH,
+    ClashRoller,
+    CalledClash,
+    SecretClash,
+    MultiTargetDefense,
+    ClashInitiative,
+    InitiativeGroups,
+    EndOfSession,
+    CharacterWizard,
+    NpcWizard,
+    Training,
+    calledClash: () => CalledClash.open(),
+    secretClash: () => SecretClash.open(),
+    multiTargetDefense: () => MultiTargetDefense.open(),
+    initiativeGroups: (combat = game.combat) => InitiativeGroups.open(combat),
+    endOfSession: () => EndOfSession.open(),
+    characterWizard: actor => CharacterWizard.open(actor),
+    npcWizard: actor => NpcWizard.open(actor),
+    offerTraining: (actor, skill) => Training.offer(actor, skill),
+    highStakes: {
+      get active() {
+        return HighStakes.active;
+      },
+      set: on => HighStakes.set(on),
+      toggle: () => HighStakes.toggle()
+    }
+  };
   CONFIG.CLASH = CLASH;
 
   // Document classes.
@@ -69,6 +109,11 @@ Hooks.once("init", () => {
 
   registerHandlebarsHelpers();
   registerChatHooks();
+  registerCombatHooks();
+  registerDiceSoNiceHooks();
+  registerHotbarHooks();
+  registerHighStakesHooks();
+  registerCreationHooks();
 
   // Preload templates referenced as partials or rendered frequently.
   foundry.applications.handlebars.loadTemplates([
@@ -79,12 +124,75 @@ Hooks.once("init", () => {
     `systems/${SYS}/templates/chat/treatment-card.hbs`,
     `systems/${SYS}/templates/chat/group-card.hbs`,
     `systems/${SYS}/templates/chat/group-result-card.hbs`,
-    `systems/${SYS}/templates/dialog/roll-dialog.hbs`
+    `systems/${SYS}/templates/chat/called-clash-card.hbs`,
+    `systems/${SYS}/templates/chat/called-clash-result.hbs`,
+    `systems/${SYS}/templates/chat/secret-clash-card.hbs`,
+    `systems/${SYS}/templates/chat/multi-target-defense-card.hbs`,
+    `systems/${SYS}/templates/chat/multi-target-defense-result.hbs`,
+    `systems/${SYS}/templates/chat/initiative-card.hbs`,
+    `systems/${SYS}/templates/dialog/roll-dialog.hbs`,
+    `systems/${SYS}/templates/dialog/called-clash-dialog.hbs`,
+    `systems/${SYS}/templates/dialog/secret-clash-dialog.hbs`,
+    `systems/${SYS}/templates/dialog/multi-target-defense-dialog.hbs`,
+    `systems/${SYS}/templates/dialog/initiative-group-dialog.hbs`,
+    `systems/${SYS}/templates/dialog/opposition-dialog.hbs`
   ]);
 });
 
 Hooks.once("ready", () => {
   console.log("CLASH System | Ready");
+});
+
+// GM-only table tools, available from the Token controls at any time.
+Hooks.on("getSceneControlButtons", controls => {
+  const tools = controls.tokens?.tools;
+  if (!tools) return;
+  tools.secretClash = {
+    name: "secretClash",
+    title: "CLASH.Secret.Title",
+    icon: "fa-solid fa-user-secret",
+    order: Object.keys(tools).length,
+    button: true,
+    visible: game.user.isGM,
+    onChange: () => SecretClash.open()
+  };
+  tools.calledClash = {
+    name: "calledClash",
+    title: "CLASH.Called.Title",
+    icon: "fa-solid fa-bullhorn",
+    order: Object.keys(tools).length,
+    button: true,
+    visible: game.user.isGM,
+    onChange: () => CalledClash.open()
+  };
+  tools.multiTargetDefense = {
+    name: "multiTargetDefense",
+    title: "CLASH.MultiTarget.Title",
+    icon: "fa-solid fa-users-rays",
+    order: Object.keys(tools).length,
+    button: true,
+    visible: game.user.isGM,
+    onChange: () => MultiTargetDefense.open()
+  };
+  tools.highStakes = {
+    name: "highStakes",
+    title: "CLASH.HighStakes.Title",
+    icon: "fa-solid fa-skull",
+    order: Object.keys(tools).length,
+    toggle: true,
+    active: HighStakes.active,
+    visible: game.user.isGM,
+    onChange: (event, active) => HighStakes.set(active)
+  };
+  tools.endOfSession = {
+    name: "endOfSession",
+    title: "CLASH.EndOfSession.Title",
+    icon: "fa-solid fa-flag-checkered",
+    order: Object.keys(tools).length,
+    button: true,
+    visible: game.user.isGM,
+    onChange: () => EndOfSession.open()
+  };
 });
 
 function registerHandlebarsHelpers() {
@@ -93,5 +201,19 @@ function registerHandlebarsHelpers() {
   Handlebars.registerHelper("clashLoc", key => {
     if (!key) return "";
     return game.i18n.localize(key);
+  });
+}
+
+/**
+ * A character with its six starting skills counts as finished even if the
+ * player built it without the wizard; the GM can reopen the wizard later.
+ */
+function registerCreationHooks() {
+  Hooks.on("createItem", item => {
+    const actor = item.parent;
+    if (actor?.type !== "character" || item.type !== "skill") return;
+    if (actor.system.creationComplete) return;
+    if (actor.items.filter(entry => entry.type === "skill").length < CREATION_SKILL_COUNT) return;
+    actor.update({ "system.creationComplete": true });
   });
 }

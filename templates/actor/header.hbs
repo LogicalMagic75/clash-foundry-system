@@ -63,6 +63,30 @@
         <i class="fa-solid fa-bed"></i> {{clashLoc "CLASH.Rest.CoreRest"}}
       </button>
     </div>
+
+    {{#if isCharacter}}
+    <div class="clash-creation-row">
+      {{#if showCreationWizard}}
+      <button type="button" data-action="openCreationWizard" title="{{clashLoc 'CLASH.Creation.LaunchHint'}}">
+        <i class="fa-solid fa-hat-wizard"></i> {{clashLoc "CLASH.Creation.Launch"}}
+      </button>
+      {{/if}}
+      {{#if canReopenCreationWizard}}
+      <button type="button" data-action="reopenCreationWizard" title="{{clashLoc 'CLASH.Creation.ReopenHint'}}">
+        <i class="fa-solid fa-lock-open"></i> {{clashLoc "CLASH.Creation.Reopen"}}
+      </button>
+      {{/if}}
+    </div>
+    {{/if}}
+    {{#if isNPC}}
+    {{#if isGM}}
+    <div class="clash-creation-row">
+      <button type="button" data-action="openNpcWizard" title="{{clashLoc 'CLASH.NpcCreation.LaunchHint'}}">
+        <i class="fa-solid fa-user-shield"></i> {{clashLoc "CLASH.NpcCreation.Launch"}}
+      </button>
+    </div>
+    {{/if}}
+    {{/if}}
   </div>
 
   {{#if dead}}

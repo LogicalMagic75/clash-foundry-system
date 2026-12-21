@@ -12,7 +12,11 @@
     </div>
     <span class="clash-vs">{{clashLoc "CLASH.VS"}}</span>
     <div class="clash-vs-side {{#unless attackerWins}}winner{{/unless}}">
+      {{#if defenderImg}}
       <img src="{{defenderImg}}" alt=""/>
+      {{else}}
+      <i class="clash-vs-icon fa-solid fa-mountain" title="{{defenderName}}"></i>
+      {{/if}}
       <label>{{defenderName}}</label>
       <span class="clash-vs-skill">{{defenseSkillName}}</span>
       <span class="clash-total">{{defenseTotal}}</span>
@@ -53,9 +57,11 @@
   </div>
   {{/if}}
 
+  {{#if canMarkSuccess}}
   <div class="clash-card-buttons">
     <button type="button" data-clash-action="mark-success">
       <i class="fa-solid fa-circle-check"></i> {{clashLoc "CLASH.Chat.MarkSuccessWinner"}}
     </button>
   </div>
+  {{/if}}
 </div>

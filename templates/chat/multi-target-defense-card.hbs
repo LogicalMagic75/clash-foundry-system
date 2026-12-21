@@ -1,0 +1,48 @@
+<div class="clash-card clash-multi-card">
+  <header class="clash-card-header">
+    <i class="fa-solid fa-users-rays"></i>
+    <h3>{{#if label}}{{label}}{{else}}{{clashLoc "CLASH.MultiTarget.Title"}}{{/if}}</h3>
+    <span class="clash-secret-badge">{{clashLoc "CLASH.MultiTarget.Public"}}</span>
+  </header>
+
+  <div class="clash-multi-attack">
+    {{#if attackerImg}}<img src="{{attackerImg}}" alt=""/>{{/if}}
+    <span class="clash-multi-attack-name">{{attackerName}}</span>
+    {{#if held}}
+    <span class="clash-multi-formula"><i class="fa-solid fa-hand-fist"></i> {{attackerFormula}}</span>
+    {{else}}
+    <span class="clash-multi-total">{{attackerTotal}}</span>
+    {{/if}}
+  </div>
+
+  {{#if hasBurns}}{{> "systems/clash-system/templates/chat/burn-tags.hbs" burns=burns}}{{/if}}
+
+  <div class="clash-multi-rows">
+    {{#each rows}}
+    <div class="clash-multi-row {{#if ready}}ready{{/if}}">
+      <img class="clash-multi-row-img" src="{{img}}" alt=""/>
+      <div class="clash-multi-row-main">
+        <span class="clash-multi-row-name">{{name}}</span>
+        {{#if ready}}
+        <span class="clash-multi-row-detail">{{skillName}} &bull; {{formula}}</span>
+        {{else}}
+        <button type="button" class="clash-multi-button" data-clash-action="choose-multi-defense" data-actor-uuid="{{uuid}}">
+          <i class="fa-solid fa-shield-halved"></i> {{clashLoc "CLASH.Chat.RollDefense"}}
+        </button>
+        {{/if}}
+      </div>
+      {{#if ready}}<span class="clash-multi-row-state"><i class="fa-solid fa-lock"></i></span>{{/if}}
+    </div>
+    {{/each}}
+  </div>
+
+  <p class="clash-multi-summary">
+    {{clashLoc "CLASH.MultiTarget.Progress"}}: {{readyCount}} / {{totalCount}}
+  </p>
+
+  {{#if resolved}}
+  <p class="clash-outcome">{{clashLoc "CLASH.MultiTarget.CardResolved"}}</p>
+  {{else}}
+  <p class="clash-hint">{{#if allReady}}{{clashLoc "CLASH.MultiTarget.RollingNow"}}{{else}}{{clashLoc "CLASH.MultiTarget.CardHint"}}{{/if}}</p>
+  {{/if}}
+</div>

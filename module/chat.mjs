@@ -1,4 +1,8 @@
 import { ClashRoller } from "./apps/clash-roller.mjs";
+import { CalledClash } from "./apps/called-clash.mjs";
+import { MultiTargetDefense } from "./apps/multi-target-defense.mjs";
+import { Training } from "./apps/training.mjs";
+import { ATTRIBUTE_PATHS, pickPaths, SKILL_GATED_PATHS } from "./permissions.mjs";
 
 const SYS = "clash-system";
 
@@ -12,6 +16,12 @@ export function registerChatHooks() {
 
     html.classList.add("clash-message");
 
+    // Cards created during a High-Stakes Spotlight keep the Critical Stakes theme.
+    if (flags.highStakes) {
+      html.classList.add("clash-high-stakes");
+      addHighStakesBanner(html);
+    }
+
     // Remove GM-only controls for non-GMs.
     if (!game.user.isGM) {
       for (const el of html.querySelectorAll("[data-gm-only]")) el.remove();
@@ -20,6 +30,7 @@ export function registerChatHooks() {
     // Disable already-consumed buttons.
     if (flags.card === "attack" && (flags.resolved || findResult(message.id))) {
       disable(html, "roll-defense", "CLASH.Chat.Resolved");
+      disable(html, "resolve-opposition", "CLASH.Chat.Resolved");
     }
     if (flags.card === "group" && (flags.resolved || findResult(message.id))) {
       disable(html, "join-group", "CLASH.Chat.Resolved");
@@ -31,6 +42,58 @@ export function registerChatHooks() {
     }
     if (flags.successMarked) {
       disable(html, "mark-success", "CLASH.Chat.SuccessMarked");
+    }
+    if (flags.card === "training" && flags.completed) {
+      disable(html, "start-training", "CLASH.Training.Completed");
+    }
+    if (flags.card === "skill-request" && flags.resolved) {
+      for (const el of html.querySelectorAll('[data-clash-action="approve-skill"], [data-clash-action="deny-skill"]')) {
+        el.remove();
+      }
+      const card = html.querySelector(".clash-card");
+      if (card) {
+        const status = document.createElement("p");
+        status.className = "clash-request-status";
+        status.textContent = game.i18n.localize(flags.approved ? "CLASH.Permission.Approved" : "CLASH.Permission.Denied");
+        card.append(status);
+      }
+    }
+
+    // Multi-target defense: lock rows that already have a defense, and hide
+    // the button from viewers who cannot choose a pool for that actor.
+    if (flags.card === "multi-defense") {
+      for (const button of html.querySelectorAll('[data-clash-action="choose-multi-defense"]')) {
+        const uuid = button.dataset.actorUuid;
+        const row = flags.defenders?.find(defender => defender.uuid === uuid);
+        if (flags.resolved || row?.formula) {
+          button.disabled = true;
+          button.classList.add("consumed");
+          continue;
+        }
+        if (!canRollActor(uuid)) button.remove();
+      }
+    }
+
+    // Called CLASH: a locked-in or shone row needs no buttons; a Shine button
+    // disappears once another player has shone or this actor's Shine is spent.
+    if (flags.card === "called-clash") {
+      for (const button of html.querySelectorAll('[data-clash-action="respond-called-clash"]')) {
+        const uuid = button.dataset.actorUuid;
+        const row = flags.responders?.find(responder => responder.uuid === uuid);
+        if (flags.resolved || row?.formula || row?.shine) {
+          button.remove();
+          continue;
+        }
+        if (!canRollActor(uuid)) button.remove();
+      }
+      for (const button of html.querySelectorAll('[data-clash-action="shine-called-clash"]')) {
+        const uuid = button.dataset.actorUuid;
+        const row = flags.responders?.find(responder => responder.uuid === uuid);
+        if (flags.resolved || flags.shineBy || row?.formula || row?.shine
+          || actorShineUsed(uuid) || !canRollActor(uuid)) {
+          button.remove();
+        }
+      }
     }
 
     for (const button of html.querySelectorAll("[data-clash-action]")) {
@@ -44,7 +107,32 @@ export function registerChatHooks() {
   // Roll Defense button remains as a manual fallback (e.g. after cancelling).
   Hooks.on("createChatMessage", async (message, options, userId) => {
     const flags = message.flags?.[SYS];
-    if (flags?.card !== "attack" || flags.resolved) return;
+    if (!flags) return;
+
+    // Auto-open the defense picker for the character assigned to this user.
+    // The GM picks from the card instead, so a player's table does not get a
+    // swarm of dialogs.
+    if (flags.card === "multi-defense") {
+      if (game.user.isGM || flags.resolved) return;
+      const actor = game.user.character;
+      const isDefender = actor && flags.defenders?.some(defender =>
+        defender.uuid === actor.uuid && !defender.formula);
+      if (isDefender) await MultiTargetDefense.chooseDefense(message, actor.uuid);
+      return;
+    }
+
+    // Same for a called CLASH: the assigned character's owner gets the
+    // response dialog; the card buttons remain as a manual fallback.
+    if (flags.card === "called-clash") {
+      if (game.user.isGM || flags.resolved) return;
+      const actor = game.user.character;
+      const isResponder = actor && flags.responders?.some(responder =>
+        responder.uuid === actor.uuid && !responder.formula && !responder.shine);
+      if (isResponder) await CalledClash.respond(message, actor.uuid);
+      return;
+    }
+
+    if (flags.card !== "attack" || flags.resolved || !flags.targetUuid) return;
 
     const defender = await fromUuid(flags.targetUuid);
     if (!defender) return;
@@ -58,21 +146,77 @@ export function registerChatHooks() {
   });
 
   // Socket relay: players cannot update a chat message they don't own, so
-  // Group CLASH join requests are applied by the active GM's client.
+  // Group CLASH joins and locked-in defenses are applied by the active GM.
   game.socket.on(`system.${SYS}`, async data => {
-    if (data?.type !== "groupJoin") return;
     if (game.user !== game.users.activeGM) return;
+    if (!data?.messageId || !data?.actorUuid) return;
     const message = game.messages.get(data.messageId);
     if (!message) return;
     const user = game.users.get(data.userId);
     const actor = await fromUuid(data.actorUuid);
     if (!user || !actor?.testUserPermission(user, "OWNER")) return;
-    await ClashRoller.applyGroupJoin(message, data.actorUuid);
+
+    if (data.type === "groupJoin") {
+      await ClashRoller.applyGroupJoin(message, data.actorUuid);
+    } else if (data.type === "multiDefenseChoice") {
+      await MultiTargetDefense.applyChoice(message, data.actorUuid, {
+        formula: data.formula,
+        skillName: data.skillName,
+        attribute: data.attribute
+      });
+    } else if (data.type === "calledClashResponse") {
+      await CalledClash.applyResponse(message, data.actorUuid, {
+        formula: data.formula,
+        skillName: data.skillName,
+        attribute: data.attribute
+      });
+    } else if (data.type === "calledClashShine") {
+      await CalledClash.applyShine(message, data.actorUuid);
+    }
   });
 }
 
 function findResult(attackMessageId) {
   return game.messages.find(m => m.flags[SYS]?.resolves === attackMessageId);
+}
+
+/** Prepend the Critical Stakes banner to a spotlighted card. */
+function addHighStakesBanner(html) {
+  const card = html.querySelector(".clash-card");
+  if (!card || card.querySelector(".clash-high-stakes-banner")) return;
+
+  const banner = document.createElement("div");
+  banner.className = "clash-high-stakes-banner";
+  const icon = document.createElement("i");
+  icon.className = "fa-solid fa-skull";
+  const label = document.createElement("span");
+  label.textContent = game.i18n.localize("CLASH.HighStakes.Banner");
+  banner.append(icon, label);
+  card.prepend(banner);
+}
+
+/** Resolve an actor synchronously for chat-card button checks. */
+function findActor(actorUuid) {
+  const id = actorUuid?.split(".").pop();
+  let actor = id ? game.actors?.get(id) : null;
+  if (!actor) {
+    try {
+      actor = globalThis.fromUuidSync?.(actorUuid) ?? null;
+    } catch {
+      actor = null;
+    }
+  }
+  return actor;
+}
+
+/** Whether the current user may choose this actor's defense. */
+function canRollActor(actorUuid) {
+  return !!findActor(actorUuid)?.testUserPermission(game.user, "OWNER");
+}
+
+/** Whether this actor has already spent their Shine this session. */
+function actorShineUsed(actorUuid) {
+  return !!findActor(actorUuid)?.system?.shine?.used;
 }
 
 function disable(html, action, labelKey) {
@@ -97,11 +241,62 @@ async function onChatAction(event, message) {
     case "roll-defense":
       return ClashRoller.rollDefense(message);
 
+    case "resolve-opposition":
+      return ClashRoller.resolveOpposition(message);
+
+    case "choose-multi-defense":
+      return MultiTargetDefense.chooseDefense(message, event.currentTarget.dataset.actorUuid);
+
+    case "respond-called-clash":
+      return CalledClash.respond(message, event.currentTarget.dataset.actorUuid);
+
+    case "shine-called-clash":
+      return CalledClash.declareShine(message, event.currentTarget.dataset.actorUuid);
+
+    case "resolve-called-clash":
+      return CalledClash.resolveEarly(message);
+
     case "join-group":
       return ClashRoller.joinGroup(message);
 
     case "resolve-group":
       return ClashRoller.resolveGroup(message);
+
+    case "start-training":
+      return Training.open(message);
+
+    case "approve-skill": {
+      if (!game.user.isGM || flags.resolved) return;
+      const requester = game.users.get(flags.requesterId);
+      const actor = await fromUuid(flags.actorUuid);
+      if (!requester || !actor || !actor.testUserPermission(requester, "OWNER")) {
+        return ui.notifications.warn(game.i18n.localize("CLASH.Permission.RequesterInvalid"));
+      }
+      const data = flags.data ?? {};
+      if (flags.operation === "create") {
+        if (data.type !== "skill") return ui.notifications.warn(game.i18n.localize("CLASH.Warn.SkillMissing"));
+        await actor.createEmbeddedDocuments("Item", [data], { clashAuthorized: true });
+      } else if (flags.operation === "update") {
+        if (flags.itemId) {
+          const item = actor.items.get(flags.itemId);
+          if (item?.type !== "skill") return ui.notifications.warn(game.i18n.localize("CLASH.Warn.SkillMissing"));
+          await item.update(pickPaths(data, SKILL_GATED_PATHS), { clashAuthorized: true });
+        } else {
+          await actor.update(pickPaths(data, ATTRIBUTE_PATHS), { clashAuthorized: true });
+        }
+      } else if (flags.operation === "delete") {
+        const item = actor.items.get(flags.itemId);
+        if (item?.type === "skill") await item.delete({ clashAuthorized: true });
+      }
+      await message.update({ [`flags.${SYS}.resolved`]: true, [`flags.${SYS}.approved`]: true });
+      return;
+    }
+
+    case "deny-skill": {
+      if (!game.user.isGM || flags.resolved) return;
+      await message.update({ [`flags.${SYS}.resolved`]: true, [`flags.${SYS}.approved`]: false });
+      return;
+    }
 
     case "apply-injury": {
       if (!game.user.isGM) return;
@@ -133,8 +328,8 @@ async function onChatAction(event, message) {
       if (!skill.canUserModify(game.user, "update")) {
         return ui.notifications.warn(game.i18n.localize("CLASH.Warn.NotSkillOwner"));
       }
-      await skill.markSuccess(1);
-      ui.notifications.info(game.i18n.format("CLASH.Chat.SuccessMarkedFor", { skill: skill.name, count: skill.system.successes }));
+      await skill.markSuccess(true);
+      ui.notifications.info(game.i18n.format("CLASH.Chat.SuccessMarkedFor", { skill: skill.name }));
       if (message.canUserModify(game.user, "update")) {
         await message.update({ [`flags.${SYS}.successMarked`]: true });
       }

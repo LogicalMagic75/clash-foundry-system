@@ -1,0 +1,93 @@
+<section class="clash-end-of-session">
+  <p class="clash-hint">{{clashLoc "CLASH.EndOfSession.Hint"}}</p>
+
+  {{#if characters.length}}
+  {{#each characters as |character|}}
+  <fieldset class="clash-eos-character" data-actor-id="{{character.id}}">
+    <legend><img src="{{character.img}}" alt=""/><span>{{character.name}}</span></legend>
+
+    {{#if character.trainable.length}}
+    <div class="clash-eos-trainable">
+      <h4>{{clashLoc "CLASH.EndOfSession.TrainableTitle"}}</h4>
+      <ul>
+        {{#each character.trainable as |skill|}}
+        <li>
+          <span>{{skill.name}}</span>
+          <button type="button" data-action="offerTraining" data-item-id="{{skill.id}}">
+            <i class="fa-solid fa-graduation-cap"></i> {{clashLoc "CLASH.EndOfSession.OfferTraining"}}
+          </button>
+          <button type="button" data-action="clearTrainable" data-item-id="{{skill.id}}">
+            <i class="fa-solid fa-check"></i> {{clashLoc "CLASH.EndOfSession.MarkTrained"}}
+          </button>
+        </li>
+        {{/each}}
+      </ul>
+    </div>
+    {{/if}}
+
+    <table class="clash-advancement-table">
+      <thead>
+        <tr>
+          <th>{{clashLoc "CLASH.Skill.Skill"}}</th>
+          <th>{{clashLoc "CLASH.Roll.Pool"}}</th>
+          <th>{{clashLoc "CLASH.Advancement.Successes"}}</th>
+          <th>{{clashLoc "CLASH.Advancement.Breakthrough"}}</th>
+          <th>{{clashLoc "CLASH.EndOfSession.Keep"}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each character.skills as |skill|}}
+        <tr data-item-id="{{skill.id}}" class="{{#if skill.breakthrough}}has-breakthrough{{/if}}">
+          <td class="skill-name">{{skill.name}}</td>
+          <td class="skill-pool">{{skill.pool}}</td>
+          <td class="skill-successes">
+            <button type="button" class="clash-eos-success {{#if skill.success}}active{{/if}}"
+                    data-action="toggleSuccess" data-item-id="{{skill.id}}"
+                    title="{{clashLoc 'CLASH.Advancement.ToggleSuccess'}}">
+              <i class="fa-{{#if skill.success}}solid fa-circle-check{{else}}regular fa-circle{{/if}}"></i>
+            </button>
+          </td>
+          <td class="skill-breakthrough">
+            {{#if skill.breakthrough}}
+            <span class="clash-eos-badge"><i class="fa-solid fa-arrow-trend-up"></i> {{clashLoc "CLASH.EndOfSession.Achieved"}}</span>
+            {{else}}
+            {{#if skill.success}}
+            <span class="clash-eos-pending" title="{{clashLoc 'CLASH.EndOfSession.AwaitingHint'}}">
+              <i class="fa-solid fa-dice"></i> {{clashLoc "CLASH.EndOfSession.AwaitingRoll"}}
+            </span>
+            {{/if}}
+            {{/if}}
+          </td>
+          <td class="skill-keep">
+            {{#if skill.breakthrough}}
+            {{#if ../multiple}}
+            <button type="button" class="clash-eos-keep {{#if skill.kept}}active{{/if}}"
+                    data-action="keep" data-item-id="{{skill.id}}">
+              <i class="fa-{{#if skill.kept}}solid{{else}}regular{{/if}} fa-star"></i>
+              {{#if skill.kept}}{{clashLoc "CLASH.EndOfSession.Kept"}}{{else}}{{clashLoc "CLASH.EndOfSession.Keep"}}{{/if}}
+            </button>
+            {{else}}
+            <span class="clash-eos-badge"><i class="fa-solid fa-star"></i> {{clashLoc "CLASH.EndOfSession.Kept"}}</span>
+            {{/if}}
+            {{/if}}
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+
+    {{#if character.needsChoice}}
+    <p class="clash-eos-warning">{{clashLoc "CLASH.EndOfSession.NeedsChoice"}}</p>
+    {{/if}}
+  </fieldset>
+  {{/each}}
+
+  <footer class="clash-eos-footer">
+    <button type="button" data-action="finalize">
+      <i class="fa-solid fa-flag-checkered"></i> {{clashLoc "CLASH.EndOfSession.Finalize"}}
+    </button>
+  </footer>
+  {{else}}
+  <p class="clash-empty">{{clashLoc "CLASH.EndOfSession.NoCharacters"}}</p>
+  {{/if}}
+</section>

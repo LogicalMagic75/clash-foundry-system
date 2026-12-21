@@ -1,0 +1,14 @@
+<div class="clash-card clash-initiative-card">
+  <h3><i class="fa-solid fa-hourglass-half"></i> {{clashLoc "CLASH.Initiative.CardTitle"}} &mdash; {{localize "COMBAT.Round" round=round}}</h3>
+  <p class="clash-initiative-summary">{{clashLoc "CLASH.Initiative.CardComplete"}}</p>
+  <ol class="clash-initiative-order">
+    {{#each rows}}
+    <li class="{{#if first}}first{{/if}}{{#if group}} grouped{{/if}}">
+      <img src="{{img}}" alt=""/>
+      <span class="clash-initiative-name">{{name}}{{#if group}} <i class="fa-solid fa-layer-group" title="{{group}}"></i>{{/if}}</span>
+      {{#if formula}}<span class="clash-initiative-formula">{{formula}}</span>{{/if}}
+      <span class="clash-initiative-total">{{initiative}}</span>
+    </li>
+    {{/each}}
+  </ol>
+</div>

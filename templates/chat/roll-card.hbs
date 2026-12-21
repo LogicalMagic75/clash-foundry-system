@@ -8,6 +8,9 @@
       </span>
     </div>
   </header>
+  {{#if oppositionNote}}
+  <p class="clash-card-target">{{oppositionNote}}</p>
+  {{/if}}
   {{#if hasBurns}}{{> "systems/clash-system/templates/chat/burn-tags.hbs" burns=burns}}{{/if}}
   {{{rollHTML}}}
   {{#if untrained}}

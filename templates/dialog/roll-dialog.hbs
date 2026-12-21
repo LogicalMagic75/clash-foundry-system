@@ -6,9 +6,31 @@
   </div>
   {{/if}}
 
+{{#if selectTarget}}
+  <fieldset class="clash-opposition-fieldset" data-single-target>
+    <legend><i class="fa-solid fa-crosshairs"></i> {{clashLoc "CLASH.Roll.OppositionLegend"}}</legend>
+    <div class="form-group">
+      <label>{{clashLoc "CLASH.Roll.Opposition"}}</label>
+      <select name="opposition">
+        <option value="" data-hint="{{chooseHint}}" {{#unless hasOpposition}}selected{{/unless}}>{{clashLoc "CLASH.Roll.OppositionChoose"}}</option>
+        {{#each oppositionOptions}}
+        <option value="{{value}}" data-hint="{{hint}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+        {{/each}}
+      </select>
+    </div>
+    <p class="clash-hint" data-opposition-hint>{{initialOppositionHint}}</p>
+  </fieldset>
+
+  <fieldset class="clash-opposition-fieldset hidden" data-scale-targets>
+    <legend><i class="fa-solid fa-users-rays"></i> {{clashLoc "CLASH.Roll.ScaleTargetsLegend"}}</legend>
+    <div class="clash-scale-choices" data-scale-choice-list></div>
+    <p class="clash-hint clash-hint-invalid hidden" data-scale-empty>{{clashLoc "CLASH.Roll.ScaleTargetsNone"}}</p>
+  </fieldset>
+  {{/if}}
+
   {{#if isDefense}}
   <div class="form-group">
-    <label>{{clashLoc "CLASH.Roll.DefenseSkill"}}</label>
+    <label>{{clashLoc pickerLabel}}</label>
     <select name="skillId">
       <option value="">{{clashLoc "CLASH.Roll.UntrainedOption"}}</option>
       {{#each skillChoices}}
@@ -91,6 +113,7 @@
         <button type="button" class="clash-step" data-clash-step="1" title="{{clashLoc 'CLASH.Roll.Increment'}}" aria-label="{{clashLoc 'CLASH.Roll.Increment'}}">+</button>
       </div>
     </div>
+    <p class="clash-hint hidden" data-scale-hint>{{clashLoc "CLASH.Burn.ScaleTargetHint"}}</p>
     <div class="form-group slim">
       <label title="{{clashLoc 'CLASH.Burn.DurationHint'}}">{{clashLoc "CLASH.Burn.duration"}}</label>
       <div class="clash-stepper">

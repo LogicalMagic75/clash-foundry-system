@@ -1,0 +1,53 @@
+<div class="clash-roll-config" data-opposition-config>
+  <p class="clash-hint">{{clashLoc "CLASH.Opposition.Intro"}}</p>
+  <div class="form-group">
+    <label>{{clashLoc "CLASH.Opposition.Mode"}}</label>
+    <select name="mode">
+      {{#if hasActors}}
+      <option value="actor" {{#if actorSelected}}selected{{/if}}>{{clashLoc "CLASH.Opposition.ModeActor"}}</option>
+      {{/if}}
+      <option value="task" {{#if taskSelected}}selected{{/if}}>{{clashLoc "CLASH.Opposition.ModeTask"}}</option>
+      {{#if allowUnopposed}}
+      <option value="unopposed">{{clashLoc "CLASH.Opposition.ModeUnopposed"}}</option>
+      {{/if}}
+    </select>
+  </div>
+
+  {{#if hasActors}}
+  <div data-mode-panel="actor">
+    <div class="form-group">
+      <label>{{clashLoc "CLASH.Opposition.Defender"}}</label>
+      <select name="actorUuid">
+        {{#each actors}}
+        <option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{name}} ({{typeLabel}})</option>
+        {{/each}}
+      </select>
+    </div>
+    <p class="clash-hint">{{clashLoc "CLASH.Opposition.DefenderHint"}}</p>
+  </div>
+  {{/if}}
+
+  <div data-mode-panel="task">
+    <p class="clash-hint">{{clashLoc "CLASH.Group.TaskHint"}}</p>
+    <div class="form-group">
+      <label>{{clashLoc "CLASH.Group.TaskDice"}}</label>
+      <input type="number" name="count" value="3" min="1" max="12" step="1"/>
+    </div>
+    <div class="form-group">
+      <label>{{clashLoc "CLASH.Group.TaskDie"}}</label>
+      <select name="die">
+        {{#each dieSteps}}
+        <option value="{{value}}" {{#if selected}}selected{{/if}}>{{value}}</option>
+        {{/each}}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>{{clashLoc "CLASH.Roll.Situational"}}</label>
+      <input type="number" name="modifier" value="0" step="1"/>
+    </div>
+  </div>
+
+  {{#if allowUnopposed}}
+  <p class="clash-hint" data-mode-panel="unopposed">{{clashLoc "CLASH.Opposition.UnopposedHint"}}</p>
+  {{/if}}
+</div>

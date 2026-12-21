@@ -76,12 +76,17 @@ Formula construction lives in `ClashRoller.#buildRoll` (`module/apps/clash-rolle
 
 ### 2.2 Opposed CLASHes
 
-1. Attacker configures a pool and confirms. **Burns are spent immediately.** Dice are **not** rolled yet.
-2. A pending **attack card** posts with the locked formula.
-3. The designated defender’s client opens the defense dialog automatically (manual **Roll Defense** remains as fallback).
-4. Defender confirms. **Both pools evaluate in the same function**, ties reroll (guard of 20), then a **result card** posts.
-5. If the attacker used an Attack-type skill (or no skill — treated as an attack) **and** won, damage = `attackTotal − defenseTotal`. Severity = `ceil(damage / 4)`, capped at 6.
-6. GM clicks **Apply Injury** on the result card.
+Every CLASH is opposed, so the roll dialog requires the player to name the opposition before the pool can be submitted:
+
+1. Attacker configures a pool and chooses an **opposition**: a targeted token (preselected when one is targeted), **GM decides**, or **Environmental / task pool**. Targeting yourself is possible but is labelled as an unopposed roll.
+2. Attacker confirms. **Burns are spent immediately.** Dice are **not** rolled yet. An empty opposition choice blocks the Roll button and is re-checked before any Burn is spent.
+3. A pending **attack card** posts with the locked formula. A targeted card addresses the defender; a GM decides / Environmental card stays open for the GM.
+4. For a targeted card, the designated defender's client opens the defense dialog automatically (manual **Roll Defense** remains as fallback).
+5. Defender confirms. **Both pools evaluate in the same function**, ties reroll (guard of 20), then a **result card** posts.
+6. If the attacker used an Attack-type skill (or no skill - treated as an attack) **and** won, damage = `attackTotal - defenseTotal`. Severity = `ceil(damage / 4)`, capped at 6.
+7. GM clicks **Apply Injury** on the result card.
+
+For an **open** card (GM decides / Environmental) the GM resolves from the card instead: Environmental goes straight to the task-pool dialog, while GM decides offers a defending actor, an opposing task pool, or (explicitly) letting the roll stand unopposed. A defender chosen this way configures their defense pool before both sides roll; a task pool or unopposed roll is resolved by the GM alone.
 
 Ties never stand. Lethal (severity 6) has **no Injury Die**.
 
@@ -91,7 +96,7 @@ The Lead checks **Lead a Group CLASH** in the roll dialog.
 
 - Lead pool is locked (Burns paid) and held.
 - Allies **Join as Support**: each contributes `1` die of **their own rating in the Lead’s attribute**.
-- GM **Resolve**: either the targeted actor’s defense dialog, or a GM-defined task pool.
+- GM **Resolve**: either the targeted actor's defense dialog, or - when the card is untargeted or self-targeted - a GM-chosen opposition (defending actor or task pool).
 - Support cutoff = `ceil(opposingDieSize / 2)`. Dice that meet it add their face value to the Lead total.
 - If more than half of supports fail the cutoff, the result flags a **complication** (narrative; not automated further).
 - Damage applies only if the Lead skill is type `attack` **and** there is a targeted actor.
@@ -115,18 +120,77 @@ Target an injured token and roll a skill with `type === "stabilization"` while t
 Burn cost = Potency + Scale + Duration + (Reach ? 1 : 0).
 
 - **Potency** is the only Burn that changes dice.
-- **Scale, Reach, Duration** are recorded on chat cards for the table; they do not auto-target, change range, or persist rounds.
+- **Scale** on a targeted attack with two or more defenders starts the public multi-target table (§2.10): the pool rolls once and every defender answers that total, capped at 4 targets per charge.
+- **Reach and Duration** are recorded on chat cards for the table; they do not change range or persist rounds.
 - **Gambit:** skip spending charges; trade-off text is stored on the card.
 - **Restoration:** 2 charges per injury level healed, from the Status tab. Remaining injury (if any) is marked stabilized. The code does **not** require a Power skill.
 - **Shine:** sets `system.shine.used` and posts a chat declaration. It does **not** auto-resolve a CLASH.
 
 ### 2.7 Advancement
 
-Winning a meaningful CLASH can **Mark Success** on the skill used. **Breakthrough** rolls that skill’s pool against an identical GM pool. Win resets `successes` to 0; the three training options (raise attribute, raise level, learn a skill) are **manual**.
+Winning a meaningful CLASH can **Mark Success** on the skill used; a skill tracks one binary success per session. **Breakthrough** rolls that skill’s pool against an identical GM pool and spends the success mark; a win records the Breakthrough. The GM’s **End of Session** harness keeps at most one Breakthrough per character, marks it trainable, and clears every remaining success and Breakthrough mark. The GM then offers **Training**, where the player chooses one of the three printed advancements (raise attribute, raise level, learn a skill). Outside training and character creation, skill and attribute changes are sent to the GM for approval.
 
 ### 2.8 Equipment
 
 Three equipped items max. Using an item decrements uses (if not passive) and posts a flavor card. Item **effect types are not mechanically applied** — Bonus, Protection, etc. are GM-interpreted from the description.
+
+### 2.9 Secret CLASH
+
+The Core Rules allow the GM to **roll both sides in secret** (Ch. 3, p. 11). `SecretClash` (`module/apps/secret-clash.mjs`) is a GM-only table tool for that moment:
+
+- The GM picks the **Attribute** every tested character rolls, and defines the **opposition pool** (dice count, die size, flat modifier) plus an optional challenge label.
+- The dialog lists the world's `character` actors with checkboxes; actors with a non-GM owner are pre-checked, and unowned characters are labelled.
+- Each checked character rolls their chosen Attribute **untrained** (`1` die of that size), minus their **injury penalty**. The opposition rolls once.
+- A character whose total **ties** the opposition rerolls their own pool (guard of 20). The opposition total stays fixed so every row compares against one result.
+- Rows are sorted by total (descending, name breaks ties) and show rank, pool, total, margin and Pass/Fail. The card is whispered to GMs (`messageMode: "gm"`).
+
+**This is a tool application, not a printed procedure.** The PDF states only that the GM may roll both sides secretly; it defines no attribute-vs-pool checklist, no per-character pass/fail table and no tie behaviour for this use. The book's general tie rule (reroll) is followed for consistency. Recorded as an extrapolation in `docs/clash-rules-reference.md` §5.
+
+### 2.10 Multi-Target Defense
+
+The **Scale** Burn is the printed multi-target procedure: “roll your pool once; each enemy rolls their Defense separately against your total” (Ch. 3, p. 11). `MultiTargetDefense` (`module/apps/multi-target-defense.mjs`) automates it on **one public card**:
+
+- A player using Scale in the normal roll dialog sees the single-target opposition swap out for a checklist of targeted enemies. The Burn charges are paid, and the attacker pool is **held**, not rolled. The GM can also open the same card from Token controls (`game.clash.multiTargetDefense()`) and either hold a pool or enter an already-rolled total.
+- Defenders lock in their pools: each owner picks a **Defense-type skill** or an untrained Attribute from their row (the dialog auto-opens for their assigned character), and the chosen pool is stored on the card. No dice fall yet.
+- When the last defense is locked in, the GM's client evaluates the attacker pool and every defense **together in one result message** (so Dice So Nice animates them at once), rerolls only a defender that ties the attacker total (guard of 20), computes damage and severity, and **applies every hit automatically**.
+- Damage is `attacker total − defender total`; severity uses the normal bands. There is no separate Resolve button and no Apply Injury button.
+
+The roll-once / separate-defense resolution is printed. The checklist, locked-in pools and combined result are UI around it; the “defense-type skill only” restriction is the user-chosen interpretation of what counts as a Defense. The GM-run tool does **not** count Burn charges or enforce Scale's 4-targets-per-charge cap — the GM must check a legal set. The player Scale flow does enforce the cap, but no flow verifies that the charges were actually available beyond the normal Burn spend.
+
+### 2.11 Called CLASH
+
+The GM can **call** a CLASH from the Token controls: `CalledClash` (`module/apps/called-clash.mjs`) posts a public challenge card that one or more players answer.
+
+- The GM setup dialog takes a challenge label, an opposition name, and the opposition pool (dice count, die size, flat modifier) or a fixed total already rolled at the table.
+- The roster lists the world's `character` actors; player-owned characters are pre-checked. The GM can respond on an unowned character's behalf.
+- Each responder's owner clicks **Respond** and configures a normal skill pool (any rollable skill, or an untrained Attribute) through `ClashRoller.prompt`, so Upper Hand, situational modifiers, injury, Burns and Gambit all apply. The pool is locked in, not rolled.
+- A responder may instead **Declare Shine** (Core Rules §2.9): it is automatic success, spends the actor's once-per-session Shine, and is limited to one player Shine per CLASH. The declaration is only offered after the GM's call and before any dice, and is blocked once another player has shone.
+- When every row is ready, the GM's client evaluates the opposition **once** and every response pool together in one message. A responder who ties the opposition rerolls their own pool (guard of 20); the opposition total stays fixed so every row compares against the same result.
+- The result card lists each responder's pool, total, margin and pass/fail, with a summary. No injury is applied automatically: a called CLASH may be an attack, a social contest or a hazard, so the GM narrates the consequence.
+- The GM may **Resolve Now** with only the responses locked in so far, so an absent player cannot deadlock the card.
+
+The opposition-rolls-once comparison is a table procedure around the printed pairwise CLASH (§2.1), not a printed rule; it matches `SecretClash`. The card, checklist and locked-in pools are UI. One Shine per CLASH follows the printed wording for players; the GM's own Shine is still untracked (A5).
+
+### 2.12 Character Creation Wizard
+
+`CharacterWizard` (`module/apps/character-wizard.mjs`) is the optional guided creation flow from Ch.2. It opens from the character sheet header while the character is unfinished (finished means `system.creationComplete` is true **and** at least six skills exist); a GM can reopen it on a finished character. The rules logic lives in `module/creation.mjs` and is unit-tested:
+
+- **Concept:** character name and the template sentence.
+- **Attributes:** all d4, 6 points, one die step per point, starting cap d8.
+- **Path:** mundane or Empowered. Empowered sets the gateway's name, Attribute and description; the Skills page then treats the gateway as skill one and offers only mundane or Power choices for the other five. Mundane offers mundane skills only.
+- **Skills:** exactly six Level-2 skills, each in an Attribute slot with a short description of what it covers. An Empower skill grants a Power Attack (Adjacent) and a Power Attack (Distant) beyond the six (the Appendix D reading recorded as A3); the player can name and describe each granted attack, and they must also fit slots.
+- **Review:** every validation error is shown before anything is written.
+
+Finishing sets `system.creationComplete = true` and writes the attributes, concept and skill items. The wizard holds the actor's `creationMode` flag during the writes, so the GM-approval gate in `module/permissions.mjs` does not intercept a legitimate creation. A `createItem` hook also flags a character finished once it has six skills, even if the player never opened the wizard; the GM can reopen the wizard from the sheet header afterwards.
+
+`NpcWizard` (`module/apps/npc-wizard.mjs`, rules in `module/npc-creation.mjs`) is the GM-only counterpart for NPCs, launched from the NPC sheet header. It follows Ch.7's Build Point procedure:
+
+- **Power Level:** sets the NPC's fixed Will die and the Build Point budget.
+- **Attributes:** all d4 except Will (fixed by Power Level, free); each Build Point raises one Attribute a die step.
+- **Skills:** shared budget; a new skill at Level 2 costs 1 point and each Level above costs 1 more. No Skill Slot limit is enforced because the book sets none for NPCs (A19).
+- **Review:** overspending, an invalid Will die, and incomplete skill rows are reported before writing.
+
+Finishing replaces the NPC's Attribute dice and Skill list with the reviewed result (after a confirmation when they already exist), so removing a row in the wizard also removes that skill from the actor.
 
 ---
 
@@ -158,8 +222,8 @@ clash-system/
 │   ├── chat.mjs             Chat button wiring + auto-defense + socket
 │   ├── data/                TypeDataModels (schema + derived fields)
 │   ├── documents/           Actor / Item / Combat(ant) document classes
-│   └── apps/                ApplicationV2 sheets + ClashRoller
-├── templates/               Handlebars: actor, item, chat, dialog
+│   └── apps/                ApplicationV2 sheets, dialogs and GM table tools
+├── templates/               Handlebars: actor, item, chat, dialog, apps
 ├── styles/clash.css         All UI chrome
 ├── lang/en.json             All player-facing strings
 ├── packs-src/               Authoring JSON for compendia (edit these)
@@ -292,7 +356,7 @@ system.notes       (HTML)
 
 **Migration:** `ClashActorBase.migrateData` converts legacy `injuries[]` into a single `injury` by summing levels and setting `stabilized` only if every old row was stabilized (or level is 0).
 
-**Character only:** `system.shine.used` (boolean).
+**Character only:** `system.shine.used` (boolean) and `system.creationComplete` (boolean; the Creation Wizard has been finished).
 
 **NPC only:** `system.powerLevel` (`feeble`…`pinnacle`). Derived `buildPoints` and `willDie` are **display/budget helpers**. The sheet does **not** auto-set the Will attribute die from power level.
 
@@ -304,11 +368,15 @@ system.attribute    one of CLASH.attributes keys
 system.type         attack | defense | initiative | stabilization | other
 system.range        adjacent | distant
 system.source       mundane | power | empower
-system.successes    integer ≥ 0
-system.description  HTML
+system.success       boolean (succeeded this session)
+system.breakthrough  boolean (Breakthrough achieved this session)
+system.trainable     boolean (kept Breakthrough, awaiting training)
+system.description   HTML
 ```
 
 **Derived:** `isRollable` (`source !== "empower"`), `die` (from parent actor), `pool` (e.g. `"3d8"`). Empower skills are passive gateways; the sheet refuses to roll them.
+
+**Migration:** `SkillData.migrateData` converts the legacy numeric `successes` counter into `success` (any positive count becomes `true`) and drops the old field.
 
 ### 7.4 Equipment schema
 
@@ -357,10 +425,11 @@ These wrap Foundry documents with game methods. Sheets and chat should call thes
 
 | Method | Behavior |
 |--------|----------|
-| `_preCreate` | Default icons; **soft** slot warning if the parent actor is over slots |
+| `_preCreate` | Default icons; **soft** slot warning if the parent actor is over slots; GM approval for skill creation |
+| `_preUpdate` / `_preDelete` | GM approval for gated skill changes (see §9.7) |
 | `toggleEquipped` | Enforces `CLASH.maxEquipped` |
 | `use` | Decrement uses (non-passive), post item card |
-| `markSuccess(delta)` | Skills only; `successes` never goes below 0 |
+| `markSuccess(marked)` | Skills only; sets the binary session-success mark |
 
 Slot overflow is a warning, not a hard block — a character can exceed slots.
 
@@ -380,8 +449,9 @@ See [§12](#12-combat-and-initiative).
 | Caller | Method |
 |--------|--------|
 | Sheet skill / untrained click | `ClashRoller.performAction(actor, { skill, attribute })` |
-| Chat “Roll Defense” / auto-defense | `ClashRoller.rollDefense(message)` |
-| Chat “Join as Support” | `ClashRoller.joinGroup(message)` |
+| Chat "Roll Defense" / auto-defense | `ClashRoller.rollDefense(message)` |
+| Chat "Set Opposition" / "Set Task Pool" | `ClashRoller.resolveOpposition(message)` |
+| Chat "Join as Support" | `ClashRoller.joinGroup(message)` |
 | Chat “Resolve Group CLASH” | `ClashRoller.resolveGroup(message)` |
 | Sheet Breakthrough | `ClashRoller.breakthrough(actor, skill)` |
 | GM socket applying a join | `ClashRoller.applyGroupJoin(message, actorUuid)` |
@@ -397,16 +467,19 @@ Options:
 - `skill` — item or `null` (untrained)
 - `attribute` — override / untrained
 - `isDefense` — skill picker (defense skills sorted first) + untrained attribute
-- `allowGroup` — show “Lead a Group CLASH” (only `performAction` sets this)
+- `defenseOnly` - with `isDefense`, list only `defense`-type skills
+- `allowGroup` - show "Lead a Group CLASH" (only `performAction` sets this)
+- `selectTarget` - show the required **Opposition** selector (only `performAction` sets this). Options are every targeted token (`target:<actor.uuid>`), **GM decides** (`gm`) and **Environmental / task pool** (`environmental`); the first targeted token is preselected.
 
-Live preview (`#activateDialogListeners`) updates pool string and Burn cost on `input`/`change`. Gambit row appears when cost > 0; trade-off row when Gambit is checked. Cost over available charges adds CSS class `over-budget` unless Gambit is on.
+Live preview (`#activateDialogListeners`) updates pool string, Burn cost and the opposition hint on `input`/`change`. Gambit row appears when cost > 0; trade-off row when Gambit is checked. Cost over available charges adds CSS class `over-budget` unless Gambit is on. With `selectTarget`, a capture-phase click guard on the Roll button keeps the dialog open while the opposition is empty.
 
 `#buildRoll` then:
 
-1. Resolves skill/attribute from form (defense can switch skill).
-2. Computes Burn cost; `spendBurn` unless Gambit.
-3. Builds formula: `{diceCount}{die} ± flat`.
-4. Returns a **package** with an **unevaluated** `Roll`. Opposed and group flows hold that formula until everyone is ready.
+1. Resolves the opposition choice (returns `null` before spending anything if it is missing).
+2. Resolves skill/attribute from form (defense can switch skill).
+3. Computes Burn cost; `spendBurn` unless Gambit.
+4. Builds formula: `{diceCount}{die} ± flat`.
+5. Returns a **package** with an **unevaluated** `Roll`. Opposed and group flows hold that formula until everyone is ready.
 
 Package shape:
 
@@ -415,7 +488,9 @@ Package shape:
   actor, skill, attribute, formula, roll,
   burns: { potency, scale, reach, duration, gambit, tradeoff },
   burnCost, upperHand, situational, penalty,
-  untrained, groupLead
+  untrained, groupLead,
+  opposition // { kind: "target", actor, token, tokenName, isSelf }
+              // | { kind: "gm" } | { kind: "environmental" } | null
 }
 ```
 
@@ -423,18 +498,20 @@ Package shape:
 
 ```mermaid
 flowchart TD
-  A[prompt dialog] --> B{cancelled?}
+  A[prompt dialog - required opposition] --> B{cancelled or no opposition?}
   B -->|yes| Z[return]
   B -->|no| C{groupLead?}
-  C -->|yes| G[create Group card]
+  C -->|yes| G[create Group card - target or open opposition]
   C -->|no| D{target + stabilization + needsStabilization?}
   D -->|yes| T[resolve Treatment now]
   D -->|no| E{target exists and is not self?}
   E -->|yes| AT[create Attack card - dice held]
-  E -->|no| R[evaluate roll + plain roll card]
+  E -->|no| F{target is self?}
+  F -->|yes| R[evaluate roll + plain roll card - labelled unopposed]
+  F -->|no| O[create open Attack card - dice held for the GM]
 ```
 
-Target = `game.user.targets.first()?.actor`. Players must **target a token** (`T` by default) before rolling for opposed / treatment / targeted group.
+Opposition comes from the dialog, not from `game.user.targets` directly: targeted tokens are offered as options (the first is preselected), and the player can instead choose **GM decides** or **Environmental / task pool**. A token must be targeted before it can appear, and there is no silent unopposed fallback - the only unopposed paths are an explicit self-target or a GM allowing the roll.
 
 ### 9.4 Opposed resolution (`#resolveClash`)
 
@@ -446,11 +523,15 @@ Target = `game.user.targets.first()?.actor`. Players must **target a token** (`T
 6. Post result card with `flags.resolves = attackMessage.id`.
 7. If this user can update the attack message, set `resolved: true`.
 
-**Permission note:** the result message is created by the **defender’s** client (speaker = defender). The attacker’s pending card is updated only if that user owns it; otherwise the card stays visually pending until `renderChatMessageHTML` sees a result via `findResult` and disables the button.
+`#resolveClash` accepts an optional `{ defender }` for a defender the GM picked on an open card; the display name then comes from that actor instead of the card.
+
+**Open opposition:** `resolveOpposition(message)` (GM only) handles the card's **Set Opposition / Set Task Pool** button. Environmental cards call `#promptTaskPool`. GM-decides cards call `#promptOppositionChoice` (`templates/dialog/opposition-dialog.hbs`) to pick a defending actor, an opposing task pool, or to let the roll stand unopposed. `#resolveTaskClash` runs the same simultaneous/reroll loop against a task formula (no damage; only the attacker can mark success), and `#resolveUnopposed` posts the held roll with a "GM allowed an unopposed roll" note. Both mark the original card resolved.
+
+**Permission note:** the result message is created by the **defender's** client (speaker = defender). The attacker's pending card is updated only if that user owns it; otherwise the card stays visually pending until `renderChatMessageHTML` sees a result via `findResult` and disables the button.
 
 ### 9.5 Group resolution (`resolveGroup`)
 
-GM-only. Opposition is either a full defense `prompt` on the target, or `#promptTaskPool` (dice count, die, situational). Then a `do/while` rerolls the **entire** clash on ties (lead + every support + opposition).
+GM-only. Opposition is a full defense `prompt` on the target, or - for an untargeted/self-targeted card - the GM's choice from `#promptOppositionChoice` (defending actor or task pool; unopposed is not offered) or `#promptTaskPool` for Environmental cards. Then a `do/while` rerolls the **entire** clash on ties (lead + every support + opposition).
 
 Support actor is `game.user.character ?? controlled token`. Lead cannot join. Duplicate UUIDs rejected.
 
@@ -458,9 +539,111 @@ Support actor is `game.user.character ?? controlled token`. Lead cannot join. Du
 
 Evaluates healer pool vs `1{injuryDie}` for the target's injury level. On success, stabilizes immediately if the healer can modify the target; otherwise the treatment card shows **Apply Stabilization** (GM).
 
-### 9.7 Breakthrough
+### 9.7 Breakthrough and End of Session
 
-Requires `successes ≥ 1`. Identical pools; ties reroll. Success **only** clears marks — it does not raise attributes or levels.
+Requires a marked success (`system.success`). Identical pools; ties reroll. The attempt clears the success mark whether it wins or loses; a win sets `system.breakthrough` on the skill. It does not raise attributes or levels.
+
+**File:** `module/apps/end-of-session.mjs`; pure planning helpers in `module/advancement.mjs`.
+
+| Caller | Method |
+|--------|--------|
+| Token controls → End of Session (GM only) | `EndOfSession.open()` |
+| Macro / console | `game.clash.endOfSession()` or `game.clash.EndOfSession.open()` |
+| Sheet Breakthrough button | `ClashRoller.breakthrough(actor, skill)` |
+
+The harness lists every `character` actor and their skills as a session overview. Players attempt Breakthroughs themselves from their character sheet's Advancement tab (the sheet button, which rolls the player's pool against the matching GM pool). The GM can toggle a success, see which skills are awaiting a roll or have achieved a Breakthrough, and keep one achieved Breakthrough per character. The window refreshes when a skill's `success`, `breakthrough`, or `trainable` flag changes. **Apply & Reset Session** validates that no character with several Breakthroughs is left without a choice, sets `trainable` on the kept skill, and clears `success` / `breakthrough` on every skill. Existing `trainable` marks survive until the GM presses **Mark trained** (or unchecks the field on the item sheet).
+
+**Training (`module/apps/training.mjs`):** the trainable list's **Offer training** button whispers a `training` card to the skill's owners and the GMs. The owner clicks **Begin Training** and chooses exactly one legal option in `templates/dialog/training-dialog.hbs`:
+
+- **Attribute:** one die step up (hidden at `d20`), which can add Skill Slots;
+- **Level:** +1 level to the Breakthrough skill (hidden at 6);
+- **New Skill:** a level-2 skill of the same Attribute with a chosen name, type, range and source (hidden when the slots are full).
+
+Applying the choice updates the documents with `{ clashAuthorized: true }`, clears `trainable`, and posts a public summary. The GM controls *when* training is offered; the player makes the choice.
+
+**Permission requests (`module/permissions.mjs`):** a non-GM's change to a skill's `name`, `level`, `attribute`, `type`, `range`, `source` or `trainable` (on create, update, or delete), or to an attribute die, is cancelled in `_preCreate` / `_preUpdate` / `_preDelete` and whispered to the GM as a `skill-request` card. The GM **Approves** (the sanitized change is re-applied with `{ clashAuthorized: true }`) or **Denies** it. Advancement marks (`success`, `breakthrough`) and descriptive fields (description, image) are not gated. A character in **creation mode** (`actor.getFlag("clash-system", "creationMode")`, toggled by the GM on the Advancement tab) is exempt, as is any change carrying `{ clashAuthorized: true }`. Because drag/drop, inline sheet edits and the item sheet all pass through the document lifecycles, they are all covered.
+
+### 9.8 Secret CLASH (`SecretClash`)
+
+**File:** `module/apps/secret-clash.mjs` — separate from `ClashRoller` because it is a GM table tool, not a player roll flow.
+
+| Caller | Method |
+|--------|--------|
+| Token controls → Secret CLASH (GM only) | `SecretClash.open()` |
+| Macro / console | `game.clash.secretClash()` or `game.clash.SecretClash.open()` |
+| Direct API | `SecretClash.run({ actorUuids, attribute, count, die, modifier, label })` |
+
+`open()` builds the roster from `game.actors` (type `character`), renders `templates/dialog/secret-clash-dialog.hbs` in `DialogV2.wait`, and live-previews each character's pool as the attribute changes. Checked values arrive as a repeated `actors` field and are normalised to an array.
+
+`run()` evaluates one opposition `Roll`, then one roll per actor; a tie rerolls **only that actor** while the opposition total stays fixed. `buildSecretClashRows()` (exported, unit-tested) computes margin, `passed` (`total > opposition`), sorting and rank. The card is created with `rolls: [...]` and `messageMode: "gm"`.
+
+### 9.9 Multi-Target Defense (`MultiTargetDefense`)
+
+**File:** `module/apps/multi-target-defense.mjs` — separate from `ClashRoller` because it is a public, multi-client table flow rather than a single opposed pair.
+
+| Caller | Method |
+|--------|--------|
+| Token controls → Multi-Target Defense (GM only) | `MultiTargetDefense.open()` |
+| Macro / console | `game.clash.multiTargetDefense()` or `game.clash.MultiTargetDefense.open()` |
+| Direct API | `MultiTargetDefense.start({ actorUuids, label, attackerName, total, count, die, modifier })` |
+| Player Scale attack | `ClashRoller#startScaleAttack()` passes `attacker`, the held `attackerFormula` and the paid `burns` |
+
+`open()` builds the defender roster from `game.actors` (`character` and `npc`), renders `templates/dialog/multi-target-defense-dialog.hbs` in `DialogV2.wait`, and live-previews the attacker pool. A blank fixed total holds the pool; a supplied total is reused as-is.
+
+`start()` posts a public `multi-defense` card with the held `attackerFormula` (or a known `attackerTotal`) and one `defenders[]` row per checked actor. It is GM-only unless it receives an `attacker` actor owned by the current user.
+
+`chooseDefense()` prompts the row's owner through `ClashRoller.prompt({ isDefense: true, defenseOnly: true })` and stores the chosen `formula`, `skillName` and `attribute` on the row. The GM updates the card directly; a player's choice is relayed over the system socket (`multiDefenseChoice`) because they cannot update someone else's message. `applyChoice()` serialises those updates per card.
+
+When every row has a formula, the GM's `applyChoice()` calls `#resolveAll()`: it evaluates the attacker pool and every defense in one batch, rerolls a defender that ties the attacker total, builds the result rows with `buildDefenseRows()`, and applies each hit's severity with `target.addInjury()`. One result message carries all the rolls for a simultaneous Dice So Nice animation. `buildDefenseRows()`, `defenseOutcome()`, `scaleTargetCap()`, `selectScaleTargets()` and `isPoolFormula()` are exported and unit-tested.
+
+### 9.10 Called CLASH (`CalledClash`)
+
+**File:** `module/apps/called-clash.mjs` — separate from `ClashRoller` because it is a GM-called, multi-client challenge rather than a single opposed pair.
+
+| Caller | Method |
+|--------|--------|
+| Token controls → Call a CLASH (GM only) | `CalledClash.open()` |
+| Macro / console | `game.clash.calledClash()` or `game.clash.CalledClash.open()` |
+| Direct API | `CalledClash.start({ actorUuids, label, oppositionName, total, count, die, modifier })` |
+
+`open()` builds the responder roster from `game.actors` (type `character`), renders `templates/dialog/called-clash-dialog.hbs` in `DialogV2.wait`, and live-previews the opposition pool. A blank fixed total holds the pool; a supplied total is reused as-is.
+
+`start()` posts a public `called-clash` card with the held `oppositionFormula` (or a known `oppositionTotal`) and one `responders[]` row per checked actor.
+
+`respond()` prompts the row's owner through `ClashRoller.prompt({ isDefense: true, pickerLabel: "CLASH.Called.SkillPicker" })`, which lists every rollable skill plus untrained Attributes, and stores the chosen `formula`, `skillName` and `attribute`. `declareShine()` confirms the declaration, then spends the actor's Shine through `ClashActor#useShine()`. The GM updates the card directly; a player's response or Shine is relayed over the system socket (`calledClashResponse`, `calledClashShine`) because they cannot update someone else's message. `applyResponse()` and `applyShine()` serialise those updates per card.
+
+When every row has a formula or a Shine, `#resolveAll()` evaluates the opposition once and every response pool in one batch, rerolls a responder that ties the opposition, and builds the result rows with `buildCalledClashRows()`. One result message carries all the rolls for a simultaneous Dice So Nice animation. The GM's **Resolve Now** button resolves with the ready rows only. `buildCalledClashRows()`, `calledClashOutcome()` and `canDeclareShine()` are exported and unit-tested.
+
+### 9.11 Dice integration (Dice So Nice)
+
+An opposed CLASH evaluates both pools on one client (the defender's or the GM's), so Dice So Nice would otherwise color every die with that client's user appearance. `module/dice-appearance.mjs` is the single owner of the integration:
+
+- `attributeRoll(roll, actor, user?)` stamps a pool with its actor identity (`roll.data.actorId`, `roll.options.dsnActorId`) and, when Dice So Nice is active, each Die term's `options.appearance` with the owning player's appearance. A pool with no actor of its own - a GM-defined task pool for a GM-decides or Environmental opposition - passes the active GM as `user`, so its dice use the GM's appearance instead of the initiating player's.
+- `flattenAppearance(map, denomination)` converts DSN's per-user map (`{global, d8}`) into the flat fields a Die term accepts (`colorset`, `foreground`, `background`, `system`, `systemSettings`, ...), because `getAppearanceForDice` reads flat fields, not the map.
+- `diceOwner(actor)` mirrors DSN's owner resolution: the user assigned the actor as their character, then a single non-GM owner, then the active GM for actors with no player owner.
+- `flattenAppearance` and `diceOwner` are pure enough to be unit-tested (`tests/dice-appearance.test.mjs`).
+
+Every rolling subsystem calls it: `ClashRoller` dialog pools and opposed/task/group/treatment/breakthrough/GM-allowed unopposed resolution (`#evaluateRoll`), `SecretClash` per-character rolls, `MultiTargetDefense`'s combined attacker/defense resolution, `CalledClash`'s opposition and response rolls, and combat initiative through `ClashCombatant#getInitiativeRoll`. This is cosmetic and guarded - if Dice So Nice is absent or changes its API, rolls are unchanged.
+
+`registerDiceSoNiceHooks()` keeps player dice effect-free while leaving appearance editable:
+
+- Dice So Nice stores per-client configuration in **user flags**, not in `game.settings`: `dice-so-nice.settings` (sounds, volume, display preferences), `dice-so-nice.sfxList` (result animations and sound triggers), and `dice-so-nice.appearance` (colors, textures, fonts).
+- `mutePlayerDice(user)` writes `sounds: false` and `soundsVolume: 0` into the settings flag and unsets `sfxList`. It never writes `appearance`, so each player keeps their own colors, textures, and fonts. It runs on `diceSoNiceReady`, on `updateUser` for the current player, and whenever the config renders.
+- `hideSpecialEffectsTab(element)` removes the `dsn-main` group's `sfx` tab and panel on `renderDiceConfig`, so players can still use Appearance and Preferences but cannot add new effects mid-session.
+- Interactive throws and ghost dice are world settings the GM chooses in Dice So Nice's own settings menu: `allowInteractivity` ("Interactive throws") and `showGhostDice` ("Show Ghost dice for hidden rolls"). The system does not change world settings.
+
+### 9.12 High-Stakes Spotlight (`HighStakes`)
+
+**File:** `module/high-stakes.mjs` — presentation only; it changes no roll, Burn, Shine, or Injury rule.
+
+| Caller | Method |
+|--------|--------|
+| Token controls → High-Stakes Spotlight (GM only) | toggle tool in `getSceneControlButtons` |
+| Macro / console | `game.clash.highStakes.toggle()`, `.set(on)`, `.active` |
+
+The world setting `highStakesActive` is the persistent state. A `system.clash-system` socket event (`{type: "highStakes", active, senderId}`) applies it to every connected client immediately, and `ready` re-applies it for reloads and late joiners. `HighStakes.apply(on, {sound})` toggles the `clash-high-stakes` body class, adds or removes `#clash-high-stakes-overlay` (vignette plus broadcast wordmark), and plays the optional `highStakesSound` cue.
+
+A `preCreateChatMessage` hook enforces the broadcast: while the spotlight is on, any CLASH card or message carrying rolls gets `whisper: []` and `blind: false` (the GM-only Secret CLASH is exempt), and CLASH cards are stamped with `flags["clash-system"].highStakes = true`. `renderChatMessageHTML` reads that flag to keep the Critical Stakes theme and banner on the card permanently.
 
 ---
 
@@ -473,12 +656,17 @@ Requires `successes ≥ 1`. Identical pools; ties reroll. Success **only** clear
 
 | `card` | Template | Role |
 |--------|----------|------|
-| `roll` | `roll-card.hbs` | Unopposed skill / untrained |
-| `attack` | `attack-card.hbs` | Pending opposed CLASH (held pool) |
+| `roll` | `roll-card.hbs` | Unopposed skill / untrained (self-target or GM-allowed) |
+| `attack` | `attack-card.hbs` | Pending opposed CLASH (held pool); open GM-decides / Environmental cards too |
 | `result` | `result-card.hbs` | Opposed outcome |
 | `group` | `group-card.hbs` | Pending group CLASH |
 | `group-result` | `group-result-card.hbs` | Group outcome |
 | `treatment` | `treatment-card.hbs` | Treatment outcome |
+| `secret` | `secret-clash-card.hbs` | GM-whispered Secret CLASH table |
+| `multi-defense` | `multi-target-defense-card.hbs` | Pending public multi-target card (defenses lock in here) |
+| `multi-defense-result` | `multi-target-defense-result.hbs` | Combined result: every pool, damage, severity, applied injuries |
+| `called-clash` | `called-clash-card.hbs` | Pending public GM-called CLASH (players lock in responses or Shine) |
+| `called-clash-result` | `called-clash-result.hbs` | Combined result: one opposition roll, every response, margins |
 
 Inline HTML (not templates): death, rest, restoration, shine, item use, breakthrough.
 
@@ -487,9 +675,12 @@ Inline HTML (not templates): death, rest, restoration, shine, item use, breakthr
 **Attack**
 
 ```
-card, resolved, attackerUuid, targetUuid, targetName,
-skillId, skillName, isAttack, formula, burns
+card, resolved, attackerUuid, targetUuid, targetName, oppositionKind,
+skillId, skillName, isAttack, formula, burns,
+attribute, untrained, penalty, situational, upperHand, burnCost
 ```
+
+`targetUuid` is `null` on an open card; `oppositionKind` is `target`, `gm`, or `environmental`.
 
 **Result**
 
@@ -499,19 +690,30 @@ attackerWins, damage, severity, skillName,
 successActorUuid, successSkillId
 ```
 
-**Group** — lead identity, attribute, formula, burns, optional target, `supporters: [{ uuid, name, img, die }]`.
+**Group** - lead identity, attribute, formula, burns, optional target, `oppositionKind` (for untargeted cards), `supporters: [{ uuid, name, img, die }]`.
 
-Buttons use `data-clash-action="..."`. GM-only buttons also have `data-gm-only` and are **removed from the DOM** for non-GMs on render.
+**Secret** — `attribute`, `oppositionFormula`, `oppositionTotal`, and `actors: [{ uuid, total, passed, rerolls }]`. The card carries the evaluated `Roll`s and is whispered to GMs, so no button is needed and `module/chat.mjs` does not special-case it.
+
+**Multi-target defense** — the pending card stores `attackerUuid`, `attackerName`, `attackerImg`, `attackerFormula`, `attackerTotal` (or `null` while held), `held`, `burns`, `label`, `resolved`, and `defenders: [{ uuid, name, img, formula, skillName, attribute, total, rerolls, passed }]`. Only `formula`/`skillName`/`attribute` are set before resolution. The `multi-defense-result` stores `resolves`, `appliedRows` (row indices) and a per-row `rows` summary.
+
+**Called CLASH** — the pending card stores `label`, `oppositionName`, `oppositionFormula`, `oppositionTotal` (or `null` while held), `held`, `shineBy` (the one player who declared Shine), `resolved`, and `responders: [{ uuid, name, img, formula, skillName, attribute, shine, total, passed }]`. Only `formula`/`skillName`/`attribute` or `shine` are set before resolution. The `called-clash-result` stores `resolves`, `oppositionTotal`, and a per-row `rows` summary.
+
+Buttons use `data-clash-action="..."`. GM-only buttons also have `data-gm-only` and are **removed from the DOM** for non-GMs on render. Multi-target row buttons are additionally removed when the viewer does not own that defender.
 
 ### 10.3 Actions in `onChatAction`
 
 | Action | Who | Effect |
 |--------|-----|--------|
 | `roll-defense` | Defender owner | `ClashRoller.rollDefense` |
+| `resolve-opposition` | GM | `ClashRoller.resolveOpposition` (open GM-decides / Environmental card) |
 | `join-group` | Support owner | `joinGroup` |
 | `resolve-group` | GM | `resolveGroup` |
 | `apply-injury` | GM | `target.addInjury(severity)` then `flags.applied` |
 | `stabilize` | GM | `target.stabilize()` then `flags.applied` |
+| `choose-multi-defense` | Defender owner | `MultiTargetDefense.chooseDefense(message, actorUuid)` locks in that row's pool |
+| `respond-called-clash` | Responder owner | `CalledClash.respond(message, actorUuid)` locks in that row's skill pool |
+| `shine-called-clash` | Responder owner | `CalledClash.declareShine(message, actorUuid)` spends Shine, one per CLASH |
+| `resolve-called-clash` | GM | `CalledClash.resolveEarly(message)` resolves the ready rows only |
 | `mark-success` | Skill owner | `skill.markSuccess(1)` then `successMarked` if they can update the message |
 
 Consumed buttons are disabled on later renders (`resolved` / existing result / `applied` / `successMarked`).
@@ -520,11 +722,15 @@ Consumed buttons are disabled on later renders (`resolved` / existing result / `
 
 When an unresolved `attack` card is created:
 
-1. Load defender from `targetUuid`.
+1. Load defender from `targetUuid`. Open cards (GM decides / Environmental) have no `targetUuid` and never auto-open a defense - the GM resolves them from the card.
 2. Active owners of that actor, non-GM first (sorted by user id), else `game.users.activeGM`.
 3. **Only that one client** calls `ClashRoller.rollDefense`.
 
 If the designated user cancels, anyone with the Roll Defense button (owner) can retry.
+
+A newly posted `multi-defense` card auto-opens the defense picker only for the non-GM user's **assigned character** (`game.user.character`) if that actor has not locked in a defense. Every other defender uses their row button, and the GM can choose any pending row because the GM owns all actors. The last locked-in defense triggers the combined roll and automatic injury application.
+
+A newly posted `called-clash` card likewise auto-opens the response dialog only for the non-GM user's assigned character when that character has neither a locked pool nor a Shine. Other responders use their row buttons, and the GM can answer for any row.
 
 ### 10.5 Socket (`system.clash-system`)
 
@@ -532,9 +738,12 @@ If the designated user cancels, anyone with the Roll Defense button (owner) can 
 
 ```js
 { type: "groupJoin", messageId, actorUuid, userId }
+{ type: "multiDefenseChoice", messageId, actorUuid, userId, formula, skillName, attribute }
+{ type: "calledClashResponse", messageId, actorUuid, userId, formula, skillName, attribute }
+{ type: "calledClashShine", messageId, actorUuid, userId }
 ```
 
-Only `game.users.activeGM` applies it, and only if that user owns the actor. This exists because players often cannot `update` another user’s chat message.
+Only `game.users.activeGM` applies them, and only if that user owns the actor. The multi-target and called-CLASH formulas are checked by `isPoolFormula()` before they are stored. This exists because players often cannot `update` another user’s chat message.
 
 ---
 
@@ -565,14 +774,15 @@ NPC sheet subclasses the character sheet, drops the Advancement part, and uses t
 | `addInjury` / `clearInjury` / `restoreInjury` | +1 level / clear / Restoration dialog |
 | `setBurn` | Click pip `index`; clicking current value decrements by 1 |
 | `takeBreak` / `coreRest` / `useShine` / `resetShine` | Confirm then actor method |
-| `markSuccess` | `data-delta` ±1 |
+| `markSuccess` | Toggles the skill's binary session-success mark |
 | `breakthrough` | `ClashRoller.breakthrough` |
+| `toggleCreationMode` | GM-only character-creation exemption for skill editing |
 
 **Injury in the form:** `system.injury.level` and `system.injury.stabilized` submit directly with the sheet.
 
 **Inline item edits:** `[data-item-property="system.level"]` on the Main tab updates the embedded item directly (`#onItemPropertyChange`) — those selects are **not** part of the actor form schema.
 
-**Drag/drop:** skills and equipment from the sidebar/compendium onto the sheet become embedded copies. Same-actor drops are ignored.
+**Drag/drop:** skills and equipment from the sidebar/compendium onto the sheet become embedded copies. Same-actor drops are ignored. Dropping a Skill from an Actor sheet onto the hotbar creates a macro that rolls it (`module/hotbar.mjs`) instead of Foundry's default sheet-toggle macro.
 
 ### 11.3 Actor templates
 
@@ -583,10 +793,10 @@ NPC sheet subclasses the character sheet, drops the Advancement part, and uses t
 | `main.hbs` | Six attribute blocks: die buttons, slot count, skill rows |
 | `status.hbs` | Single injury level + reference table from `config.injuries` |
 | `gear.hbs` | Equipped (max 3) vs inventory |
-| `advancement.hbs` | Success marks, Breakthrough, training reminder, notes |
+| `advancement.hbs` | Binary success toggle, Breakthrough / trainable badges, training reminder, notes |
 | `bio.hbs` | Concept display + biography editor |
 
-Item templates: `skill-sheet.hbs`, `equipment-sheet.hbs`. Chat templates listed in §10. Dialog: `roll-dialog.hbs`. Partial: `burn-tags.hbs`.
+Item templates: `skill-sheet.hbs`, `equipment-sheet.hbs`. Chat templates listed in §10. Dialog: `roll-dialog.hbs`, `training-dialog.hbs`. App windows: `end-of-session.hbs`. Partial: `burn-tags.hbs`.
 
 Handlebars helpers (registered in `clash.mjs`): `clashEq`, `clashMul`, `clashLoc`.
 
@@ -602,25 +812,47 @@ Handlebars helpers (registered in `clash.mjs`): `clashEq`, `clashMul`, `clashLoc
 
 ## 12. Combat and initiative
 
-**File:** `module/documents/combat.mjs`
+**Files:** `module/documents/combat.mjs` (document classes), `module/combat.mjs` (cross-client orchestration and hooks), `module/initiative.mjs` (pure rules helpers), `module/apps/initiative-groups.mjs` (GM grouping dialog).
 
-`ClashCombat`:
+Initiative is rolled at the start of every round (Core Rules §6.2). Because every participant rolls each round, the round opens with **no active turn** (`turn: null`) until the last score is in.
 
-- `startCombat` and `nextRound` call `recalibrateInitiative()` after `super`.
-- `recalibrateInitiative` → `resetAll()` → `rollAll({ updateTurn: false })` → `turn: 0`.
-- `_sortCombatants`: higher initiative first; ties prefer `hasPlayerOwner`; then name.
+**Round flow**
 
-Because `nextRound` runs on the client that advanced the round, initiative is not rolled once per connected client.
+1. `combatStart` / `combatRound` (direction `+1`): the `openWithNoTurn` hook sets `updateData.turn = null` when any active player-owned combatant will roll for itself. The update lands on every client.
+2. `updateCombat` (round advanced): every client marks the combat as awaiting initiative. Only the active GM's client runs `startInitiative()`, which clears every group's and combatant's score and rolls:
+   - each `CombatantGroup` once, using its roller's pool (`group.flags["clash-system"].roller`, falling back to `pickGroupRoller`, the highest average pool);
+   - every undefeated, ungrouped combatant that is **not** owned by an active player (NPCs, or everyone when the world setting is off).
+   The GM's batch is a single `combat.update({combatants, groups})`; its dice are kept in `ClashInitiative.#batchRolls` for the summary card.
+3. `updateCombat` on each player client: when the batch clears scores (`changed.combatants` contains `initiative: null`), `ClashInitiative.promptOwned()` prompts the player for each combatant they own that still owes a roll — through `ClashRoller.prompt` filtered to Initiative-type skills (untrained = raw Deftness), or straight away with the client setting `initiativeAutoRoll`. Each roll is written with `combat.rollInitiative([id], {formula, updateTurn: false})`, which Foundry permits for the combatant's owner. Players wait for the GM's batch (`#whenUpdated`, 4 s timeout) before prompting, so they are asked once with the round's scores cleared.
+4. Completion: every client derives "complete" from the document (no undefeated combatant without a score). The transition is tracked per client in `ClashInitiative`; on completion each client shows a notification and the tracker banner ("Initiative complete — {name} acts first") for 8 s. The GM's client also sets `turn: 0` and posts the `initiative` chat card with the turn order and the GM's rolled pools.
 
-`ClashCombatant._getInitiativeFormula()`:
+**Grouping.** `setInitiativeGroup` / `disbandInitiativeGroup` use V14's native `CombatantGroup` (`combat.groups`); members inherit `group.initiative` via `Combatant#_prepareGroup`. Grouping is a GM convenience for swarms and minor characters, not a printed rule. Grouping or disbanding mid-round rolls the affected side immediately; changing a group's roller re-rolls the group. Context-menu entries are added to the tracker via `getCombatantContextOptions` / `getCombatContextOptions`.
+
+**Tracker and controls**
+
+- `renderCombatTracker` calls `ClashInitiative.decorateTracker`: inserts `.clash-initiative-banner` (waiting / your-turn / complete) before the tracker part, marks pending rows `.clash-initiative-pending`, grouped rows `.clash-initiative-grouped`, and adds a `.clash-group-badge`.
+- `ClashCombat#rollNPC` → `rollAutomatic()`, `#rollAll` → `rollAutomatic({all:true})`; `#nextTurn` while awaiting initiative rolls for everyone rather than skipping combatants; `#resetAll` re-opens the round (turn `null` while players are awaited, then `startInitiative`); `#recalibrateInitiative` is a deprecated alias of `startInitiative`.
+- `createCombatant` / `updateCombatant` (revived or cleared) and `ready` re-roll or re-prompt as needed so late joiners and reconnecting clients get a score.
+- `_onUpdate` adds `combatants: []` to groups-only updates so core re-sorts the turn order when a group's shared score changes.
+
+**Settings**
+
+| Setting | Scope | Default | Meaning |
+|---------|-------|---------|---------|
+| `clash-system.initiativePlayerRolls` | world | `true` | Players are prompted on their own clients; off = GM's client rolls everyone at once. |
+| `clash-system.initiativeAutoRoll` | client | `false` | Skip the prompt and roll the default pool immediately. |
+
+**Sorting.** `_sortCombatants` → `compareInitiative`: higher initiative first; ties keep group members consecutive (groups first, by group name/id), then `hasPlayerOwner` before NPCs, then name.
+
+**Formula.** `ClashCombatant._getInitiativeFormula()` → `initiativeFormula(initiativePool(actor))`:
 
 ```
-if initiative skill exists:  {level}{attributeDie}
-else:                        1{deftnessDie}
-then:                        - injuryPenalty   (if > 0)
+initiative skill exists:  {level}{attributeDie}   (attribute = skill.system.attribute)
+else:                     1{deftnessDie}
+then:                     - injuryPenalty   (if > 0)
 ```
 
-`CONFIG.Combat.initiative.formula` is a dummy `"1d4"`; the real formula always comes from the combatant class.
+`ClashCombatant#rollInitiative(formula)` delegates to `combat.rollInitiative([id])` so a grouped member re-rolls its whole group. `CONFIG.Combat.initiative.formula` is a dummy `"1d4"`; the real formula always comes from the combatant class. `module/initiative.mjs` holds the pure helpers (`hasInitiative`, `needsInitiative`, `pendingInitiative`, `compareInitiative`, `groupOf`, `initiativePool`, `initiativeFormula`, `expectedInitiative`, `pickGroupRoller`, `buildInitiativeRows`) so the rules are unit-tested without Foundry; `tests/initiative-flow.test.mjs` simulates a GM and player client against the real modules.
 
 ---
 
@@ -640,7 +872,7 @@ CSS variables on `:root` (`--clash-accent`, `--clash-gold`, backgrounds, success
 
 - Sheet shell, Header, Tabs
 - Main tab, Status tab, Gear tab, Advancement, Bio
-- Item sheets, Roll dialog, Chat cards
+- Item sheets, Roll dialog, Chat cards, Combat tracker: initiative
 
 Chat messages get class `clash-message` from `chat.mjs`. Cards use `clash-card` plus a specific class (`clash-result-card`, `attacker-wins` / `defender-wins`, etc.).
 
@@ -680,8 +912,20 @@ After `init`:
 ```js
 game.clash.CLASH          // constants
 game.clash.ClashRoller    // roll engine
+game.clash.CalledClash    // GM-called public CLASH with player responses
+game.clash.SecretClash    // GM Secret CLASH tool
+game.clash.MultiTargetDefense // public Scale-of-defense table
+game.clash.ClashInitiative    // per-round initiative orchestration (tracker banner, prompts, grouping hooks)
+game.clash.InitiativeGroups   // GM initiative group dialog
+game.clash.EndOfSession       // GM End of Session harness
+game.clash.CharacterWizard    // optional guided character creation
+game.clash.NpcWizard          // GM-only guided NPC creation
+game.clash.Training           // Breakthrough training offer and dialog
+game.clash.highStakes         // GM High-Stakes Spotlight: .active, .set(on), .toggle()
 CONFIG.CLASH              // same constants
 ```
+
+Macros: `await game.clash.calledClash()` opens the GM's challenge setup and posts the public card players answer. `await game.clash.secretClash()` opens the GM checklist and posts the whispered table. `await game.clash.multiTargetDefense()` opens the multi-target setup and posts the public defense card. `await game.clash.initiativeGroups()` (or `InitiativeGroups.open(combat, {preselected})`) opens the initiative grouping dialog for the GM. `await game.clash.endOfSession()` opens the advancement wrap-up, and `await game.clash.offerTraining(actor, skill)` whispers a training offer for one trainable skill. `await game.clash.characterWizard(actor)` opens the creation wizard for a character, and `await game.clash.npcWizard(actor)` opens the GM's NPC creation wizard. `game.clash.highStakes.toggle()` flips the High-Stakes Spotlight for the whole table.
 
 Useful actor methods from macros (must own the actor):
 
@@ -713,7 +957,7 @@ Edit `CLASH.injuries` and `severityForDamage` in `config.mjs`, plus `CLASH.death
 2. Input in `templates/dialog/roll-dialog.hbs`.
 3. Include in `#burnCost` and the `burns` object in `#buildRoll`.
 4. Tag in `templates/chat/burn-tags.hbs`.
-5. If it should change dice or auto-apply, implement that in `#buildRoll` / `#resolveClash`. If it is narrative-only, stop after the tag (Scale/Duration pattern).
+5. If it should change dice or auto-apply, implement that in `#buildRoll` / `#resolveClash` (or the dedicated flow: Scale dispatches to `MultiTargetDefense`). If it is narrative-only, stop after the tag (Reach/Duration pattern).
 
 ### 16.4 Add a skill type
 
@@ -746,7 +990,7 @@ They need an assigned character or a selected owned token. If they don’t own t
 
 ### 16.10 Change initiative to once per combat
 
-Remove `recalibrateInitiative()` from `nextRound` (keep it on `startCombat` if you still want a roll at the start).
+Initiative is opened by the `combatStart` / `combatRound` hooks in `module/combat.mjs` (`openWithNoTurn`, then `ClashInitiative.openRound` on the GM's client from `updateCombat`). The `updateCombat` hook runs whenever the round advances (`changed.round > combat.previous.round`). To roll only once per combat, make that branch ignore `round > 1` (for example, only call `openRound` when the combat was previously unstarted) and keep `startInitiative` for round 1. Leave the rest of the pipeline (prompts, completion, groups) unchanged.
 
 ---
 
@@ -769,7 +1013,7 @@ Remove `recalibrateInitiative()` from `nextRound` (keep it on `startCombat` if y
 | Layout broken | `clash.css` / missing `.active` on tab panel |
 | Dice wrong | `#buildRoll` formula; check injuryPenalty and burns |
 | Both sides didn’t roll together | Attack path evaluated early, or formula not stored on flags |
-| Duplicate initiative | Something else also calling `rollAll` (only GM client should advance round) |
+| Duplicate initiative | Something else also calling `rollAll` (only the active GM's client rolls NPCs/groups; players roll their own combatants) |
 | Pack content stale | Forgot `npm run build:packs` or didn’t reload |
 | Player update failed | Permission / socket; GM must be active |
 
@@ -794,20 +1038,26 @@ Use this list when a “bug” is actually a missing feature, or when adding aut
 
 | Rule / expectation | Actual code |
 |--------------------|-------------|
-| Scale Burn hits extra targets | Tag only (`scale * 4` shown). GM picks extra tokens. |
+| Scale Burn hits extra targets | A player's Scale attack with 2+ targeted defenders opens the multi-target table (capped at 4 per charge). The GM-run tool still leaves the legal target set to the GM. |
 | Reach changes range | Tag only. |
 | Duration lasts N rounds | Tag only. No effect tracker. |
 | Restoration requires a Power skill | Any actor with charges can Restore. |
-| Shine auto-wins the current CLASH | Chat declaration + flag only. |
+| Shine auto-wins the current CLASH | A `CalledClash` response handles it (automatic pass, spent on the actor). Other flows only post the chat declaration + flag. |
+| A called CLASH with several responders is one opposition roll | The PDF's CLASH is pairwise; `CalledClash` rolls the opposition once and compares every responder to it, rerolling only a responder who ties (the same table procedure as `SecretClash`). |
 | Equipment Bonus / Protection / etc. | Flavor text; `use()` does not modify rolls or injuries. |
 | Untrained success teaches Level 2 skill | Hint on the roll card only. |
-| Breakthrough training options | Manual attribute/level/skill edits after a successful roll. |
+| Breakthrough training options | Automated by the Training card and dialog (GM offers, player chooses). The GM still decides when a trainer exists in the fiction. |
 | NPC Build Points enforced | Displayed; attributes/skills are not locked to the budget. |
 | NPC Will die from Power Level | Derived `willDie` is not written onto `attributes.will`. |
 | Loadout change only on rest | Equip toggle is always available (hint text is advisory). |
 | Gambit only at 0 Burn Charges (Ch.1) | The roll dialog offers a Gambit whenever a Burn has a cost, whatever charges remain. |
 | Each participant has one Shine, the GM included (Ch.1) | Only characters have a Shine toggle (`system.shine.used`). Nothing tracks the GM's or an NPC's Shine. |
 | Mark Success only on “meaningful” CLASHes | Any card with a skill id can mark; table discipline is social. |
+| Secret CLASH per-character pass/fail table | Tool design, not a printed procedure: the PDF only says the GM may roll both sides secretly. `SecretClash` applies it as an attribute-vs-pool checklist. |
+| Scale defense as a public table | The roll-once / each-defender-rolls resolution is printed. The checklist, locked-in pools, assigned-character auto-prompt and combined result are UI around it. `MultiTargetDefense` limits the skill list to Defense-type skills, a user-chosen interpretation. |
+| Scale target cap (4 per charge) | The player Scale flow caps defenders at 4 per charge bought. The GM-run checklist does not count Burn charges or cap defenders; the GM checks a legal set. |
+| Initiative groups (swarms, minor characters) | Not a printed rule. A GM convenience using V14 `CombatantGroup`: members share one roll, made with the chosen roller's pool, and act consecutively. |
+| Every CLASH is opposed; the GM decides when a roll is warranted | The roll dialog requires a target, **GM decides**, or **Environmental / task pool** choice before rolling. Those two labels are UI conveniences, not printed terms, and only an explicit self-target or a GM decision lets a pool stand unopposed. |
 
 ---
 
@@ -837,6 +1087,9 @@ Use this list when a “bug” is actually a missing feature, or when adding aut
 |------|----------------|
 | `module/clash.mjs` | Init, CONFIG, sheets, Handlebars helpers, template preload |
 | `module/config.mjs` | Rules constants and severity/die helpers |
+| `module/creation.mjs` | Pure character-creation rules helpers (point buy, slots, validation) |
+| `module/npc-creation.mjs` | Pure NPC creation rules helpers (Build Points, Power Levels, validation) |
+| `module/dice-appearance.mjs` | Dice So Nice integration: per-actor appearance attribution and player effect/audio hygiene |
 | `module/chat.mjs` | Chat UI hooks, auto-defense, socket, button router |
 | `module/data/actor-base.mjs` | Shared actor schema + injury/slot derived data |
 | `module/data/character.mjs` | Shine field |
@@ -845,10 +1098,18 @@ Use this list when a “bug” is actually a missing feature, or when adding aut
 | `module/data/equipment.mjs` | Equipment schema + uses derived data |
 | `module/documents/actor.mjs` | Burn, injuries, rests, Shine, token defaults |
 | `module/documents/item.mjs` | Equip limit, use, markSuccess, slot warning |
-| `module/documents/combat.mjs` | Per-round initiative, PC-first ties, formula |
+| `module/documents/combat.mjs` | Per-round initiative engine, groups, reset/next hooks, sorting, formula |
+| `module/combat.mjs` | Initiative hooks, player prompts, completion notice, summary card, tracker banner, grouping menus |
+| `module/initiative.mjs` | Pure initiative rules helpers (pools, sorting, group roller, summary rows) |
+| `module/apps/initiative-groups.mjs` | GM initiative group dialog |
 | `module/apps/actor-sheet.mjs` | Character/NPC ApplicationV2 sheets |
+| `module/apps/character-wizard.mjs` | Optional guided character creation window |
+| `module/apps/npc-wizard.mjs` | GM-only guided NPC creation window |
 | `module/apps/item-sheet.mjs` | Skill/equipment ApplicationV2 sheets |
 | `module/apps/clash-roller.mjs` | Dialogs, pools, opposed/group/treatment/breakthrough |
+| `module/apps/called-clash.mjs` | GM-called public CLASH card, player responses, Shine, combined resolution |
+| `module/apps/secret-clash.mjs` | GM Secret CLASH checklist, rolls, whispered table |
+| `module/apps/multi-target-defense.mjs` | Public multi-target defense table, per-defender rolls, damage |
 | `scripts/build-packs.mjs` | JSON → LevelDB packs |
 
 ### Manifest and content
@@ -868,7 +1129,12 @@ Use this list when a “bug” is actually a missing feature, or when adding aut
 | `templates/actor/*.hbs` | Character / NPC sheets |
 | `templates/item/*.hbs` | Item sheets |
 | `templates/dialog/roll-dialog.hbs` | ClashRoller.prompt |
-| `templates/chat/*.hbs` | Chat cards and burn tags |
+| `templates/dialog/called-clash-dialog.hbs` | CalledClash.open |
+| `templates/dialog/secret-clash-dialog.hbs` | SecretClash.open |
+| `templates/dialog/multi-target-defense-dialog.hbs` | MultiTargetDefense.open |
+| `templates/dialog/initiative-group-dialog.hbs` | InitiativeGroups.open |
+| `templates/chat/*.hbs` | Chat cards and burn tags (including `initiative-card.hbs`) |
+| `templates/apps/*.hbs` | ApplicationV2 windows (End of Session, Character and NPC Creation Wizards) |
 
 ---
 

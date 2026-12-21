@@ -7,12 +7,22 @@
         {{attributeLabel}}{{#if upperHand}} &bull; {{clashLoc "CLASH.Roll.UpperHand"}}{{/if}}
       </span>
     </div>
+    {{#if isOpenOpposition}}
+    <div class="clash-card-vs">
+      <i class="clash-opposition-icon fa-solid fa-scale-balanced" title="{{oppositionLabel}}"></i>
+    </div>
+    {{else}}
     <div class="clash-card-vs">
       <span class="vs">{{clashLoc "CLASH.VS"}}</span>
       <img src="{{targetImg}}" alt="" title="{{targetName}}"/>
     </div>
+    {{/if}}
   </header>
+  {{#if isOpenOpposition}}
+  <p class="clash-card-target">{{clashLoc "CLASH.Chat.Opposition"}} <strong>{{oppositionLabel}}</strong></p>
+  {{else}}
   <p class="clash-card-target">{{clashLoc "CLASH.Chat.Targeting"}} <strong>{{targetName}}</strong></p>
+  {{/if}}
   {{#if hasBurns}}{{> "systems/clash-system/templates/chat/burn-tags.hbs" burns=burns}}{{/if}}
   <div class="clash-held-pool">
     <i class="fa-solid fa-hand-fist"></i>
@@ -20,9 +30,15 @@
     <span class="clash-held-formula">{{formula}}</span>
   </div>
   <div class="clash-card-buttons">
+    {{#if isOpenOpposition}}
+    <button type="button" data-clash-action="resolve-opposition" data-gm-only>
+      <i class="fa-solid fa-scale-balanced"></i> {{oppositionButtonLabel}}
+    </button>
+    {{else}}
     <button type="button" data-clash-action="roll-defense">
       <i class="fa-solid fa-shield-halved"></i> {{clashLoc "CLASH.Chat.RollDefense"}}
     </button>
+    {{/if}}
   </div>
-  <p class="clash-hint">{{clashLoc "CLASH.Chat.AwaitingDefense"}}</p>
+  <p class="clash-hint">{{#if isOpenOpposition}}{{oppositionHint}}{{else}}{{clashLoc "CLASH.Chat.AwaitingDefense"}}{{/if}}</p>
 </div>

@@ -1,0 +1,54 @@
+<div class="clash-card clash-multi-result-card clash-called-result">
+  <header class="clash-card-header">
+    <i class="fa-solid fa-bullhorn"></i>
+    <h3>{{clashLoc "CLASH.Called.ResultTitle"}}</h3>
+  </header>
+
+  {{#if label}}<p class="clash-secret-label">{{label}}</p>{{/if}}
+
+  <div class="clash-multi-attack clash-called-opposition">
+    <span class="clash-multi-attack-name"><i class="fa-solid fa-mountain"></i> {{oppositionName}}</span>
+    <span class="clash-multi-total">{{oppositionTotal}}</span>
+    {{#if oppositionFormula}}<span class="clash-multi-formula">{{oppositionFormula}}</span>{{/if}}
+  </div>
+
+  {{#if oppositionRollHTML}}
+  <details class="clash-multi-roll-details">
+    <summary>{{clashLoc "CLASH.Called.OppositionRoll"}}</summary>
+    {{{oppositionRollHTML}}}
+  </details>
+  {{/if}}
+
+  <div class="clash-multi-rows">
+    {{#each rows}}
+    <div class="clash-multi-row {{#if passed}}pass{{else}}fail{{/if}}">
+      <img class="clash-multi-row-img" src="{{img}}" alt=""/>
+      <div class="clash-multi-row-main">
+        <span class="clash-multi-row-name">{{name}}</span>
+        <span class="clash-multi-row-detail">
+          {{#if shine}}
+          <i class="fa-solid fa-star"></i> {{clashLoc "CLASH.Called.ShineAutomatic"}}
+          {{else}}
+          {{skillName}} &bull; {{formula}} &bull; <strong>{{total}}</strong>
+          {{#if marginLabel}}<span class="clash-called-margin {{#if passed}}positive{{else}}negative{{/if}}">{{marginLabel}}</span>{{/if}}
+          {{#if rerolls}} <i class="fa-solid fa-rotate" title="{{clashLoc 'CLASH.Called.Rerolled'}}"></i>{{/if}}
+          {{/if}}
+        </span>
+      </div>
+      <span class="clash-multi-row-state">
+        {{#if passed}}<i class="fa-solid fa-check"></i> {{clashLoc "CLASH.Called.Pass"}}{{else}}<i class="fa-solid fa-xmark"></i> {{clashLoc "CLASH.Called.Fail"}}{{/if}}
+      </span>
+    </div>
+    {{#if rollHTML}}
+    <details class="clash-multi-roll-details">
+      <summary>{{formula}}</summary>
+      {{{rollHTML}}}
+    </details>
+    {{/if}}
+    {{/each}}
+  </div>
+
+  <p class="clash-multi-summary">{{summary}}</p>
+  {{#if allPassed}}<p class="clash-outcome">{{clashLoc "CLASH.Called.AllPassed"}}</p>{{/if}}
+  <p class="clash-hint">{{clashLoc "CLASH.Called.ResultHint"}}</p>
+</div>

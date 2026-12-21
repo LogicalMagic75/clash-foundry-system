@@ -1,0 +1,46 @@
+<div class="clash-training-dialog">
+  <p class="clash-hint">{{hint}}</p>
+  <p class="clash-training-summary">
+    <strong>{{actorName}}</strong> &middot; {{skillName}} &middot; {{attributeLabel}} &middot; {{pool}}
+  </p>
+
+  <fieldset class="clash-training-choices">
+    <legend>{{chooseOne}}</legend>
+    {{#each options as |option|}}
+    <label class="clash-training-choice {{#unless option.enabled}}disabled{{/unless}}">
+      <input type="radio" name="option" value="{{option.key}}"
+             {{#unless option.enabled}}disabled{{/unless}} {{#if option.selected}}checked{{/if}}/>
+      <span class="clash-training-choice-text">
+        <strong>{{option.label}}</strong>
+        <em>{{option.detail}}</em>
+      </span>
+    </label>
+    {{/each}}
+  </fieldset>
+
+  <fieldset class="clash-training-new-skill" data-new-skill hidden>
+    <legend>{{clashLoc "CLASH.Training.NewSkill"}}</legend>
+    <div class="form-group">
+      <label>{{nameLabel}}</label>
+      <input type="text" name="name" value="" placeholder="{{namePlaceholder}}"/>
+    </div>
+    <div class="form-group">
+      <label>{{typeLabel}}</label>
+      <select name="type">
+        {{#each typeOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>{{rangeLabel}}</label>
+      <select name="range">
+        {{#each rangeOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>{{sourceLabel}}</label>
+      <select name="source">
+        {{#each sourceOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+      </select>
+    </div>
+  </fieldset>
+</div>

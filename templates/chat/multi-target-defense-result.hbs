@@ -1,0 +1,51 @@
+<div class="clash-card clash-multi-result-card">
+  <header class="clash-card-header">
+    <i class="fa-solid fa-burst"></i>
+    <h3>{{clashLoc "CLASH.MultiTarget.ResultTitle"}}</h3>
+  </header>
+
+  {{#if label}}<p class="clash-secret-label">{{label}}</p>{{/if}}
+
+  <div class="clash-multi-attack">
+    {{#if attackerImg}}<img src="{{attackerImg}}" alt=""/>{{/if}}
+    <span class="clash-multi-attack-name">{{attackerName}}</span>
+    <span class="clash-multi-total">{{attackerTotal}}</span>
+    {{#if attackerFormula}}<span class="clash-multi-formula">{{attackerFormula}}</span>{{/if}}
+  </div>
+
+  {{#if attackerRollHTML}}
+  <details class="clash-multi-roll-details">
+    <summary>{{clashLoc "CLASH.MultiTarget.AttackRoll"}}</summary>
+    {{{attackerRollHTML}}}
+  </details>
+  {{/if}}
+
+  <div class="clash-multi-rows">
+    {{#each rows}}
+    <div class="clash-multi-row {{#if passed}}pass{{else}}fail{{/if}}">
+      <img class="clash-multi-row-img" src="{{img}}" alt=""/>
+      <div class="clash-multi-row-main">
+        <span class="clash-multi-row-name">{{name}}</span>
+        <span class="clash-multi-row-detail">
+          {{clashLoc "CLASH.MultiTarget.Defense"}} <strong>{{total}}</strong>
+          {{#if damage}} &bull; {{clashLoc "CLASH.MultiTarget.Damage"}} <strong>{{damage}}</strong> &bull; <span class="clash-severity severity-{{severity}}">{{severityLabel}}</span>{{/if}}
+          {{#if rerolls}} <i class="fa-solid fa-rotate" title="{{clashLoc 'CLASH.MultiTarget.Rerolled'}}"></i>{{/if}}
+        </span>
+      </div>
+      <span class="clash-multi-row-state">
+        {{#if applied}}<i class="fa-solid fa-check"></i> {{clashLoc "CLASH.Chat.Applied"}}{{else}}{{#if passed}}<i class="fa-solid fa-shield-halved"></i>{{/if}}{{/if}}
+      </span>
+    </div>
+    {{#if rollHTML}}
+    <details class="clash-multi-roll-details">
+      <summary>{{formula}}</summary>
+      {{{rollHTML}}}
+    </details>
+    {{/if}}
+    {{/each}}
+  </div>
+
+  <p class="clash-multi-summary">{{summary}}</p>
+  {{#if allDefended}}<p class="clash-outcome">{{clashLoc "CLASH.MultiTarget.AllDefended"}}</p>{{/if}}
+  <p class="clash-hint">{{clashLoc "CLASH.MultiTarget.ResultHint"}}</p>
+</div>

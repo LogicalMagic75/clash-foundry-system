@@ -1,5 +1,8 @@
 import { CLASH } from "../config.mjs";
+import { CREATION_SKILL_COUNT } from "../creation.mjs";
 import { ClashRoller } from "./clash-roller.mjs";
+import { CharacterWizard } from "./character-wizard.mjs";
+import { NpcWizard } from "./npc-wizard.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -36,7 +39,11 @@ export class ClashCharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2
       useShine: ClashCharacterSheet.#onUseShine,
       resetShine: ClashCharacterSheet.#onResetShine,
       markSuccess: ClashCharacterSheet.#onMarkSuccess,
-      breakthrough: ClashCharacterSheet.#onBreakthrough
+      breakthrough: ClashCharacterSheet.#onBreakthrough,
+      openCreationWizard: ClashCharacterSheet.#onOpenCreationWizard,
+      reopenCreationWizard: ClashCharacterSheet.#onReopenCreationWizard,
+      openNpcWizard: ClashCharacterSheet.#onOpenNpcWizard,
+      toggleCreationMode: ClashCharacterSheet.#onToggleCreationMode
     }
   };
 
@@ -111,6 +118,9 @@ export class ClashCharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2
     }
 
     const equipment = actor.items.filter(i => i.type === "equipment").sort((a, b) => a.name.localeCompare(b.name));
+    // Finished only when the wizard (or GM) flagged it AND the six starting skills exist;
+    // a character with fewer than the allowed skills is still unfinished.
+    const creationFinished = system.creationComplete === true && skills.length >= CREATION_SKILL_COUNT;
 
     return {
       ...context,
@@ -120,6 +130,10 @@ export class ClashCharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2
       isCharacter: actor.type === "character",
       isNPC: actor.type === "npc",
       editable: this.isEditable,
+      isGM: game.user.isGM,
+      creationMode: actor.getFlag("clash-system", "creationMode") === true,
+      showCreationWizard: actor.type === "character" && this.isEditable && !creationFinished,
+      canReopenCreationWizard: actor.type === "character" && game.user.isGM && creationFinished,
       attributes,
       injury,
       injuryPenalty: system.injuryPenalty,
@@ -132,7 +146,7 @@ export class ClashCharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2
       advancementSkills: skills.map(s => ({
         item: s,
         pool: `${s.system.level}${actor.attributeDie(s.system.attribute)}`,
-        canBreakthrough: (s.system.successes ?? 0) > 0
+        canBreakthrough: Boolean(s.system.success) && !s.system.breakthrough
       })),
       powerLevels: actor.type === "npc"
         ? Object.entries(CLASH.powerLevels).map(([key, cfg]) => ({
@@ -371,7 +385,9 @@ export class ClashCharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2
     const confirmed = await foundry.applications.api.DialogV2.confirm({
       window: { title: game.i18n.localize("CLASH.Rest.CoreRest") },
       content: `<p>${game.i18n.localize("CLASH.Rest.CoreRestConfirm")}</p>`,
-      rejectClose: false
+      rejectClose: false,
+      // V14's confirm helper makes No the default; make Enter confirm the rest.
+      no: { default: false }
     });
     if (confirmed) await this.actor.coreRest();
   }
@@ -396,13 +412,38 @@ export class ClashCharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2
 
   static async #onMarkSuccess(event, target) {
     const item = this.actor.items.get(target.closest("[data-item-id]")?.dataset.itemId);
-    const delta = Number(target.dataset.delta) || 1;
-    await item?.markSuccess(delta);
+    if (item) await item.markSuccess(!item.system.success);
   }
 
   static async #onBreakthrough(event, target) {
     const item = this.actor.items.get(target.closest("[data-item-id]")?.dataset.itemId);
     if (item) await ClashRoller.breakthrough(this.actor, item);
+  }
+
+  static async #onOpenCreationWizard() {
+    await CharacterWizard.open(this.actor);
+  }
+
+  static async #onReopenCreationWizard() {
+    if (!game.user.isGM) return;
+    const confirmed = await foundry.applications.api.DialogV2.confirm({
+      window: { title: game.i18n.localize("CLASH.Creation.Title") },
+      content: `<p>${game.i18n.localize("CLASH.Creation.ReopenConfirm")}</p>`,
+      rejectClose: false
+    });
+    if (!confirmed) return;
+    await this.actor.update({ "system.creationComplete": false });
+    await CharacterWizard.open(this.actor);
+  }
+
+  static async #onOpenNpcWizard() {
+    if (!game.user.isGM) return;
+    await NpcWizard.open(this.actor);
+  }
+
+  static async #onToggleCreationMode(event, target) {
+    if (!game.user.isGM) return;
+    await this.actor.setFlag("clash-system", "creationMode", target.checked === true);
   }
 }
 

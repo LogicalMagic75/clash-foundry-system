@@ -1,0 +1,67 @@
+<div class="clash-card clash-multi-card clash-called-card">
+  <header class="clash-card-header">
+    <i class="fa-solid fa-bullhorn"></i>
+    <h3>{{#if label}}{{label}}{{else}}{{clashLoc "CLASH.Called.Title"}}{{/if}}</h3>
+    <span class="clash-secret-badge">{{clashLoc "CLASH.Called.Public"}}</span>
+  </header>
+
+  <div class="clash-multi-attack clash-called-opposition">
+    <span class="clash-multi-attack-name"><i class="fa-solid fa-mountain"></i> {{oppositionName}}</span>
+    {{#if held}}
+    <span class="clash-multi-formula">{{oppositionFormula}}</span>
+    {{else}}
+    <span class="clash-multi-total">{{oppositionTotal}}</span>
+    {{/if}}
+  </div>
+
+  {{#if shineBy}}
+  <p class="clash-hint clash-called-shine"><i class="fa-solid fa-star"></i> {{clashLoc "CLASH.Called.ShineDeclared"}}</p>
+  {{/if}}
+
+  <div class="clash-multi-rows">
+    {{#each rows}}
+    <div class="clash-multi-row {{#if ready}}ready{{/if}}">
+      <img class="clash-multi-row-img" src="{{img}}" alt=""/>
+      <div class="clash-multi-row-main">
+        <span class="clash-multi-row-name">{{name}}</span>
+        {{#if shine}}
+        <span class="clash-multi-row-detail clash-called-shine"><i class="fa-solid fa-star"></i> {{clashLoc "CLASH.Called.ShineAutomatic"}}</span>
+        {{else}}
+          {{#if ready}}
+          <span class="clash-multi-row-detail">{{skillName}} &bull; {{formula}}</span>
+          {{else}}
+          <span class="clash-called-buttons">
+            <button type="button" class="clash-multi-button" data-clash-action="respond-called-clash" data-actor-uuid="{{uuid}}">
+              <i class="fa-solid fa-dice"></i> {{clashLoc "CLASH.Called.Respond"}}
+            </button>
+            {{#if canShine}}
+            <button type="button" class="clash-multi-button clash-called-shine-button" data-clash-action="shine-called-clash" data-actor-uuid="{{uuid}}">
+              <i class="fa-solid fa-star"></i> {{clashLoc "CLASH.Called.Shine"}}
+            </button>
+            {{/if}}
+          </span>
+          {{/if}}
+        {{/if}}
+      </div>
+      {{#if ready}}<span class="clash-multi-row-state"><i class="fa-solid fa-lock"></i></span>{{/if}}
+    </div>
+    {{/each}}
+  </div>
+
+  <p class="clash-multi-summary">{{clashLoc "CLASH.Called.Progress"}}: {{readyCount}} / {{totalCount}}</p>
+
+  {{#if resolved}}
+  <p class="clash-outcome">{{clashLoc "CLASH.Called.CardResolved"}}</p>
+  {{else}}
+    {{#if allReady}}
+    <p class="clash-hint">{{clashLoc "CLASH.Called.RollingNow"}}</p>
+    {{else}}
+    <p class="clash-hint">{{clashLoc "CLASH.Called.CardHint"}}</p>
+      {{#if readyCount}}
+      <button type="button" class="clash-multi-button" data-gm-only data-clash-action="resolve-called-clash">
+        <i class="fa-solid fa-dice"></i> {{clashLoc "CLASH.Called.Resolve"}}
+      </button>
+      {{/if}}
+    {{/if}}
+  {{/if}}
+</div>

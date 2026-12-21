@@ -1,0 +1,27 @@
+<div class="clash-card clash-skill-request">
+  <header class="clash-card-header">
+    <img src="{{actorImg}}" alt=""/>
+    <h3><i class="fa-solid fa-lock"></i> {{title}}</h3>
+  </header>
+  <p class="clash-request-actor">{{actorName}}{{#if itemName}} &middot; {{itemName}}{{/if}}</p>
+  <p class="clash-request-operation">{{operationLabel}}</p>
+  {{#if rows.length}}
+  <ul class="clash-request-changes">
+    {{#each rows}}
+    <li>
+      <strong>{{label}}</strong>
+      {{#if from}}<span class="from">{{from}}</span> <i class="fa-solid fa-arrow-right"></i>{{/if}}
+      <span class="to">{{to}}</span>
+    </li>
+    {{/each}}
+  </ul>
+  {{/if}}
+  <div class="clash-request-buttons">
+    <button type="button" data-clash-action="approve-skill" data-gm-only>
+      <i class="fa-solid fa-check"></i> {{approveLabel}}
+    </button>
+    <button type="button" data-clash-action="deny-skill" data-gm-only>
+      <i class="fa-solid fa-times"></i> {{denyLabel}}
+    </button>
+  </div>
+</div>

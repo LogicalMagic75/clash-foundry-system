@@ -1,4 +1,10 @@
 import { CLASH, injuryLabelKeyForLevel } from "../config.mjs";
+import {
+  gatedAttributePaths,
+  inCreationMode,
+  isAuthorizedChange,
+  requestAttributeUpdate
+} from "../permissions.mjs";
 
 /**
  * The CLASH Actor document.
@@ -219,6 +225,17 @@ export class ClashActor extends Actor {
   /* -------------------------------------------- */
   /*  Lifecycle                                   */
   /* -------------------------------------------- */
+
+  /** @override */
+  async _preUpdate(changed, options, user) {
+    const allowed = await super._preUpdate(changed, options, user);
+    if (allowed === false) return false;
+    if (isAuthorizedChange({ isGM: game.user.isGM, creationMode: inCreationMode(this), options })) return;
+    if (!gatedAttributePaths(changed).length) return;
+    await requestAttributeUpdate(this, changed);
+    ui.notifications.info(game.i18n.localize("CLASH.Permission.Sent"));
+    return false;
+  }
 
   /** @override */
   async _preCreate(data, options, user) {

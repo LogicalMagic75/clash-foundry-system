@@ -1,7 +1,7 @@
 # AGENTS.md — CLASH: The Opposed-Roll, Skill-Based RPG System (Foundry VTT V14)
 
 ## 1. Environment, Documentation Map & Authority
-- **Target Platform:** Foundry VTT **Version 14** (installed 14.365.0). `system.json` still declares `minimum`/`verified` `13`, so V13 remains nominally supported until that is raised deliberately.
+- **Target Platform:** Foundry VTT **Version 14** (installed 14.365.0). V14 only: `system.json` declares `minimum`/`verified` `14`.
 - **Language & Modules:** Pure ES Modules (`.mjs`), Handlebars templates (`.hbs`), and CSS3. Do not introduce TypeScript, Webpack, or heavy build steps unless explicitly requested.
 
 ### Documentation map — one owner per topic
@@ -61,6 +61,6 @@ Only the points most often gotten wrong are listed here. This is not a rules sou
   2. The corresponding `.hbs` sheet template and `.css` styles,
   3. `lang/en.json` keys, and
   4. Any roll dialog or chat card logic that consumes that field.
-- **Verify before committing:** run `npm test` (rule constants, compendium content, manifest paths, localization keys, forbidden legacy APIs, and module syntax) and `npm run build:packs` after editing `packs-src/`. The tests never load Foundry, so UI and runtime behavior still need an in-world `F5` playtest.
+- **Verify before committing:** run `npm test` (rule constants, compendium content, manifest paths, localization keys, forbidden legacy APIs, and module syntax) and `npm run build:packs` after editing `packs-src/`. Compiled `packs/` are build output and are not committed; run `npm run build:packs` after cloning before launching the system or running the tests. The tests never load Foundry, so UI and runtime behavior still need an in-world `F5` playtest.
 - Summarize every modified file path at the end of a multi-file change so it can be tested immediately in Foundry VTT.
 - **Single-source the documentation:** When a change alters rules, API usage, or code behavior, update the owning document from the map in §1. Do not add a new summary document or restate the rules in code comments.

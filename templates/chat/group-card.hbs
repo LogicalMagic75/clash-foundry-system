@@ -10,7 +10,9 @@
   </header>
   {{#if targetName}}
   <p class="clash-card-target">{{clashLoc "CLASH.Chat.Targeting"}} <strong>{{targetName}}</strong></p>
-  {{/if}}
+  {{else}}{{#if oppositionLabel}}
+  <p class="clash-card-target">{{clashLoc "CLASH.Chat.Opposition"}} <strong>{{oppositionLabel}}</strong></p>
+  {{/if}}{{/if}}
   {{#if hasBurns}}{{> "systems/clash-system/templates/chat/burn-tags.hbs" burns=burns}}{{/if}}
   <div class="clash-held-pool">
     <i class="fa-solid fa-hand-fist"></i>

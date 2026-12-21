@@ -1,0 +1,63 @@
+<div class="clash-secret-config clash-multi-config">
+  <p class="clash-hint">{{clashLoc "CLASH.MultiTarget.Hint"}}</p>
+
+  <div class="form-group">
+    <label>{{clashLoc "CLASH.MultiTarget.Challenge"}}</label>
+    <input type="text" name="label" placeholder="{{clashLoc 'CLASH.MultiTarget.ChallengePlaceholder'}}"/>
+  </div>
+
+  <div class="form-group">
+    <label>{{clashLoc "CLASH.MultiTarget.Attacker"}}</label>
+    <input type="text" name="attackerName" placeholder="{{clashLoc 'CLASH.MultiTarget.AttackerPlaceholder'}}"/>
+  </div>
+
+  <fieldset class="clash-secret-opposition">
+    <legend><i class="fa-solid fa-burst"></i> {{clashLoc "CLASH.MultiTarget.AttackTotal"}}</legend>
+
+    <div class="form-group slim">
+      <label title="{{clashLoc 'CLASH.MultiTarget.TotalHint'}}">{{clashLoc "CLASH.MultiTarget.FixedTotal"}}</label>
+      <input type="number" name="total" step="1" placeholder="{{clashLoc 'CLASH.MultiTarget.RollPool'}}"/>
+    </div>
+    <p class="clash-hint">{{clashLoc "CLASH.MultiTarget.TotalHint"}}</p>
+
+    <div class="form-group slim">
+      <label>{{clashLoc "CLASH.MultiTarget.Dice"}}</label>
+      <input type="number" name="count" value="3" min="1" max="12" step="1"/>
+    </div>
+    <div class="form-group slim">
+      <label>{{clashLoc "CLASH.MultiTarget.Die"}}</label>
+      <select name="die">
+        {{#each dieSteps}}
+        <option value="{{this}}" {{#if (clashEq this "d8")}}selected{{/if}}>{{this}}</option>
+        {{/each}}
+      </select>
+    </div>
+    <div class="form-group slim">
+      <label>{{clashLoc "CLASH.MultiTarget.Modifier"}}</label>
+      <input type="number" name="modifier" value="0" step="1"/>
+    </div>
+    <div class="clash-pool-line">
+      <label>{{clashLoc "CLASH.Roll.Pool"}}</label>
+      <span class="clash-pool-value" data-pool-preview>{{defaultPool}}</span>
+    </div>
+  </fieldset>
+
+  <fieldset class="clash-secret-characters">
+    <legend><i class="fa-solid fa-users"></i> {{clashLoc "CLASH.MultiTarget.SelectCharacters"}}</legend>
+    <div class="clash-secret-list">
+      {{#each characters}}
+      <label class="clash-secret-row">
+        <input type="checkbox" name="actors" value="{{uuid}}" {{#if checked}}checked{{/if}}/>
+        <img src="{{img}}" alt=""/>
+        <span class="clash-secret-name">{{name}}</span>
+        {{#if npc}}
+        <span class="clash-secret-unowned">{{clashLoc "CLASH.MultiTarget.Npc"}}</span>
+        {{else}}
+        {{#unless playerOwned}}<span class="clash-secret-unowned">{{clashLoc "CLASH.MultiTarget.Unowned"}}</span>{{/unless}}
+        {{/if}}
+        {{#if penalty}}<span class="clash-multi-penalty" title="{{clashLoc 'CLASH.Injury.PenaltyHint'}}">&minus;{{penalty}}</span>{{/if}}
+      </label>
+      {{/each}}
+    </div>
+  </fieldset>
+</div>
