@@ -48,6 +48,10 @@ test("isPoolFormula accepts plain CLASH pools and rejects arbitrary formulas", (
   assert.equal(isPoolFormula("3d8 + 2d6"), false);
   assert.equal(isPoolFormula(""), false);
   assert.equal(isPoolFormula(null), false);
+  assert.equal(isPoolFormula("99d20"), true);
+  assert.equal(isPoolFormula("100d20"), false);
+  assert.equal(isPoolFormula("2d6 + 999"), true);
+  assert.equal(isPoolFormula("2d6 + 1000"), false);
 });
 
 test("scaleTargetCap allows four enemies per Scale charge", () => {

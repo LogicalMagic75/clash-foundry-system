@@ -525,6 +525,8 @@ Opposition comes from the dialog, not from `game.user.targets` directly: targete
 
 `#resolveClash` accepts an optional `{ defender }` for a defender the GM picked on an open card; the display name then comes from that actor instead of the card.
 
+`flags.formula` is validated with `isPoolFormula()` before it is evaluated (and again inside `evaluatePool()`): a card with a malformed pool is refused with a warning instead of being handed to the Roll parser. This is a safety check, not an integrity boundary - the table trusts the players not to falsify their cards.
+
 **Open opposition:** `resolveOpposition(message)` (GM only) handles the card's **Set Opposition / Set Task Pool** button. Environmental cards call `#promptTaskPool`. GM-decides cards call `#promptOppositionChoice` (`templates/dialog/opposition-dialog.hbs`) to pick a defending actor, an opposing task pool, or to let the roll stand unopposed. `#resolveTaskClash` runs the same simultaneous/reroll loop against a task formula (no damage; only the attacker can mark success), and `#resolveUnopposed` posts the held roll with a "GM allowed an unopposed roll" note. Both mark the original card resolved.
 
 **Permission note:** the result message is created by the **defender's** client (speaker = defender). The attacker's pending card is updated only if that user owns it; otherwise the card stays visually pending until `renderChatMessageHTML` sees a result via `findResult` and disables the button.

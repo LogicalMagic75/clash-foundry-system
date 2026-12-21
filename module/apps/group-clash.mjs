@@ -5,7 +5,7 @@ import { SYS } from "../constants.mjs";
 import { CLASH, severityForDamage, dieSize } from "../config.mjs";
 import { promptDefenseOpposition } from "./defense-prompt.mjs";
 import { OppositionDialog } from "./opposition-dialog.mjs";
-import { evaluatePool, findResult } from "./roll-utils.mjs";
+import { evaluatePool, findResult, validPoolFormula } from "./roll-utils.mjs";
 
 const TEMPLATES = {
   groupCard: `systems/${SYS}/templates/chat/group-card.hbs`,
@@ -143,6 +143,7 @@ export class GroupClash {
     const flags = message.flags[SYS];
     if (!flags || flags.card !== "group") return;
     if (!game.user.isGM) return;
+    if (!validPoolFormula(flags.formula)) return;
     if (flags.resolved || findResult(message.id)) {
       return ui.notifications.warn(game.i18n.localize("CLASH.Warn.AlreadyResolved"));
     }

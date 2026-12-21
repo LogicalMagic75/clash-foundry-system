@@ -7,7 +7,7 @@ import { attributeRoll } from "../dice-appearance.mjs";
 import { promptDefenseOpposition } from "./defense-prompt.mjs";
 import { OppositionDialog } from "./opposition-dialog.mjs";
 import { RollDialog } from "./roll-dialog.mjs";
-import { evaluatePool, findResult } from "./roll-utils.mjs";
+import { evaluatePool, findResult, validPoolFormula } from "./roll-utils.mjs";
 
 const TEMPLATES = {
   rollCard: `systems/${SYS}/templates/chat/roll-card.hbs`,
@@ -27,6 +27,7 @@ export class OpposedClash {
   static async rollDefense(message) {
     const flags = message.flags[SYS];
     if (!flags || flags.card !== "attack") return;
+    if (!validPoolFormula(flags.formula)) return;
 
     // Guard against double resolution.
     if (flags.resolved || findResult(message.id)) {
@@ -167,6 +168,7 @@ export class OpposedClash {
     if (!flags || flags.card !== "attack") return;
     if (flags.oppositionKind !== "gm" && flags.oppositionKind !== "environmental") return;
     if (!game.user.isGM) return;
+    if (!validPoolFormula(flags.formula)) return;
     if (flags.resolved || findResult(message.id)) {
       return ui.notifications.warn(game.i18n.localize("CLASH.Warn.AlreadyResolved"));
     }

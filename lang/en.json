@@ -729,6 +729,7 @@
       "MaxEquipped": "Only {max} active items may be equipped at once. Unequip something first.",
       "NoUses": "{name} has no uses remaining.",
       "AlreadyResolved": "This CLASH has already been resolved.",
+      "InvalidPool": "This card has an invalid dice pool and cannot be resolved.",
       "TargetMissing": "The target of this CLASH could not be found.",
       "NotDefenderOwner": "Only the defender's owner (or the GM) may roll their defense.",
       "SkillMissing": "That skill no longer exists.",

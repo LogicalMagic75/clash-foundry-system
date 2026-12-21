@@ -22,7 +22,7 @@ export function actorPoolFormula(die, penalty = 0) {
   return poolFormula(1, die, -injury);
 }
 
-const POOL_FORMULA = /^\d{1,2}d(?:4|6|8|10|12|20)(?:\s*[+-]\s*\d+)?$/;
+const POOL_FORMULA = /^\d{1,2}d(?:4|6|8|10|12|20)(?:\s*[+-]\s*\d{1,3})?$/;
 
 /** Whether a pool formula relayed between clients is a plain CLASH dice pool. */
 export function isPoolFormula(formula) {
