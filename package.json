@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "build:packs": "node scripts/build-packs.mjs",
+    "lint": "node --test tests/syntax.test.mjs",
     "test": "node --test",
     "verify": "npm run build:packs && npm test"
   },
