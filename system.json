@@ -2,7 +2,7 @@
   "id": "clash-system",
   "title": "CLASH — The Opposed-Roll RPG",
   "description": "The official Foundry VTT system for CLASH: The Opposed-Roll, Skill-Based RPG System. Automated opposed CLASH rolls, Burns, injuries, and per-round initiative.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "compatibility": {
     "minimum": "14",
     "verified": "14"
