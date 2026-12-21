@@ -1108,6 +1108,7 @@ Use this list when a “bug” is actually a missing feature, or when adding aut
 | `module/apps/item-sheet.mjs` | Skill/equipment ApplicationV2 sheets |
 | `module/apps/clash-roller.mjs` | Opposed/group/treatment/breakthrough resolution flows |
 | `module/apps/roll-dialog.mjs` | Shared skill/pool configuration dialog (`RollDialog`) |
+| `module/apps/opposition-dialog.mjs` | GM opposition / task-pool dialog (`OppositionDialog`) |
 | `module/pools.mjs` | Pure pool, Scale and target-selection helpers |
 | `module/utils.mjs` | Serialized card queue and localized select options |
 | `module/apps/called-clash.mjs` | GM-called public CLASH card, player responses, Shine, combined resolution |
