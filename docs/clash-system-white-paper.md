@@ -1,7 +1,7 @@
 # CLASH Foundry VTT System — Maintainer White Paper
 
 **System:** CLASH — The Opposed-Roll RPG (`clash-system`)  
-**Foundry:** ApplicationV2 / TypeDataModel APIs (introduced in V13; the target version is set in `AGENTS.md` §1)  
+**Foundry:** ApplicationV2 / TypeDataModel APIs (V14; the target version is set in `AGENTS.md` §1)  
 **Code version:** 1.0.0  
 **Audience:** anyone who needs to change rules, fix bugs, or add features
 
@@ -199,7 +199,7 @@ Finishing replaces the NPC's Attribute dice and Skill list with the reviewed res
 | Piece | Choice | Why it matters |
 |-------|--------|----------------|
 | Language | ES modules (`.mjs`) | No transpile; Foundry loads `esmodules` from `system.json` |
-| Foundry APIs | v13 ApplicationV2, DialogV2, TypeDataModel | Do **not** use AppV1 `ActorSheet` / `FormApplication` |
+| Foundry APIs | V14 ApplicationV2, DialogV2, TypeDataModel | Do **not** use AppV1 `ActorSheet` / `FormApplication` |
 | Templates | Handlebars (`.hbs`) | Rendered via `foundry.applications.handlebars` |
 | Documents | `Actor`, `Item`, `Combat`, `Combatant` subclasses | Registered in `init` |
 | Data | `foundry.abstract.TypeDataModel` | Schema + `prepareDerivedData` |
@@ -650,7 +650,7 @@ A `preCreateChatMessage` hook enforces the broadcast: while the spotlight is on,
 ## 10. Chat cards, flags, and sockets
 
 **File:** `module/chat.mjs`  
-**Hook:** `renderChatMessageHTML` (v13 HTML element, not jQuery `renderChatMessage`).
+**Hook:** `renderChatMessageHTML` (V14 HTML element, not jQuery `renderChatMessage`).
 
 ### 10.1 Card types (`flags["clash-system"].card`)
 
@@ -1071,7 +1071,7 @@ Use this list when a “bug” is actually a missing feature, or when adding aut
 - **Clone** embedded arrays before `update`.
 - **GM checks** in chat actions; don’t rely on CSS hiding.
 - **Tie rerolls** always have `guard < 20`.
-- **Evaluate rolls** with `await roll.evaluate()` (Foundry v13 async).
+- **Evaluate rolls** with `await roll.evaluate()` (Foundry V14 async).
 - After logic changes, reload the world. After pack JSON changes, compile packs then reload.
 - Prefer extending `ClashActor` / `ClashRoller` over putting rules in templates.
 
