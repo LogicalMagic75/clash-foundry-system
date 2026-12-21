@@ -20,9 +20,12 @@ test("the system manifest is well formed", () => {
   assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
   assert.ok(manifest.title && manifest.description);
   assert.ok(Array.isArray(manifest.authors) && manifest.authors.length > 0);
-  assert.equal(typeof manifest.compatibility?.minimum, "string");
-  assert.equal(typeof manifest.compatibility?.verified, "string");
+  assert.match(manifest.compatibility?.minimum ?? "", /^14(\.|$)/, "the system targets V14 only");
+  assert.match(manifest.compatibility?.verified ?? "", /^14(\.|$)/);
   assert.equal(typeof manifest.socket, "boolean");
+  // Runtime contracts that static code does not otherwise prove.
+  assert.equal(manifest.socket, true, "the socket relay needs the manifest socket flag");
+  assert.equal(manifest.primaryTokenAttribute, "burn", "the token bar reads system.burn");
 });
 
 test("the manifest points at files that exist", () => {
@@ -72,6 +75,12 @@ test("every template referenced by code or a partial exists", () => {
     if (!exists(template)) missing.push(`${template} (${[...files].join(", ")})`);
   }
   assert.deepEqual(missing, []);
+});
+
+test("every template file is referenced by code or a partial", () => {
+  const referenced = referencedTemplates();
+  const orphans = walk("templates").filter(file => file.endsWith(".hbs") && !referenced.has(file));
+  assert.deepEqual(orphans, []);
 });
 
 test("the documentation map points at real files", () => {

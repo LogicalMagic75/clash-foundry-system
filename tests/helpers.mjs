@@ -79,6 +79,9 @@ export function quotedLocalizationKeys() {
 
 /**
  * Every `templates/...hbs` path referenced from module code or another template.
+ *
+ * Paths are usually built as `` `systems/${SYS}/templates/...` ``, so match the
+ * stable `templates/...hbs` suffix instead of requiring a fully literal string.
  * @returns {Map<string, Set<string>>} path -> files that reference it
  */
 export function referencedTemplates() {
@@ -86,8 +89,8 @@ export function referencedTemplates() {
   for (const file of [...walk("module"), ...walk("templates")]) {
     if (!/\.(mjs|hbs)$/.test(file)) continue;
     const text = readText(file);
-    for (const match of text.matchAll(/["']((?:systems\/clash-system\/)?templates\/[A-Za-z0-9_./-]+\.hbs)["']/g)) {
-      const template = match[1].replace(/^systems\/clash-system\//, "");
+    for (const match of text.matchAll(/templates\/[A-Za-z0-9_./-]+\.hbs/g)) {
+      const template = match[0];
       if (!usage.has(template)) usage.set(template, new Set());
       usage.get(template).add(file);
     }
