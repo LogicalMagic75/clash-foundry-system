@@ -1,7 +1,7 @@
+import { SYS } from "../constants.mjs";
 import { CLASH } from "../config.mjs";
 import { selectOptions } from "../utils.mjs";
 
-const SYS = "clash-system";
 const CARD = `systems/${SYS}/templates/chat/training-card.hbs`;
 const DIALOG = `systems/${SYS}/templates/dialog/training-dialog.hbs`;
 

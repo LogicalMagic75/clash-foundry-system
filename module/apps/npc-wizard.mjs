@@ -1,3 +1,4 @@
+import { SYS } from "../constants.mjs";
 import { CLASH } from "../config.mjs";
 import { plainDescription } from "../creation.mjs";
 import {
@@ -12,7 +13,6 @@ import {
 } from "../npc-creation.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
-const SYS = "clash-system";
 
 /** Wizard pages, in order. */
 const STEPS = ["power", "attributes", "skills", "review"];

@@ -4,6 +4,7 @@ import { existsSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { ROOT, readJSON, readText, referencedTemplates, walk } from "./helpers.mjs";
+import { SYS } from "../module/constants.mjs";
 
 const manifest = readJSON("system.json");
 
@@ -17,6 +18,7 @@ function git(args) {
 
 test("the system manifest is well formed", () => {
   assert.equal(manifest.id, "clash-system");
+  assert.equal(manifest.id, SYS, "module/constants.mjs must match the manifest id");
   assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
   assert.ok(manifest.title && manifest.description);
   assert.ok(Array.isArray(manifest.authors) && manifest.authors.length > 0);

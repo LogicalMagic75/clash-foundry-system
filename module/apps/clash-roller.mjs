@@ -1,3 +1,4 @@
+import { SYS } from "../constants.mjs";
 import { CLASH } from "../config.mjs";
 import { scaleTargetCap, selectScaleTargets } from "../pools.mjs";
 import { attemptBreakthrough } from "./breakthrough.mjs";
@@ -6,7 +7,6 @@ import { OpposedClash } from "./opposed-clash.mjs";
 import { RollDialog } from "./roll-dialog.mjs";
 import { resolveTreatment } from "./treatment.mjs";
 
-const SYS = "clash-system";
 const TEMPLATES = {
   rollCard: `systems/${SYS}/templates/chat/roll-card.hbs`,
   attackCard: `systems/${SYS}/templates/chat/attack-card.hbs`

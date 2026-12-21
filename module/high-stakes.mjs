@@ -11,9 +11,9 @@
  * a socket event updates every connected client immediately.
  */
 
-const SYS = "clash-system";
 
 /** Live local state, kept in step with the world setting and the socket. */
+import { SYS } from "./constants.mjs";
 let active = false;
 
 export class HighStakes {

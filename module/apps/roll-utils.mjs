@@ -1,9 +1,9 @@
 /**
  * Roll primitives shared by the CLASH resolution modules.
  */
+import { SYS } from "../constants.mjs";
 import { attributeRoll } from "../dice-appearance.mjs";
 
-const SYS = "clash-system";
 
 /**
  * Evaluate a pool formula, attributed to its actor when one is known.

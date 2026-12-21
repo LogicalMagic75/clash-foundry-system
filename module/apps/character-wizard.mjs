@@ -1,3 +1,4 @@
+import { SYS } from "../constants.mjs";
 import { CLASH } from "../config.mjs";
 import {
   CREATION_MAX_DIE,
@@ -15,7 +16,6 @@ import {
 } from "../creation.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
-const SYS = "clash-system";
 
 /** Wizard pages, in order. */
 const STEPS = ["concept", "attributes", "path", "skills", "review"];

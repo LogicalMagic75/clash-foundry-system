@@ -1,6 +1,6 @@
+import { SYS } from "../constants.mjs";
 import { expectedInitiative, groupOf, initiativeFormula, initiativePool } from "../initiative.mjs";
 
-const SYS = "clash-system";
 const TEMPLATE = `systems/${SYS}/templates/dialog/initiative-group-dialog.hbs`;
 
 /**

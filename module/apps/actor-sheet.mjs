@@ -1,3 +1,4 @@
+import { SYS } from "../constants.mjs";
 import { CLASH } from "../config.mjs";
 import { CREATION_SKILL_COUNT } from "../creation.mjs";
 import { ClashRoller } from "./clash-roller.mjs";
@@ -7,7 +8,6 @@ import { NpcWizard } from "./npc-wizard.mjs";
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
 
-const SYS = "clash-system";
 
 /**
  * The CLASH character sheet (ApplicationV2).

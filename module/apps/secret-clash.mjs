@@ -1,8 +1,8 @@
+import { SYS } from "../constants.mjs";
 import { CLASH } from "../config.mjs";
 import { attributeRoll } from "../dice-appearance.mjs";
 import { actorPoolFormula, poolFormula } from "../pools.mjs";
 
-const SYS = "clash-system";
 const TEMPLATES = {
   dialog: `systems/${SYS}/templates/dialog/secret-clash-dialog.hbs`,
   card: `systems/${SYS}/templates/chat/secret-clash-card.hbs`

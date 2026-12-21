@@ -8,7 +8,7 @@
  * change with GM permissions.
  */
 
-const SYS = "clash-system";
+import { SYS } from "./constants.mjs";
 const TEMPLATE = `systems/${SYS}/templates/chat/skill-request-card.hbs`;
 
 /** The attribute update paths a GM may approve. */

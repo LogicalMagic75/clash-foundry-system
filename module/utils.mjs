@@ -24,6 +24,19 @@ export async function serialize(queue, key, work) {
 }
 
 /**
+ * Claim a keyed guard, returning its release function, or null when another
+ * run already holds the key. The caller releases in a `finally` block.
+ * @param {Set<string>} guard
+ * @param {string} key
+ * @returns {(() => void)|null}
+ */
+export function acquire(guard, key) {
+  if (guard.has(key)) return null;
+  guard.add(key);
+  return () => guard.delete(key);
+}
+
+/**
  * Build localized select options from a config record.
  * @param {Record<string, string>} record  Value -> localization key.
  * @param {string} current               The selected value.

@@ -1,10 +1,10 @@
+import { SYS } from "../constants.mjs";
 import { CLASH } from "../config.mjs";
 import { selectOptions } from "../utils.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ItemSheetV2 } = foundry.applications.sheets;
 
-const SYS = "clash-system";
 
 /**
  * Shared item sheet behavior.

@@ -1,9 +1,9 @@
+import { SYS } from "../constants.mjs";
 import {
   compareInitiative, groupOf, hasInitiative, initiativeFormula, initiativePool, pendingInitiative, pickGroupRoller
 } from "../initiative.mjs";
 import { attributeRoll } from "../dice-appearance.mjs";
 
-const SYS = "clash-system";
 
 /**
  * Post one automatic initiative roll to chat, the way Foundry posts a core

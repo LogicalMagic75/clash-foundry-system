@@ -1,11 +1,11 @@
 /**
  * The skill/pool configuration dialog shared by every CLASH roll.
  */
+import { SYS } from "../constants.mjs";
 import { CLASH } from "../config.mjs";
 import { attributeRoll } from "../dice-appearance.mjs";
 import { selectScaleTargets } from "../pools.mjs";
 
-const SYS = "clash-system";
 const TEMPLATES = {
   rollDialog: `systems/${SYS}/templates/dialog/roll-dialog.hbs`
 };

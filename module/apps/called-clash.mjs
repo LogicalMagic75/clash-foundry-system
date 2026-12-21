@@ -1,10 +1,10 @@
+import { SYS } from "../constants.mjs";
 import { CLASH } from "../config.mjs";
 import { attributeRoll } from "../dice-appearance.mjs";
 import { isPoolFormula, poolFormula } from "../pools.mjs";
-import { serialize } from "../utils.mjs";
+import { acquire, serialize } from "../utils.mjs";
 import { ClashRoller } from "./clash-roller.mjs";
 
-const SYS = "clash-system";
 const TEMPLATES = {
   dialog: `systems/${SYS}/templates/dialog/called-clash-dialog.hbs`,
   card: `systems/${SYS}/templates/chat/called-clash-card.hbs`,
@@ -253,9 +253,8 @@ export class CalledClash {
       return ui.notifications.warn(game.i18n.localize("CLASH.Called.NotOwner"));
     }
 
-    const guardKey = `${message.id}:${actorUuid}`;
-    if (this.#choosing.has(guardKey)) return null;
-    this.#choosing.add(guardKey);
+    const release = acquire(this.#choosing, `${message.id}:${actorUuid}`);
+    if (!release) return null;
 
     try {
       const pkg = await ClashRoller.prompt(actor, {
@@ -287,7 +286,7 @@ export class CalledClash {
       ui.notifications.info(game.i18n.localize("CLASH.Called.ChoiceSent"));
       return null;
     } finally {
-      this.#choosing.delete(guardKey);
+      release();
     }
   }
 

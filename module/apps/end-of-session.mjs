@@ -1,8 +1,8 @@
+import { SYS } from "../constants.mjs";
 import { chooseBreakthrough, sessionResetUpdates } from "../advancement.mjs";
 import { Training } from "./training.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
-const SYS = "clash-system";
 
 /** The single open harness, if any. */
 let instance = null;

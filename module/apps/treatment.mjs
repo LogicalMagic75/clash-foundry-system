@@ -1,10 +1,10 @@
 /**
  * Resolve a Treatment CLASH and post its result card.
  */
+import { SYS } from "../constants.mjs";
 import { CLASH } from "../config.mjs";
 import { evaluatePool } from "./roll-utils.mjs";
 
-const SYS = "clash-system";
 const TEMPLATE = `systems/${SYS}/templates/chat/treatment-card.hbs`;
 
 

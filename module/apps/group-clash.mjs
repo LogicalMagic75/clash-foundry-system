@@ -1,12 +1,12 @@
 /**
  * Group CLASH cards: a held Lead pool, joining supporters, and the GM resolution.
  */
+import { SYS } from "../constants.mjs";
 import { CLASH, severityForDamage, dieSize } from "../config.mjs";
 import { promptDefenseOpposition } from "./defense-prompt.mjs";
 import { OppositionDialog } from "./opposition-dialog.mjs";
 import { evaluatePool, findResult } from "./roll-utils.mjs";
 
-const SYS = "clash-system";
 const TEMPLATES = {
   groupCard: `systems/${SYS}/templates/chat/group-card.hbs`,
   groupResultCard: `systems/${SYS}/templates/chat/group-result-card.hbs`

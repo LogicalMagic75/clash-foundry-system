@@ -1,6 +1,7 @@
 /**
  * Opposed CLASH resolution: defense, task pools and unopposed rolls.
  */
+import { SYS } from "../constants.mjs";
 import { CLASH, severityForDamage } from "../config.mjs";
 import { attributeRoll } from "../dice-appearance.mjs";
 import { promptDefenseOpposition } from "./defense-prompt.mjs";
@@ -8,7 +9,6 @@ import { OppositionDialog } from "./opposition-dialog.mjs";
 import { RollDialog } from "./roll-dialog.mjs";
 import { evaluatePool, findResult } from "./roll-utils.mjs";
 
-const SYS = "clash-system";
 const TEMPLATES = {
   rollCard: `systems/${SYS}/templates/chat/roll-card.hbs`,
   resultCard: `systems/${SYS}/templates/chat/result-card.hbs`

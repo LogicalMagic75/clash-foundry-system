@@ -2,9 +2,9 @@
  * The GM dialog that defines opposition: a defending actor, a task pool,
  * or an unopposed roll, plus the task-pool builder both flows share.
  */
+import { SYS } from "../constants.mjs";
 import { CLASH } from "../config.mjs";
 
-const SYS = "clash-system";
 const TEMPLATE = `systems/${SYS}/templates/dialog/opposition-dialog.hbs`;
 
 export class OppositionDialog {

@@ -1,9 +1,9 @@
+import { SYS } from "./constants.mjs";
 import { ClashCombat } from "./documents/combat.mjs";
 import { buildInitiativeRows, groupOf, hasInitiative, needsInitiative } from "./initiative.mjs";
 import { ClashRoller } from "./apps/clash-roller.mjs";
 import { InitiativeGroups } from "./apps/initiative-groups.mjs";
 
-const SYS = "clash-system";
 const TEMPLATES = {
   card: `systems/${SYS}/templates/chat/initiative-card.hbs`
 };

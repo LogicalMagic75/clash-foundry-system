@@ -1,10 +1,10 @@
+import { SYS } from "./constants.mjs";
 import { ClashRoller } from "./apps/clash-roller.mjs";
 import { CalledClash } from "./apps/called-clash.mjs";
 import { MultiTargetDefense } from "./apps/multi-target-defense.mjs";
 import { Training } from "./apps/training.mjs";
 import { ATTRIBUTE_PATHS, pickPaths, SKILL_GATED_PATHS } from "./permissions.mjs";
 
-const SYS = "clash-system";
 
 /**
  * Wire interactive buttons on CLASH chat cards.

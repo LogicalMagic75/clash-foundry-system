@@ -1,6 +1,7 @@
 /**
  * CLASH — The Opposed-Roll RPG System for Foundry VTT v14.
  */
+import { SYS } from "./constants.mjs";
 import { CLASH } from "./config.mjs";
 import { CREATION_SKILL_COUNT } from "./creation.mjs";
 import { CharacterData } from "./data/character.mjs";
@@ -27,7 +28,6 @@ import { registerDiceSoNiceHooks } from "./dice-appearance.mjs";
 import { registerHotbarHooks } from "./hotbar.mjs";
 import { HighStakes, registerHighStakesHooks } from "./high-stakes.mjs";
 
-const SYS = "clash-system";
 
 Hooks.once("init", () => {
   console.log(`CLASH System | Initializing v${game.system.version}`);

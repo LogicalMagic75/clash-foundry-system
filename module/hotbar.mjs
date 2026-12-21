@@ -1,5 +1,3 @@
-const SYS = "clash-system";
-
 /**
  * Register hotbar hooks.
  *
@@ -7,6 +5,8 @@ const SYS = "clash-system";
  * macro that only toggles the item sheet. A Skill belongs to an Actor, though,
  * so its macro should roll the skill instead.
  */
+import { SYS } from "./constants.mjs";
+
 export function registerHotbarHooks() {
   Hooks.on("hotbarDrop", (hotbar, data, slot) => {
     const item = resolveDroppedItem(data);
