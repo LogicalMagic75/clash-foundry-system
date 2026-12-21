@@ -224,7 +224,7 @@ clash-system/
 │   ├── documents/           Actor / Item / Combat(ant) document classes
 │   └── apps/                ApplicationV2 sheets, dialogs and GM table tools
 ├── templates/               Handlebars: actor, item, chat, dialog, apps
-├── styles/clash.css         All UI chrome
+├── styles/                  UI chrome, split by area (base, sheets, rolls, table tools, wizard)
 ├── lang/en.json             All player-facing strings
 ├── packs-src/               Authoring JSON for compendia (edit these)
 ├── packs/                   Compiled LevelDB (generated)
@@ -244,7 +244,7 @@ clash-system/
 | Change a chat button | `module/chat.mjs` + matching chat `.hbs` |
 | Change stored fields on actors/items | matching file in `module/data/` **and** existing world data |
 | Change visible text | `lang/en.json` |
-| Change look | `styles/clash.css` |
+| Change look | `styles/*.css` |
 | Change example content / rules journal | `packs-src/*.json` then `npm run build:packs` |
 
 ---
@@ -806,7 +806,7 @@ Handlebars helpers (registered in `clash.mjs`): `clashEq`, `clashMul`, `clashLoc
 2. Add `myAction: ClashCharacterSheet.#onMyAction` to `DEFAULT_OPTIONS.actions`.
 3. Implement `static async #onMyAction(event, target) { ... }`.
 4. Add a `CLASH.*` string in `lang/en.json` and use `{{clashLoc "CLASH...."}}`.
-5. Style in `styles/clash.css` under the matching section comment.
+5. Style in the matching `styles/*.css` file under the section comment.
 
 ---
 
@@ -866,13 +866,15 @@ When adding a feature, add the strings **before** wiring the UI so you never shi
 
 `config.mjs` values that look like `"CLASH.Attribute.force"` are keys, not labels.
 
-### 13.2 `styles/clash.css`
+### 13.2 `styles/*.css`
 
-CSS variables on `:root` (`--clash-accent`, `--clash-gold`, backgrounds, success/failure). Section comments:
+CSS variables on `:root` (`--clash-accent`, `--clash-gold`, backgrounds, success/failure) live in `styles/base.css`. The manifest loads the files in this order, which preserves the original cascade:
 
-- Sheet shell, Header, Tabs
-- Main tab, Status tab, Gear tab, Advancement, Bio
-- Item sheets, Roll dialog, Chat cards, Combat tracker: initiative
+- `styles/base.css` — variables, sheet shell, header, tabs
+- `styles/sheets.css` — main/status/gear/advancement/bio tabs, End of Session, training, item sheets
+- `styles/rolls.css` — roll dialog, chat cards
+- `styles/table-tools.css` — Secret CLASH, combat tracker, High-Stakes Spotlight
+- `styles/wizard.css` — character creation wizard
 
 Chat messages get class `clash-message` from `chat.mjs`. Cards use `clash-card` plus a specific class (`clash-result-card`, `attacker-wins` / `defender-wins`, etc.).
 
@@ -1109,6 +1111,9 @@ Use this list when a “bug” is actually a missing feature, or when adding aut
 | `module/apps/clash-roller.mjs` | Opposed/group/treatment/breakthrough resolution flows |
 | `module/apps/roll-dialog.mjs` | Shared skill/pool configuration dialog (`RollDialog`) |
 | `module/apps/opposition-dialog.mjs` | GM opposition / task-pool dialog (`OppositionDialog`) |
+| `module/apps/roll-utils.mjs` | Shared pool evaluation and result-message lookup |
+| `module/apps/treatment.mjs` | Treatment CLASH resolution card |
+| `module/apps/breakthrough.mjs` | End-of-session Breakthrough attempt |
 | `module/pools.mjs` | Pure pool, Scale and target-selection helpers |
 | `module/utils.mjs` | Serialized card queue and localized select options |
 | `module/apps/called-clash.mjs` | GM-called public CLASH card, player responses, Shine, combined resolution |
@@ -1122,7 +1127,7 @@ Use this list when a “bug” is actually a missing feature, or when adding aut
 |------|----------------|
 | `system.json` | System id, compatibility, document types, packs, socket |
 | `lang/en.json` | All localized strings |
-| `styles/clash.css` | Sheet, dialog, and chat styling |
+| `styles/*.css` | Sheet, dialog, and chat styling, split by area |
 | `package.json` | `build:packs` script only |
 | `packs-src/*.json` | Skills, items, starting characters, rules journal |
 

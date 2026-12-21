@@ -1,16 +1,17 @@
 import { CLASH, severityForDamage, dieSize } from "../config.mjs";
-import { breakthroughUpdates } from "../advancement.mjs";
 import { attributeRoll } from "../dice-appearance.mjs";
 import { scaleTargetCap, selectScaleTargets } from "../pools.mjs";
+import { attemptBreakthrough } from "./breakthrough.mjs";
 import { OppositionDialog } from "./opposition-dialog.mjs";
 import { RollDialog } from "./roll-dialog.mjs";
+import { evaluatePool, findResult } from "./roll-utils.mjs";
+import { resolveTreatment } from "./treatment.mjs";
 
 const SYS = "clash-system";
 const TEMPLATES = {
   rollCard: `systems/${SYS}/templates/chat/roll-card.hbs`,
   attackCard: `systems/${SYS}/templates/chat/attack-card.hbs`,
   resultCard: `systems/${SYS}/templates/chat/result-card.hbs`,
-  treatmentCard: `systems/${SYS}/templates/chat/treatment-card.hbs`,
   groupCard: `systems/${SYS}/templates/chat/group-card.hbs`,
   groupResultCard: `systems/${SYS}/templates/chat/group-result-card.hbs`
 };
@@ -28,14 +29,6 @@ export class ClashRoller {
   /** Configure a roll through {@link RollDialog}. */
   static async prompt(actor, options = {}) {
     return RollDialog.prompt(actor, options);
-  }
-
-  /**
-   * Evaluate a pool formula, attributed to its actor when one is known.
-   * A pool with no actor (a GM-defined task pool) is attributed to the GM.
-   */
-  static async #evaluateRoll(formula, actor = null, user = null) {
-    return attributeRoll(new Roll(formula), actor, user).evaluate();
   }
 
   /* -------------------------------------------- */
@@ -79,7 +72,7 @@ export class ClashRoller {
     if (opposition.kind === "target") {
       const target = opposition.actor;
       if (skill?.system.type === "stabilization" && target.system.needsStabilization) {
-        return this.#resolveTreatment(pkg, target);
+        return resolveTreatment(pkg, target);
       }
       if (!opposition.isSelf) {
         return this.#createAttackCard(pkg, target, opposition.token, { oppositionKind: "target" });
@@ -241,7 +234,7 @@ export class ClashRoller {
     if (!flags || flags.card !== "attack") return;
 
     // Guard against double resolution.
-    if (flags.resolved || this.#findResult(message.id)) {
+    if (flags.resolved || findResult(message.id)) {
       return ui.notifications.warn(game.i18n.localize("CLASH.Warn.AlreadyResolved"));
     }
     if (!flags.targetUuid) return;
@@ -280,7 +273,7 @@ export class ClashRoller {
     const defenderName = flags.targetName ?? defenderActor?.name ?? game.i18n.localize("CLASH.Unknown");
 
     // Roll both sides at the same instant, each pool keeping its own identity.
-    let attackRoll = await this.#evaluateRoll(flags.formula, attacker);
+    let attackRoll = await evaluatePool(flags.formula, attacker);
     let defenseRoll = await defensePkg.roll.evaluate();
     let attackTotal = attackRoll.total;
     let defenseTotal = defenseRoll.total;
@@ -290,8 +283,8 @@ export class ClashRoller {
     // Ties are rerolled until a clear winner emerges.
     let guard = 0;
     while (attackTotal === defenseTotal && guard++ < 20) {
-      const ra = await this.#evaluateRoll(flags.formula, attacker);
-      const rd = await this.#evaluateRoll(defensePkg.formula, defensePkg.actor);
+      const ra = await evaluatePool(flags.formula, attacker);
+      const rd = await evaluatePool(defensePkg.formula, defensePkg.actor);
       rolls.push(ra, rd);
       rerolls.push({ attack: ra.total, defense: rd.total });
       attackRoll = ra;
@@ -364,11 +357,6 @@ export class ClashRoller {
     }
   }
 
-  /** Find an existing result message for a pending attack card. */
-  static #findResult(attackMessageId) {
-    return game.messages.find(m => m.flags[SYS]?.resolves === attackMessageId);
-  }
-
   /* -------------------------------------------- */
   /*  Open Opposition (GM decides / Environmental)*/
   /* -------------------------------------------- */
@@ -384,7 +372,7 @@ export class ClashRoller {
     if (!flags || flags.card !== "attack") return;
     if (flags.oppositionKind !== "gm" && flags.oppositionKind !== "environmental") return;
     if (!game.user.isGM) return;
-    if (flags.resolved || this.#findResult(message.id)) {
+    if (flags.resolved || findResult(message.id)) {
       return ui.notifications.warn(game.i18n.localize("CLASH.Warn.AlreadyResolved"));
     }
 
@@ -414,8 +402,8 @@ export class ClashRoller {
     const flags = attackMessage.flags[SYS];
     const attacker = await fromUuid(flags.attackerUuid);
 
-    let attackRoll = await this.#evaluateRoll(flags.formula, attacker);
-    let oppositionRoll = await this.#evaluateRoll(opposition.formula, null, game.users.activeGM);
+    let attackRoll = await evaluatePool(flags.formula, attacker);
+    let oppositionRoll = await evaluatePool(opposition.formula, null, game.users.activeGM);
     let attackTotal = attackRoll.total;
     let oppositionTotal = oppositionRoll.total;
     const rolls = [attackRoll, oppositionRoll];
@@ -423,8 +411,8 @@ export class ClashRoller {
 
     let guard = 0;
     while (attackTotal === oppositionTotal && guard++ < 20) {
-      const ra = await this.#evaluateRoll(flags.formula, attacker);
-      const ro = await this.#evaluateRoll(opposition.formula, null, game.users.activeGM);
+      const ra = await evaluatePool(flags.formula, attacker);
+      const ro = await evaluatePool(opposition.formula, null, game.users.activeGM);
       rolls.push(ra, ro);
       rerolls.push({ attack: ra.total, defense: ro.total });
       attackRoll = ra;
@@ -694,7 +682,7 @@ export class ClashRoller {
     const flags = message.flags[SYS];
     if (!flags || flags.card !== "group") return;
     if (!game.user.isGM) return;
-    if (flags.resolved || this.#findResult(message.id)) {
+    if (flags.resolved || findResult(message.id)) {
       return ui.notifications.warn(game.i18n.localize("CLASH.Warn.AlreadyResolved"));
     }
 
@@ -740,11 +728,11 @@ export class ClashRoller {
     let rerollCount = -1;
     let guard = 0;
     do {
-      leadRoll = await this.#evaluateRoll(flags.formula, lead);
-      oppositionRoll = await this.#evaluateRoll(opposition.formula, target, target ? null : game.users.activeGM);
+      leadRoll = await evaluatePool(flags.formula, lead);
+      oppositionRoll = await evaluatePool(opposition.formula, target, target ? null : game.users.activeGM);
       supportResults = [];
       for (const s of supporters) {
-        const roll = await this.#evaluateRoll(`1${s.die}`, s.actor);
+        const roll = await evaluatePool(`1${s.die}`, s.actor);
         rolls.push(roll);
         supportResults.push({ uuid: s.uuid, name: s.name, img: s.img, die: s.die, total: roll.total, success: roll.total >= cutoff });
       }
@@ -817,143 +805,8 @@ export class ClashRoller {
   /*  Treatment (Stabilization)                   */
   /* -------------------------------------------- */
 
-  /**
-   * Resolve a Treatment CLASH: healer's pool vs the target's Injury Die for their injury level.
-   * @param {object} pkg      Healer roll package.
-   * @param {Actor} target    The injured actor.
-   */
-  static async #resolveTreatment(pkg, target) {
-    const level = target.system.injury.level ?? 0;
-    const injuryDie = target.system.injuryDie;
-    const injuryLabelKey = target.system.injuryLabelKey;
-
-    // Lethal (level 6+) has no injury die; at that point the patient is dying/dead.
-    if (!injuryDie) {
-      return ui.notifications.warn(game.i18n.localize("CLASH.Warn.LethalUntreatable"));
-    }
-
-    // Healer and injury pools roll together.
-    await pkg.roll.evaluate();
-    let healerTotal = pkg.roll.total;
-    const injuryRoll = await this.#evaluateRoll(`1${injuryDie}`, target);
-    let injuryTotal = injuryRoll.total;
-    const rolls = [pkg.roll, injuryRoll];
-
-    let guard = 0;
-    while (healerTotal === injuryTotal && guard++ < 20) {
-      const rh = await this.#evaluateRoll(pkg.formula, pkg.actor);
-      const ri = await this.#evaluateRoll(`1${injuryDie}`, target);
-      rolls.push(rh, ri);
-      healerTotal = rh.total;
-      injuryTotal = ri.total;
-    }
-
-    const success = healerTotal > injuryTotal;
-    const canApply = target.canUserModify(game.user, "update");
-    if (success && canApply) await target.stabilize();
-
-    const context = {
-      healerName: pkg.actor.name,
-      healerImg: pkg.actor.img,
-      targetName: target.name,
-      targetImg: target.img,
-      skillName: pkg.skill?.name ?? game.i18n.localize("CLASH.Treatment.Untrained"),
-      injuryLabel: game.i18n.localize(injuryLabelKey ?? CLASH.injuries[Math.min(6, level)].label),
-      injuryDie,
-      healerTotal,
-      injuryTotal,
-      success,
-      applied: success && canApply,
-      needsApply: success && !canApply,
-      rollHTML: await pkg.roll.render()
-    };
-    const content = await foundry.applications.handlebars.renderTemplate(TEMPLATES.treatmentCard, context);
-
-    return ChatMessage.create({
-      speaker: ChatMessage.getSpeaker({ actor: pkg.actor }),
-      content,
-      rolls,
-      flags: {
-        [SYS]: {
-          card: "treatment",
-          targetUuid: target.uuid,
-          success,
-          applied: success && canApply,
-          successActorUuid: pkg.actor.uuid,
-          successSkillId: pkg.skill?.id ?? null
-        }
-      }
-    });
-  }
-
-  /* -------------------------------------------- */
-  /*  Breakthrough (Advancement)                  */
-  /* -------------------------------------------- */
-
-  /**
-   * Attempt an end-of-session Breakthrough for a skill: the player's pool
-   * against a matching GM pool. Ties reroll. The attempt spends the success
-   * mark; a win records the Breakthrough on the skill, and the End of Session
-   * harness decides what is kept.
-   * @param {Actor} actor
-   * @param {Item} skill
-   * @returns {Promise<boolean>}  Whether the Breakthrough was achieved.
-   */
+  /** @see {@link attemptBreakthrough} */
   static async breakthrough(actor, skill) {
-    if (!skill.system.success) {
-      ui.notifications.warn(game.i18n.localize("CLASH.Warn.NoSuccesses"));
-      return false;
-    }
-
-    const confirmed = await foundry.applications.api.DialogV2.confirm({
-      window: { title: game.i18n.localize("CLASH.Advancement.Breakthrough") },
-      content: `<p>${game.i18n.format("CLASH.Advancement.ConfirmBody", { skill: skill.name, pool: `${skill.system.level}${actor.attributeDie(skill.system.attribute)}` })}</p>`,
-      rejectClose: false
-    });
-    if (!confirmed) return false;
-
-    const formula = `${skill.system.level}${actor.attributeDie(skill.system.attribute)}`;
-    const rollPlayerPool = () => attributeRoll(new Roll(formula), actor).evaluate();
-    const rollGmPool = () => attributeRoll(new Roll(formula), null, game.users.activeGM).evaluate();
-    let playerRoll = await rollPlayerPool();
-    let gmRoll = await rollGmPool();
-    const rolls = [playerRoll, gmRoll];
-    let guard = 0;
-    while (playerRoll.total === gmRoll.total && guard++ < 20) {
-      playerRoll = await rollPlayerPool();
-      gmRoll = await rollGmPool();
-      rolls.push(playerRoll, gmRoll);
-    }
-    const success = playerRoll.total > gmRoll.total;
-
-    // The attempt spends the success mark; a win records the Breakthrough.
-    await skill.update(breakthroughUpdates(success));
-
-    const body = success
-      ? game.i18n.format("CLASH.Advancement.SuccessBody", { name: actor.name, skill: skill.name })
-      : game.i18n.format("CLASH.Advancement.FailureBody", { name: actor.name, skill: skill.name });
-    const options = success
-      ? `<ul>
-          <li>${game.i18n.localize("CLASH.Advancement.OptionAttribute")}</li>
-          <li>${game.i18n.localize("CLASH.Advancement.OptionLevel")}</li>
-          <li>${game.i18n.localize("CLASH.Advancement.OptionNewSkill")}</li>
-        </ul>`
-      : "";
-
-    await ChatMessage.create({
-      speaker: ChatMessage.getSpeaker({ actor }),
-      content: `<div class="clash-card clash-breakthrough ${success ? "success" : "failure"}">
-        <h3><i class="fa-solid fa-arrow-trend-up"></i> ${game.i18n.localize("CLASH.Advancement.Breakthrough")}: ${skill.name}</h3>
-        <div class="clash-vs-row">
-          <div class="clash-vs-side"><label>${actor.name}</label><span class="clash-total">${playerRoll.total}</span></div>
-          <span class="clash-vs">${game.i18n.localize("CLASH.VS")}</span>
-          <div class="clash-vs-side"><label>${game.i18n.localize("CLASH.GM")}</label><span class="clash-total">${gmRoll.total}</span></div>
-        </div>
-        <p class="clash-outcome">${body}</p>
-        ${options}
-      </div>`,
-      rolls
-    });
-    return success;
+    return attemptBreakthrough(actor, skill);
   }
 }

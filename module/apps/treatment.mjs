@@ -1,0 +1,79 @@
+/**
+ * Resolve a Treatment CLASH and post its result card.
+ */
+import { CLASH } from "../config.mjs";
+import { evaluatePool } from "./roll-utils.mjs";
+
+const SYS = "clash-system";
+const TEMPLATE = `systems/${SYS}/templates/chat/treatment-card.hbs`;
+
+
+  /**
+   * Resolve a Treatment CLASH: healer's pool vs the target's Injury Die for their injury level.
+   * @param {object} pkg      Healer roll package.
+   * @param {Actor} target    The injured actor.
+   */
+  export async function resolveTreatment(pkg, target) {
+    const level = target.system.injury.level ?? 0;
+    const injuryDie = target.system.injuryDie;
+    const injuryLabelKey = target.system.injuryLabelKey;
+
+    // Lethal (level 6+) has no injury die; at that point the patient is dying/dead.
+    if (!injuryDie) {
+      return ui.notifications.warn(game.i18n.localize("CLASH.Warn.LethalUntreatable"));
+    }
+
+    // Healer and injury pools roll together.
+    await pkg.roll.evaluate();
+    let healerTotal = pkg.roll.total;
+    const injuryRoll = await evaluatePool(`1${injuryDie}`, target);
+    let injuryTotal = injuryRoll.total;
+    const rolls = [pkg.roll, injuryRoll];
+
+    let guard = 0;
+    while (healerTotal === injuryTotal && guard++ < 20) {
+      const rh = await evaluatePool(pkg.formula, pkg.actor);
+      const ri = await evaluatePool(`1${injuryDie}`, target);
+      rolls.push(rh, ri);
+      healerTotal = rh.total;
+      injuryTotal = ri.total;
+    }
+
+    const success = healerTotal > injuryTotal;
+    const canApply = target.canUserModify(game.user, "update");
+    if (success && canApply) await target.stabilize();
+
+    const context = {
+      healerName: pkg.actor.name,
+      healerImg: pkg.actor.img,
+      targetName: target.name,
+      targetImg: target.img,
+      skillName: pkg.skill?.name ?? game.i18n.localize("CLASH.Treatment.Untrained"),
+      injuryLabel: game.i18n.localize(injuryLabelKey ?? CLASH.injuries[Math.min(6, level)].label),
+      injuryDie,
+      healerTotal,
+      injuryTotal,
+      success,
+      applied: success && canApply,
+      needsApply: success && !canApply,
+      rollHTML: await pkg.roll.render()
+    };
+    const content = await foundry.applications.handlebars.renderTemplate(TEMPLATE, context);
+
+    return ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor: pkg.actor }),
+      content,
+      rolls,
+      flags: {
+        [SYS]: {
+          card: "treatment",
+          targetUuid: target.uuid,
+          success,
+          applied: success && canApply,
+          successActorUuid: pkg.actor.uuid,
+          successSkillId: pkg.skill?.id ?? null
+        }
+      }
+    });
+  }
+
