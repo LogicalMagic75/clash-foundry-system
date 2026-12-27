@@ -96,6 +96,17 @@ test("starting characters have legal attributes, burn, injury and skills", () =>
       assert.ok(used <= max, `${where}: ${used} ${attribute} skills exceed ${max} slots`);
     }
 
+    const empowerAttributes = new Set(
+      skills.filter(skill => skill.system.source === "empower").map(skill => skill.system.attribute)
+    );
+    for (const skill of skills) {
+      if (skill.system.source !== "power") continue;
+      assert.ok(
+        empowerAttributes.has(skill.system.attribute),
+        `${where}/${skill.name}: Power skill on ${skill.system.attribute} has no matching Empower gateway`
+      );
+    }
+
     for (const item of doc.items ?? []) {
       if (item.type === "equipment") assertEquipment(item, `${where}/${item.name}`);
       assert.ok(["skill", "equipment"].includes(item.type), `${where}: unknown item type "${item.type}"`);
@@ -114,6 +125,8 @@ test("standalone skill and equipment items are legal", () => {
   for (const item of equipment.documents) {
     assert.equal(item.type, "equipment", `equipment/${item.name}: wrong item type`);
     assertEquipment(item, `equipment/${item.name}`);
+    assert.ok(!/reroll your entire dice pool/i.test(item.system.description ?? ""),
+      `equipment/${item.name}: must not use D&D reroll-advantage instead of The Upper Hand`);
   }
 });
 

@@ -1,4 +1,6 @@
+import { SYS } from "../constants.mjs";
 import { CLASH } from "../config.mjs";
+import { escapeHTML } from "../utils.mjs";
 import {
   gatedSkillPaths,
   inCreationMode,
@@ -42,13 +44,37 @@ export class ClashItem extends Item {
         }));
       }
     }
+    // Enforce the 3-item active limit when dropping an already-equipped item onto an actor.
+    if (this.type === "equipment" && this.parent instanceof Actor && this.system.equipped) {
+      const equippedCount = this.parent.items.filter(i => i.type === "equipment" && i.system.equipped).length;
+      if (equippedCount >= CLASH.maxEquipped) {
+        this.updateSource({ "system.equipped": false });
+        ui.notifications.warn(game.i18n.format("CLASH.Warn.MaxEquipped", { max: CLASH.maxEquipped }));
+      }
+    }
   }
 
   /** @override */
   async _preUpdate(changed, options, user) {
     const allowed = await super._preUpdate(changed, options, user);
     if (allowed === false) return false;
-    if (this.type !== "skill" || !(this.parent instanceof Actor)) return;
+    if (!(this.parent instanceof Actor)) return;
+
+    if (this.type === "equipment") {
+      if (changed.system?.equipped === true && !this.system.equipped) {
+        const equippedCount = this.parent.items.filter(
+          i => i.type === "equipment" && i.system.equipped && i.id !== this.id
+        ).length;
+        if (equippedCount >= CLASH.maxEquipped) {
+          ui.notifications.warn(game.i18n.format("CLASH.Warn.MaxEquipped", { max: CLASH.maxEquipped }));
+          if (this.sheet?.rendered) this.sheet.render();
+          return false;
+        }
+      }
+      return;
+    }
+
+    if (this.type !== "skill") return;
     if (isAuthorizedChange({ isGM: game.user.isGM, creationMode: inCreationMode(this.parent), options })) return;
     if (!gatedSkillPaths(changed).length) return;
     await requestSkillUpdate(this, changed);
@@ -73,15 +99,7 @@ export class ClashItem extends Item {
    */
   async toggleEquipped() {
     if (this.type !== "equipment" || !this.parent) return;
-    const equipping = !this.system.equipped;
-    if (equipping) {
-      const equippedCount = this.parent.items.filter(i => i.type === "equipment" && i.system.equipped).length;
-      if (equippedCount >= CLASH.maxEquipped) {
-        ui.notifications.warn(game.i18n.format("CLASH.Warn.MaxEquipped", { max: CLASH.maxEquipped }));
-        return;
-      }
-    }
-    await this.update({ "system.equipped": equipping });
+    await this.update({ "system.equipped": !this.system.equipped });
   }
 
   /**
@@ -104,14 +122,25 @@ export class ClashItem extends Item {
     const remaining = usage.type === "passive"
       ? ""
       : `<p class="clash-uses">${game.i18n.format("CLASH.Chat.UsesRemaining", { value: Math.max(0, usage.value - 1), max: usage.max })}</p>`;
+    const description = await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+      this.system.description ?? "",
+      { relativeTo: this, secrets: this.isOwner }
+    );
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor: this.parent }),
       content: `<div class="clash-card clash-item-card">
-        <header class="clash-card-header"><img src="${this.img}" alt=""/><h3>${this.name}</h3></header>
-        <p class="clash-item-tags"><span class="tag rarity-${this.system.rarity}">${rarity}</span><span class="tag">${effect}</span></p>
-        <div class="clash-item-description">${this.system.description ?? ""}</div>
+        <header class="clash-card-header"><img src="${escapeHTML(this.img ?? "")}" alt=""/><h3>${escapeHTML(this.name)}</h3></header>
+        <p class="clash-item-tags"><span class="tag rarity-${escapeHTML(this.system.rarity)}">${rarity}</span><span class="tag">${effect}</span></p>
+        <div class="clash-item-description">${description}</div>
         ${remaining}
-      </div>`
+      </div>`,
+      flags: {
+        [SYS]: {
+          card: "item",
+          itemUuid: this.uuid,
+          actorUuid: this.parent?.uuid ?? null
+        }
+      }
     });
   }
 

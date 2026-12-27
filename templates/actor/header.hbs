@@ -27,11 +27,13 @@
   <div class="clash-vitals">
     <div class="clash-burn" title="{{clashLoc 'CLASH.Burn.Hint'}}">
       <label>{{clashLoc "CLASH.Burn.Charges"}} <span class="clash-burn-count">{{system.burn.value}}/{{system.burn.max}}</span></label>
-      <div class="clash-burn-pips" role="img" aria-label="{{system.burn.value}} / {{system.burn.max}}">
+      <div class="clash-burn-pips" role="group" aria-label="{{clashLoc 'CLASH.Burn.Charges'}} {{system.burn.value}} / {{system.burn.max}}">
         {{#each burnPips}}
-        <span class="burn-pip {{#if filled}}filled{{/if}}" title="{{clashLoc 'CLASH.Burn.PipHint'}}">
+        <button type="button" class="burn-pip {{#if filled}}filled{{/if}}" data-action="setBurn" data-index="{{index}}"
+                title="{{clashLoc 'CLASH.Burn.PipHint'}}" aria-label="{{clashLoc 'CLASH.Burn.Charges'}} {{index}}"
+                {{#unless @root.editable}}disabled{{/unless}}>
           <i class="fa-solid fa-fire"></i>
-        </span>
+        </button>
         {{/each}}
       </div>
     </div>

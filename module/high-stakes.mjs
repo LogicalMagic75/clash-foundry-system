@@ -14,6 +14,30 @@
 
 /** Live local state, kept in step with the world setting and the socket. */
 import { SYS } from "./constants.mjs";
+
+/**
+ * CLASH combat and roll card types forced public and themed during a
+ * High-Stakes Spotlight. Private/administrative cards (`secret`, `training`,
+ * `skill-request`) and `initiative` summaries are intentionally excluded.
+ */
+export const SPOTLIGHT_CARDS = new Set([
+  "roll",
+  "attack",
+  "result",
+  "group",
+  "group-result",
+  "treatment",
+  "multi-defense",
+  "multi-defense-result",
+  "called-clash",
+  "called-clash-result"
+]);
+
+/** Whether a CLASH card type should be forced public under High-Stakes Spotlight. */
+export function shouldSpotlightCard(card) {
+  return SPOTLIGHT_CARDS.has(card);
+}
+
 let active = false;
 
 export class HighStakes {
@@ -129,13 +153,13 @@ export function registerHighStakesHooks() {
     HighStakes.apply(data.active, { sound: true });
   });
 
-  // While the spotlight is on, CLASH cards are public. Other systems' rolls
-  // (and plain whispers) are left alone. The Secret CLASH is exempt: it is
-  // GM-only by design, not by roll mode.
+  // While the spotlight is on, combat/roll CLASH cards are forced public.
+  // Plain whispers, other systems' messages, and private/admin CLASH cards
+  // (`secret`, `training`, `skill-request`) are left alone.
   Hooks.on("preCreateChatMessage", message => {
     if (!HighStakes.active) return;
     const flags = message.flags?.[SYS];
-    if (!flags || flags.card === "secret") return;
+    if (!shouldSpotlightCard(flags?.card)) return;
 
     const changes = { whisper: [], blind: false, flags: foundry.utils.deepClone(message.flags) };
     changes.flags[SYS].highStakes = true;

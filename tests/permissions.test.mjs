@@ -5,7 +5,8 @@ import {
   gatedSkillPaths,
   hasPath,
   isAuthorizedChange,
-  pickPaths
+  pickPaths,
+  sanitizeSkillData
 } from "../module/permissions.mjs";
 
 test("hasPath follows nested keys", () => {
@@ -52,4 +53,15 @@ test("isAuthorizedChange allows GMs, creation mode, and explicit authorization",
   assert.equal(isAuthorizedChange({ options: { clashAuthorized: true } }), true);
   assert.equal(isAuthorizedChange({ options: {} }), false);
   assert.equal(isAuthorizedChange(), false);
+});
+
+test("sanitizeSkillData falls back to item defaults when creation data omits system fields", () => {
+  const fromSparse = sanitizeSkillData({ name: "Archery", type: "skill" }, { attribute: "deftness", level: 2 });
+  assert.equal(fromSparse.system.attribute, "deftness");
+  assert.equal(fromSparse.system.level, 2);
+  assert.equal(fromSparse.system.source, "mundane");
+
+  const withNoFallback = sanitizeSkillData({ name: "Brawl", type: "skill" });
+  assert.equal(withNoFallback.system.attribute, "force");
+  assert.equal(withNoFallback.system.level, 2);
 });

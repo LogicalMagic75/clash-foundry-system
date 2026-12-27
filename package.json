@@ -1,6 +1,6 @@
 {
   "name": "clash-system",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Build tooling for the CLASH Foundry VTT system (compendium pack compilation).",
   "license": "(MIT AND CC-BY-NC-ND-4.0)",
   "private": true,
@@ -8,11 +8,12 @@
   "scripts": {
     "build:packs": "node scripts/build-packs.mjs",
     "freeze:ids": "node scripts/freeze-pack-ids.mjs",
-    "lint": "node --test tests/syntax.test.mjs",
-    "test": "node --test",
+    "lint": "eslint . && node --test tests/syntax.test.mjs",
+    "test": "eslint . && node --test",
     "verify": "npm run build:packs && npm test"
   },
   "devDependencies": {
-    "@foundryvtt/foundryvtt-cli": "^1.0.3"
+    "@foundryvtt/foundryvtt-cli": "^1.0.3",
+    "eslint": "^10.17.0"
   }
 }

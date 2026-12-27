@@ -59,6 +59,43 @@ export function registerChatHooks() {
       }
     }
 
+    // Multi-target defense result: disable per-row Apply buttons once applied,
+    // disable Apply All once every hit row has been applied, and hide attacker
+    // Mark Success from viewers who do not own the attacker.
+    if (flags.card === "multi-defense-result") {
+      const applied = new Set(flags.appliedRows ?? []);
+      for (const button of html.querySelectorAll('[data-clash-action="apply-multi-injury"]')) {
+        if (applied.has(Number(button.dataset.rowIndex))) {
+          button.disabled = true;
+          button.classList.add("consumed");
+          button.innerHTML = `<i class="fa-solid fa-check"></i> ${game.i18n.localize("CLASH.Chat.Applied")}`;
+        }
+      }
+      const hits = (flags.rows ?? []).filter(row => row.severity > 0);
+      if (hits.length > 0 && hits.every(row => applied.has(row.index))) {
+        disable(html, "apply-all-multi-injury", "CLASH.Chat.Applied");
+      }
+      if (!flags.successMarked && flags.actorUuid && !canRollActor(flags.actorUuid)) {
+        for (const button of html.querySelectorAll('[data-clash-action="mark-success"]')) button.remove();
+      }
+    }
+
+    // Per-row Mark Success buttons on multi-row result cards.
+    if (flags.card === "called-clash-result" || flags.card === "multi-defense-result") {
+      const marked = new Set(flags.markedSuccessRows ?? []);
+      for (const button of html.querySelectorAll('[data-clash-action="mark-row-success"]')) {
+        const rowIndex = Number(button.dataset.rowIndex);
+        const row = (flags.rows ?? []).find(entry => entry.index === rowIndex);
+        if (marked.has(rowIndex)) {
+          button.disabled = true;
+          button.classList.add("consumed");
+          button.innerHTML = `<i class="fa-solid fa-check"></i> ${game.i18n.localize("CLASH.Chat.SuccessMarked")}`;
+        } else if (!row || !canRollActor(row.uuid)) {
+          button.remove();
+        }
+      }
+    }
+
     // Multi-target defense: lock rows that already have a defense, and hide
     // the button from viewers who cannot choose a pool for that actor.
     if (flags.card === "multi-defense") {
@@ -161,17 +198,36 @@ export function registerChatHooks() {
     } else if (data.type === "multiDefenseChoice") {
       await MultiTargetDefense.applyChoice(message, data.actorUuid, {
         formula: data.formula,
+        skillId: data.skillId,
         skillName: data.skillName,
         attribute: data.attribute
       });
     } else if (data.type === "calledClashResponse") {
       await CalledClash.applyResponse(message, data.actorUuid, {
         formula: data.formula,
+        skillId: data.skillId,
         skillName: data.skillName,
         attribute: data.attribute
       });
     } else if (data.type === "calledClashShine") {
       await CalledClash.applyShine(message, data.actorUuid);
+    } else if (data.type === "trainingComplete") {
+      await Training.markCompleted(message, data.actorUuid);
+    } else if (data.type === "markRowSuccess") {
+      const flags = message.flags?.[SYS];
+      if (!flags || (flags.card !== "called-clash-result" && flags.card !== "multi-defense-result")) return;
+      const row = (flags.rows ?? []).find(entry => entry.index === Number(data.rowIndex));
+      if (!row || row.uuid !== data.actorUuid) return;
+      const marked = new Set(flags.markedSuccessRows ?? []);
+      if (marked.has(row.index)) return;
+      marked.add(row.index);
+      await message.update({ [`flags.${SYS}.markedSuccessRows`]: [...marked] });
+    } else if (data.type === "markCardSuccess") {
+      const flags = message.flags?.[SYS];
+      if (!flags || flags.successMarked) return;
+      const expectedUuid = flags.successActorUuid ?? flags.actorUuid;
+      if (expectedUuid !== data.actorUuid) return;
+      await message.update({ [`flags.${SYS}.successMarked`]: true });
     }
   });
 }
@@ -246,6 +302,15 @@ async function onChatAction(event, message) {
 
     case "choose-multi-defense":
       return MultiTargetDefense.chooseDefense(message, event.currentTarget.dataset.actorUuid);
+
+    case "resolve-multi-defense":
+      return MultiTargetDefense.resolveEarly(message);
+
+    case "apply-multi-injury":
+      return MultiTargetDefense.applyRow(message, Number(event.currentTarget.dataset.rowIndex));
+
+    case "apply-all-multi-injury":
+      return MultiTargetDefense.applyAll(message);
 
     case "respond-called-clash":
       return CalledClash.respond(message, event.currentTarget.dataset.actorUuid);
@@ -332,6 +397,48 @@ async function onChatAction(event, message) {
       ui.notifications.info(game.i18n.format("CLASH.Chat.SuccessMarkedFor", { skill: skill.name }));
       if (message.canUserModify(game.user, "update")) {
         await message.update({ [`flags.${SYS}.successMarked`]: true });
+      } else {
+        event.currentTarget.disabled = true;
+        event.currentTarget.classList.add("consumed");
+        event.currentTarget.innerHTML = `<i class="fa-solid fa-check"></i> ${game.i18n.localize("CLASH.Chat.SuccessMarked")}`;
+        game.socket.emit(`system.${SYS}`, {
+          type: "markCardSuccess",
+          messageId: message.id,
+          actorUuid,
+          userId: game.user.id
+        });
+      }
+      return;
+    }
+
+    case "mark-row-success": {
+      const rowIndex = Number(event.currentTarget.dataset.rowIndex);
+      const row = (flags.rows ?? []).find(entry => entry.index === rowIndex);
+      if (!row?.uuid || !row?.skillId) return;
+      const marked = new Set(flags.markedSuccessRows ?? []);
+      if (marked.has(rowIndex)) return;
+      const actor = await fromUuid(row.uuid);
+      const skill = actor?.items.get(row.skillId);
+      if (!skill) return ui.notifications.warn(game.i18n.localize("CLASH.Warn.SkillMissing"));
+      if (!skill.canUserModify(game.user, "update")) {
+        return ui.notifications.warn(game.i18n.localize("CLASH.Warn.NotSkillOwner"));
+      }
+      await skill.markSuccess(true);
+      ui.notifications.info(game.i18n.format("CLASH.Chat.SuccessMarkedFor", { skill: skill.name }));
+      if (message.canUserModify(game.user, "update")) {
+        marked.add(rowIndex);
+        await message.update({ [`flags.${SYS}.markedSuccessRows`]: [...marked] });
+      } else {
+        event.currentTarget.disabled = true;
+        event.currentTarget.classList.add("consumed");
+        event.currentTarget.innerHTML = `<i class="fa-solid fa-check"></i> ${game.i18n.localize("CLASH.Chat.SuccessMarked")}`;
+        game.socket.emit(`system.${SYS}`, {
+          type: "markRowSuccess",
+          messageId: message.id,
+          actorUuid: row.uuid,
+          rowIndex,
+          userId: game.user.id
+        });
       }
       return;
     }

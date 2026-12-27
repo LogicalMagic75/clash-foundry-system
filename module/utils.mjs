@@ -49,3 +49,19 @@ export function selectOptions(record, current) {
     selected: value === current
   }));
 }
+
+const HTML_ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#x27;" };
+
+/**
+ * Escape HTML special characters for safe inline markup interpolation.
+ * Delegates to `foundry.utils.escapeHTML` in Foundry and falls back to an
+ * identical replacement in headless Node tests.
+ * @param {*} value
+ * @returns {string}
+ */
+export function escapeHTML(value) {
+  if (typeof globalThis.foundry?.utils?.escapeHTML === "function") {
+    return globalThis.foundry.utils.escapeHTML(value);
+  }
+  return String(value ?? "").replace(/[&<>"']/g, ch => HTML_ESCAPES[ch]);
+}

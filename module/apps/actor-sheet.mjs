@@ -1,6 +1,8 @@
 import { SYS } from "../constants.mjs";
 import { CLASH } from "../config.mjs";
+import { eligibleRestorationCasters, maxRestorationLevels } from "../burns.mjs";
 import { CREATION_SKILL_COUNT } from "../creation.mjs";
+import { escapeHTML } from "../utils.mjs";
 import { ClashRoller } from "./clash-roller.mjs";
 import { CharacterWizard } from "./character-wizard.mjs";
 import { NpcWizard } from "./npc-wizard.mjs";
@@ -34,6 +36,7 @@ export class ClashCharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2
       addInjury: ClashCharacterSheet.#onAddInjury,
       clearInjury: ClashCharacterSheet.#onClearInjury,
       restoreInjury: ClashCharacterSheet.#onRestoreInjury,
+      setBurn: ClashCharacterSheet.#onSetBurn,
       takeBreak: ClashCharacterSheet.#onTakeBreak,
       coreRest: ClashCharacterSheet.#onCoreRest,
       useShine: ClashCharacterSheet.#onUseShine,
@@ -171,14 +174,20 @@ export class ClashCharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2
   /* -------------------------------------------- */
 
   /** @override */
+  async _onFirstRender(context, options) {
+    await super._onFirstRender(context, options);
+    // Delegate inline embedded-item property editing (level selects, etc.) once
+    // on the sheet element so re-renders never accumulate duplicate listeners.
+    this.element.addEventListener("change", event => {
+      const el = event.target.closest?.("[data-item-property]");
+      if (el && this.element.contains(el)) this.#onItemPropertyChange(el);
+    });
+  }
+
+  /** @override */
   _onRender(context, options) {
     super._onRender(context, options);
     this.#applyTabState();
-
-    // Inline embedded-item property editing (level selects, etc.).
-    for (const el of this.element.querySelectorAll("[data-item-property]")) {
-      el.addEventListener("change", this.#onItemPropertyChange.bind(this));
-    }
 
     // Drag and drop for items.
     if (this.isEditable) {
@@ -228,8 +237,7 @@ export class ClashCharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2
   /*  Inline Item Editing                         */
   /* -------------------------------------------- */
 
-  async #onItemPropertyChange(event) {
-    const el = event.currentTarget;
+  async #onItemPropertyChange(el) {
     const row = el.closest("[data-item-id]");
     const item = this.actor.items.get(row?.dataset.itemId);
     if (!item) return;
@@ -310,7 +318,7 @@ export class ClashCharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2
     if (!item) return;
     const confirmed = await foundry.applications.api.DialogV2.confirm({
       window: { title: game.i18n.localize("CLASH.Delete") },
-      content: `<p>${game.i18n.format("CLASH.ConfirmDelete", { name: item.name })}</p>`,
+      content: `<p>${game.i18n.format("CLASH.ConfirmDelete", { name: escapeHTML(item.name) })}</p>`,
       rejectClose: false
     });
     if (confirmed) await item.delete();
@@ -344,32 +352,109 @@ export class ClashCharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2
     const level = this.actor.system.injury.level ?? 0;
     if (level <= 0) return;
 
-    const max = Math.min(level, Math.floor(this.actor.system.burn.value / 2));
-    if (max < 1) {
+    const editableActors = game.actors.filter(a =>
+      (a.type === "character" || a.type === "npc") && a.canUserModify(game.user, "update")
+    );
+    const selfCandidate = this.actor.canUserModify(game.user, "update") ? this.actor : null;
+    const { casters, defaultCaster } = eligibleRestorationCasters(selfCandidate, editableActors);
+    if (!casters.length) {
+      return ui.notifications.warn(game.i18n.localize("CLASH.Warn.RestorationNoCaster"));
+    }
+
+    const initialBurn = defaultCaster?.system.burn?.value ?? 0;
+    const initialMax = maxRestorationLevels(level, initialBurn);
+    if (initialMax < 1) {
       return ui.notifications.warn(game.i18n.localize("CLASH.Warn.RestorationNoCharges"));
     }
-    const content = `
-      <p>${game.i18n.localize("CLASH.Burn.RestorationHint")}</p>
-      <div class="form-group">
-        <label>${game.i18n.localize("CLASH.Burn.RestorationLevels")}</label>
-        <input type="number" name="levels" value="1" min="1" max="${max}" step="1"/>
-      </div>`;
+
+    const casterOptions = casters.map(caster => {
+      const burn = caster.system.burn?.value ?? 0;
+      return {
+        uuid: caster.uuid,
+        name: caster.name,
+        burn,
+        maxLevels: maxRestorationLevels(level, burn),
+        selected: caster === defaultCaster
+      };
+    });
+
+    const content = await foundry.applications.handlebars.renderTemplate(
+      `systems/${SYS}/templates/dialog/restoration-dialog.hbs`,
+      { casterOptions, initialMax }
+    );
+
     const result = await foundry.applications.api.DialogV2.wait({
       window: { title: game.i18n.localize("CLASH.Burn.restoration") },
       content,
       rejectClose: false,
+      render: (event, dialog) => {
+        const form = dialog.element.querySelector("form") ?? dialog.element;
+        const select = form.querySelector("[name='casterUuid']");
+        const levelsInput = form.querySelector("[name='levels']");
+        const hintEl = form.querySelector("[data-restoration-cost-hint]");
+        const restoreBtn = form.querySelector("button[data-action='restore']");
+        const sync = () => {
+          const opt = select?.selectedOptions?.[0];
+          const max = Number(opt?.dataset.maxLevels) || 0;
+          const burn = Number(opt?.dataset.burn) || 0;
+          if (levelsInput) {
+            levelsInput.max = String(Math.max(1, max));
+            levelsInput.disabled = max < 1;
+            const clamped = max < 1 ? 0 : Math.clamp(Math.trunc(Number(levelsInput.value) || 1), 1, max);
+            if (max >= 1) levelsInput.value = String(clamped);
+          }
+          if (restoreBtn) restoreBtn.disabled = max < 1;
+          if (hintEl) {
+            if (max < 1) {
+              hintEl.textContent = game.i18n.localize("CLASH.Warn.RestorationNoCharges");
+              hintEl.classList.add("clash-hint-invalid");
+            } else {
+              const levels = Math.clamp(Math.trunc(Number(levelsInput?.value) || 1), 1, max);
+              hintEl.textContent = game.i18n.format("CLASH.Burn.RestorationCostPreview", {
+                cost: levels * 2,
+                available: burn
+              });
+              hintEl.classList.remove("clash-hint-invalid");
+            }
+          }
+        };
+        select?.addEventListener("change", sync);
+        levelsInput?.addEventListener("input", sync);
+        levelsInput?.addEventListener("change", sync);
+        sync();
+      },
       buttons: [
         {
           action: "restore",
           label: game.i18n.localize("CLASH.Burn.RestoreButton"),
           default: true,
-          callback: (ev, button) => Number(button.form.elements.levels.value) || 1
+          callback: (ev, button) => ({
+            casterUuid: button.form.elements.casterUuid?.value ?? defaultCaster.uuid,
+            levels: Math.trunc(Number(button.form.elements.levels?.value) || 1)
+          })
         },
         { action: "cancel", label: game.i18n.localize("CLASH.Cancel"), callback: () => null }
       ]
     });
-    if (!result || typeof result !== "number") return;
-    await this.actor.restoreInjury(Math.clamp(result, 1, max));
+    if (!result || typeof result !== "object") return;
+
+    const healer = await fromUuid(result.casterUuid);
+    if (!healer) return;
+    const max = maxRestorationLevels(level, healer.system.burn?.value ?? 0);
+    if (max < 1) {
+      return ui.notifications.warn(game.i18n.localize("CLASH.Warn.RestorationNoCharges"));
+    }
+    await this.actor.restoreInjury(Math.clamp(result.levels, 1, max), { healer });
+  }
+
+  static async #onSetBurn(event, target) {
+    if (!this.isEditable) return;
+    const index = Number(target.dataset.index);
+    if (!Number.isInteger(index) || index < 1) return;
+    const current = this.actor.system.burn.value;
+    const max = this.actor.system.burn.max;
+    const next = index === current ? index - 1 : index;
+    await this.actor.update({ "system.burn.value": Math.clamp(next, 0, max) });
   }
 
   static async #onTakeBreak() {

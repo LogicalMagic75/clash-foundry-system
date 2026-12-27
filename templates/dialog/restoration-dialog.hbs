@@ -1,0 +1,18 @@
+<div class="clash-restoration-dialog">
+  <p class="clash-hint">{{clashLoc "CLASH.Burn.RestorationHint"}}</p>
+  <div class="form-group">
+    <label>{{clashLoc "CLASH.Burn.RestorationCaster"}}</label>
+    <select name="casterUuid">
+      {{#each casterOptions}}
+      <option value="{{uuid}}" data-burn="{{burn}}" data-max-levels="{{maxLevels}}" {{#if selected}}selected{{/if}}>
+        {{name}} ({{burn}} {{clashLoc "CLASH.Burn.Charges"}})
+      </option>
+      {{/each}}
+    </select>
+  </div>
+  <div class="form-group">
+    <label>{{clashLoc "CLASH.Burn.RestorationLevels"}}</label>
+    <input type="number" name="levels" value="1" min="1" max="{{initialMax}}" step="1"/>
+  </div>
+  <p class="clash-hint" data-restoration-cost-hint></p>
+</div>

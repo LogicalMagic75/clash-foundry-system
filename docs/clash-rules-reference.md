@@ -142,7 +142,7 @@ Worked example in the book (p.6): Trap Disarming Level 3 on a d8 Deftness pool =
 
 ⚠ **A7:** For Scale, whether charges spent beyond what's needed for the actual target count do anything extra is not stated (the cap reads as 4 targets × charges purchased). For Duration, whether a persisting effect must re-CLASH each Round is not stated.
 
-⚠ **A7b:** The Scale procedure says each enemy "rolls their Defense", but §2's Type list is illustrative (A2) and the book never enumerates which Skills count. `MultiTargetDefense` offers the system's Defense-type Skills plus an untrained Attribute; that narrowing is a system interpretation, not a printed restriction. The attacker total is rolled once and stays fixed, per the printed procedure. A player's Scale attack caps the defender list at 4 targets per charge bought; the GM-run tool does not track the cap.
+⚠ **A7b:** The Scale procedure says each enemy "rolls their Defense", but §2's Type list is illustrative (A2) and the book never enumerates which Skills count. `MultiTargetDefense` sorts Defense-type Skills to the top while keeping every rollable Skill and untrained Attribute available, matching `OpposedClash`. The attacker total is rolled once and stays fixed, per the printed procedure, and the GM decides which failed rows receive Injuries via per-row or Apply All buttons. A player's Scale action caps the defender list at 4 targets per charge bought; the GM-run tool does not track the cap.
 
 ### 3.3 The Gambit (Burning without charges)
 

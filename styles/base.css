@@ -95,7 +95,7 @@
 /* High-contrast brand buttons: white type on black, invert on hover.
    Variables are set on the button itself so Foundry's element-scoped
    --button-* tokens cannot wash the label out. */
-.clash button:not(.header-control):not(.die-btn):not(.clash-step),
+.clash button:not(.header-control):not(.die-btn):not(.clash-step):not(.burn-pip),
 .clash-card button,
 .chat-message.clash-message button {
   --button-text-color: var(--clash-white);
@@ -117,7 +117,7 @@
   transition: background-color 0.12s, color 0.12s, border-color 0.12s;
 }
 
-.clash button:not(.header-control):not(.die-btn):not(.clash-step):hover:not(:disabled),
+.clash button:not(.header-control):not(.die-btn):not(.clash-step):not(.burn-pip):hover:not(:disabled),
 .clash-card button:hover:not(:disabled),
 .chat-message.clash-message button:hover:not(:disabled) {
   background: var(--clash-white);
@@ -127,7 +127,7 @@
   text-shadow: none;
 }
 
-.clash button:not(.header-control):not(.die-btn):not(.clash-step):disabled,
+.clash button:not(.header-control):not(.die-btn):not(.clash-step):not(.burn-pip):disabled,
 .clash-card button:disabled,
 .chat-message.clash-message button:disabled {
   opacity: 0.45;
@@ -299,8 +299,17 @@
 }
 
 .clash .burn-pip {
+  --button-text-color: var(--clash-text-dim);
+  --button-background-color: var(--clash-bg-inset);
+  --button-border-color: var(--clash-border);
+  --button-hover-text-color: var(--clash-white);
+  --button-hover-background-color: var(--clash-bg-raised);
+  --button-hover-border-color: var(--clash-white);
   width: 26px;
+  min-width: 26px;
   height: 26px;
+  min-height: 26px;
+  margin: 0;
   padding: 0;
   display: grid;
   place-items: center;
@@ -308,14 +317,36 @@
   border-radius: 50%;
   color: var(--clash-text-dim);
   background: var(--clash-bg-inset);
-  pointer-events: none;
-  user-select: none;
+  cursor: pointer;
+  transition: background-color 0.12s, color 0.12s, border-color 0.12s;
+}
+
+.clash .burn-pip:hover:not(:disabled) {
+  color: var(--clash-white);
+  border-color: var(--clash-white);
+  background: var(--clash-bg-raised);
 }
 
 .clash .burn-pip.filled {
+  --button-text-color: var(--clash-ink);
+  --button-background-color: var(--clash-white);
+  --button-border-color: var(--clash-white);
+  --button-hover-text-color: var(--clash-white);
+  --button-hover-background-color: var(--clash-black);
+  --button-hover-border-color: var(--clash-white);
   color: var(--clash-ink);
   border-color: var(--clash-white);
   background: var(--clash-white);
+}
+
+.clash .burn-pip.filled:hover:not(:disabled) {
+  color: var(--clash-white);
+  background: var(--clash-black);
+}
+
+.clash .burn-pip:disabled {
+  cursor: default;
+  opacity: 0.7;
 }
 
 .clash-status-row {

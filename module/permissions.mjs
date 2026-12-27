@@ -162,19 +162,20 @@ function changeRows(source, changed, paths) {
 }
 
 /** Only the fields a skill may be created with through an approval card. */
-function sanitizeSkillData(data) {
-  const system = data.system ?? {};
+export function sanitizeSkillData(data, fallback = {}) {
+  const system = data?.system ?? {};
+  const fb = fallback ?? {};
   return {
-    name: String(data.name ?? game.i18n.localize("CLASH.Skill.New")),
+    name: String(data?.name ?? fb.name ?? game.i18n.localize("CLASH.Skill.New")),
     type: "skill",
-    img: data.img,
+    img: data?.img ?? fb.img,
     system: {
-      level: system.level,
-      attribute: system.attribute,
-      type: system.type,
-      range: system.range,
-      source: system.source,
-      description: system.description ?? "",
+      level: system.level ?? fb.level ?? 2,
+      attribute: system.attribute ?? fb.attribute ?? "force",
+      type: system.type ?? fb.type ?? "other",
+      range: system.range ?? fb.range ?? "adjacent",
+      source: system.source ?? fb.source ?? "mundane",
+      description: system.description ?? fb.description ?? "",
       success: false,
       breakthrough: false,
       trainable: false
@@ -230,16 +231,20 @@ export async function requestGMApproval({ actor, item = null, operation, data = 
 
 /** Ask the GM to approve creating a skill. */
 export async function requestSkillCreate(item, data) {
-  const system = data.system ?? {};
+  const sanitized = sanitizeSkillData(data, {
+    name: item.name,
+    img: item.img,
+    ...(item.system ?? {})
+  });
   return requestGMApproval({
     actor: item.parent,
     item,
     operation: "create",
-    data: sanitizeSkillData(data),
+    data: sanitized,
     rows: [
-      { label: game.i18n.localize("CLASH.Skill.Skill"), from: "", to: String(data.name ?? item.name) },
-      { label: game.i18n.localize("CLASH.Skill.Attribute"), from: "", to: game.i18n.localize(`CLASH.Attribute.${system.attribute}`) },
-      { label: game.i18n.localize("CLASH.Skill.Level"), from: "", to: String(system.level ?? 2) }
+      { label: game.i18n.localize("CLASH.Skill.Skill"), from: "", to: sanitized.name },
+      { label: game.i18n.localize("CLASH.Skill.Attribute"), from: "", to: game.i18n.localize(`CLASH.Attribute.${sanitized.system.attribute}`) },
+      { label: game.i18n.localize("CLASH.Skill.Level"), from: "", to: String(sanitized.system.level) }
     ]
   });
 }

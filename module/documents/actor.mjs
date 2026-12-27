@@ -1,4 +1,7 @@
+import { SYS } from "../constants.mjs";
 import { CLASH, injuryLabelKeyForLevel } from "../config.mjs";
+import { hasRestorationPower } from "../burns.mjs";
+import { escapeHTML } from "../utils.mjs";
 import {
   gatedAttributePaths,
   inCreationMode,
@@ -82,7 +85,8 @@ export class ClashActor extends Actor {
     if (total >= CLASH.deathThreshold) {
       await ChatMessage.create({
         speaker: ChatMessage.getSpeaker({ actor: this }),
-        content: `<div class="clash-card clash-death"><h3>${game.i18n.format("CLASH.Chat.DeathTitle", { name: this.name })}</h3><p>${game.i18n.format("CLASH.Chat.DeathBody", { total })}</p></div>`
+        content: `<div class="clash-card clash-death"><h3>${game.i18n.format("CLASH.Chat.DeathTitle", { name: escapeHTML(this.name) })}</h3><p>${game.i18n.format("CLASH.Chat.DeathBody", { total })}</p></div>`,
+        flags: { [SYS]: { card: "death", actorUuid: this.uuid } }
       });
     }
   }
@@ -107,15 +111,23 @@ export class ClashActor extends Actor {
 
   /**
    * Restoration Burn: instantly heal injury levels at 2 charges per level.
+   * Requires an Empower or Power skill on the caster paying the Burn Charges
+   * (Core Rules pp. 5, 15).
    * @param {number} levels - Levels of injury to remove.
+   * @param {object} [options]
+   * @param {Actor} [options.healer=this] - Empowered actor paying the Burn Charges.
    * @returns {Promise<boolean>}
    */
-  async restoreInjury(levels) {
+  async restoreInjury(levels, { healer = this } = {}) {
     const current = this.system.injury.level ?? 0;
     if (current <= 0) return false;
-    levels = Math.clamp(Number(levels) || 0, 1, current);
+    if (!healer || !hasRestorationPower(healer)) {
+      ui.notifications.warn(game.i18n.format("CLASH.Warn.RestorationNeedsPower", { name: healer?.name ?? this.name }));
+      return false;
+    }
+    levels = Math.clamp(Math.trunc(Number(levels) || 0), 1, current);
     const cost = levels * 2;
-    if (!await this.spendBurn(cost)) return false;
+    if (!await healer.spendBurn(cost)) return false;
 
     const remaining = current - levels;
     await this.update({
@@ -123,9 +135,19 @@ export class ClashActor extends Actor {
       "system.injury.stabilized": true
     });
 
+    const body = healer === this
+      ? game.i18n.format("CLASH.Chat.Restoration", { name: escapeHTML(this.name), levels, cost })
+      : game.i18n.format("CLASH.Chat.RestorationOther", {
+          healer: escapeHTML(healer.name),
+          target: escapeHTML(this.name),
+          levels,
+          cost
+        });
+
     await ChatMessage.create({
-      speaker: ChatMessage.getSpeaker({ actor: this }),
-      content: `<div class="clash-card clash-rest"><h3>${game.i18n.localize("CLASH.Burn.restoration")}</h3><p>${game.i18n.format("CLASH.Chat.Restoration", { name: this.name, levels, cost })}</p></div>`
+      speaker: ChatMessage.getSpeaker({ actor: healer }),
+      content: `<div class="clash-card clash-rest"><h3>${game.i18n.localize("CLASH.Burn.restoration")}</h3><p>${body}</p></div>`,
+      flags: { [SYS]: { card: "restoration", actorUuid: this.uuid, healerUuid: healer.uuid } }
     });
     return true;
   }
@@ -142,7 +164,8 @@ export class ClashActor extends Actor {
     await this.#refreshItems();
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor: this }),
-      content: `<div class="clash-card clash-rest"><h3>${game.i18n.localize("CLASH.Rest.Break")}</h3><p>${game.i18n.format("CLASH.Chat.BreakBody", { name: this.name })}</p></div>`
+      content: `<div class="clash-card clash-rest"><h3>${game.i18n.localize("CLASH.Rest.Break")}</h3><p>${game.i18n.format("CLASH.Chat.BreakBody", { name: escapeHTML(this.name) })}</p></div>`,
+      flags: { [SYS]: { card: "rest", kind: "break", actorUuid: this.uuid } }
     });
   }
 
@@ -180,13 +203,17 @@ export class ClashActor extends Actor {
     await this.#refreshItems();
 
     let content = `<div class="clash-card clash-rest"><h3>${game.i18n.localize("CLASH.Rest.CoreRest")}</h3>`;
-    content += `<p>${game.i18n.format("CLASH.Chat.CoreRestBody", { name: this.name })}</p>`;
+    content += `<p>${game.i18n.format("CLASH.Chat.CoreRestBody", { name: escapeHTML(this.name) })}</p>`;
     if (results.length) content += `<ul>${results.map(r => `<li>${r}</li>`).join("")}</ul>`;
     if (level >= CLASH.deathThreshold) {
       content += `<p class="clash-death-warning">${game.i18n.format("CLASH.Chat.DeathBody", { total: level })}</p>`;
     }
     content += `</div>`;
-    await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: this }), content });
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor: this }),
+      content,
+      flags: { [SYS]: { card: "rest", kind: "core", actorUuid: this.uuid } }
+    });
   }
 
   /** Restore uses of all refresh-type equipment. */
@@ -213,7 +240,8 @@ export class ClashActor extends Actor {
     await this.update({ "system.shine.used": true });
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor: this }),
-      content: `<div class="clash-card clash-shine"><h3><i class="fa-solid fa-star"></i> ${game.i18n.localize("CLASH.Shine.Title")}</h3><p>${game.i18n.format("CLASH.Chat.ShineBody", { name: this.name })}</p></div>`
+      content: `<div class="clash-card clash-shine"><h3><i class="fa-solid fa-star"></i> ${game.i18n.localize("CLASH.Shine.Title")}</h3><p>${game.i18n.format("CLASH.Chat.ShineBody", { name: escapeHTML(this.name) })}</p></div>`,
+      flags: { [SYS]: { card: "shine", actorUuid: this.uuid } }
     });
   }
 

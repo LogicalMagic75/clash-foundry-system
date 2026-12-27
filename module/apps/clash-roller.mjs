@@ -111,6 +111,7 @@ export class ClashRoller {
       }),
       attackerName: pkg.actor.name,
       attacker: pkg.actor,
+      attackerSkillId: pkg.skill?.id ?? null,
       attackerFormula: pkg.formula,
       burns: pkg.burns
     });

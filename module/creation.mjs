@@ -1,3 +1,4 @@
+import { SYS } from "./constants.mjs";
 import { CLASH } from "./config.mjs";
 
 /**
@@ -120,6 +121,83 @@ export function syncGatewaySkill(draft) {
     };
   }
   return draft;
+}
+
+/** Read a skill's granted-power-attack marker from Foundry flags (Document or plain object). */
+function grantedPowerAttackMarker(item) {
+  return item?.getFlag?.(SYS, "grantedPowerAttack") ?? item?.flags?.[SYS]?.grantedPowerAttack ?? null;
+}
+
+/** Whether a skill uses the default granted Power Attack name for `range`. */
+function isDefaultGrantName(name, range) {
+  const label = range === "adjacent" ? "adjacent" : "distant";
+  return new RegExp(`power attack \\(${label}\\)$`, "i").test(String(name ?? "").trim());
+}
+
+/**
+ * Partition an actor's existing skill items back into a wizard draft:
+ * - Row 0 holds the Empower gateway when present.
+ * - Up to two granted Power Attacks (adjacent / distant) populate `grants` so
+ *   custom names and descriptions survive reopening.
+ * - All other skills — including chosen Power skills like Fireshot — stay in
+ *   the six player-chosen rows.
+ * @param {object[]} items  Skill items belonging to the actor.
+ * @returns {{gateway: object|null, skills: object[], grants: Record<string, {name: string, description: string}>}}
+ */
+export function seedCreationSkills(items = []) {
+  const sorted = [...items]
+    .filter(item => !item.type || item.type === "skill")
+    .sort((a, b) => String(a.name ?? "").localeCompare(String(b.name ?? "")));
+  const gateway = sorted.find(item => item.system?.source === "empower") ?? null;
+
+  const grantedItems = new Set();
+  const grants = {};
+  if (gateway) {
+    const gatewayAttr = gateway.system?.attribute;
+    const isCandidate = (item, range) => item !== gateway
+      && !grantedItems.has(item)
+      && item.system?.source === "power"
+      && item.system?.type === "attack"
+      && item.system?.attribute === gatewayAttr
+      && item.system?.range === range;
+
+    for (const range of ["adjacent", "distant"]) {
+      const flagged = sorted.find(item => {
+        if (item === gateway || grantedItems.has(item)) return false;
+        const marker = grantedPowerAttackMarker(item);
+        return marker === range || (marker === true && item.system?.range === range);
+      });
+      const named = flagged ?? sorted.find(item => isCandidate(item, range) && isDefaultGrantName(item.name, range));
+      const extra = named ?? (sorted.length > CREATION_SKILL_COUNT
+        ? sorted.find(item => isCandidate(item, range))
+        : null);
+      if (extra) {
+        grantedItems.add(extra);
+        grants[`0-${range}`] = {
+          name: extra.name,
+          description: plainDescription(extra.system?.description)
+        };
+      }
+    }
+  }
+
+  const remaining = sorted.filter(item => item !== gateway && !grantedItems.has(item));
+  const ordered = gateway ? [gateway, ...remaining] : remaining;
+  const skills = Array.from({ length: CREATION_SKILL_COUNT }, (_, index) => {
+    const item = ordered[index];
+    return item
+      ? {
+          name: item.name,
+          attribute: item.system.attribute,
+          type: item.system.type,
+          range: item.system.range,
+          source: item.system.source,
+          description: plainDescription(item.system.description)
+        }
+      : { name: "", attribute: "force", type: "other", range: "adjacent", source: "mundane", description: "" };
+  });
+
+  return { gateway, skills, grants };
 }
 
 /**

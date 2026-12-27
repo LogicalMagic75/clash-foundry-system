@@ -22,10 +22,17 @@ export function pendingInitiative(combatants) {
   return combatants.filter(needsInitiative);
 }
 
+/** Whether a combatant (or its initiative group) is player-owned for tie-breaking. */
+function isPlayerSide(combatant, group) {
+  if (group?.members?.size) return [...group.members].some(member => member.hasPlayerOwner);
+  return !!combatant.hasPlayerOwner;
+}
+
 /**
  * Tracker order (Core Rules §6.2): highest initiative first. Initiative ties
- * are ordered rather than rerolled — members of the same initiative group act
- * consecutively, then player characters act before NPCs, then by name.
+ * are ordered rather than rerolled — player characters (and player-owned
+ * groups) act before NPCs, members of the same initiative group stay
+ * consecutive, then by name.
  */
 export function compareInitiative(a, b) {
   const ia = hasInitiative(a) ? a.initiative : -Infinity;
@@ -33,8 +40,11 @@ export function compareInitiative(a, b) {
   if (ia !== ib) return ib - ia;
   const ga = groupOf(a);
   const gb = groupOf(b);
+  const sa = isPlayerSide(a, ga) ? 1 : 0;
+  const sb = isPlayerSide(b, gb) ? 1 : 0;
+  if (sa !== sb) return sb - sa;
   if (ga !== gb) {
-    if (!ga) return 1;  // an ungrouped combatant follows a group on a tie
+    if (!ga) return 1;  // an ungrouped combatant follows a group on a tie within the same side
     if (!gb) return -1;
     const byName = (ga.name || "").localeCompare(gb.name || "");
     if (byName) return byName;
@@ -128,4 +138,28 @@ export function buildInitiativeRows(turns, { formulas = new Map() } = {}) {
     });
   }
   return rows;
+}
+
+/**
+ * Filter batch initiative rolls down to those with at least one visible
+ * combatant, so hidden combatants — and groups whose members are all hidden —
+ * never leak dice onto the public summary card.
+ * @param {object[]} rolled     Batch entries `{ roll, combatantIds }`.
+ * @param {object} combatants   Combatant collection (supports `.get(id)`) or iterable.
+ * @returns {object[]}          The Roll instances safe to include on a public card.
+ */
+export function publicInitiativeRolls(rolled, combatants) {
+  let lookup;
+  if (typeof combatants?.get === "function") {
+    lookup = id => combatants.get(id);
+  } else {
+    const byId = new Map([...(combatants ?? [])].map(combatant => [combatant.id, combatant]));
+    lookup = id => byId.get(id);
+  }
+  return (rolled ?? [])
+    .filter(entry => (entry.combatantIds ?? []).some(id => {
+      const combatant = lookup(id);
+      return combatant && !combatant.hidden;
+    }))
+    .map(entry => entry.roll);
 }

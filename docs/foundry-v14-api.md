@@ -71,12 +71,13 @@ export class ClashCharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2
     return { ...context, actor: this.actor, system: this.actor.system };
   }
 
-  /** @override — native DOM only, no jQuery. */
-  _onRender(context, options) {
-    super._onRender(context, options);
-    for (const el of this.element.querySelectorAll("[data-item-property]")) {
-      el.addEventListener("change", this.#onItemPropertyChange.bind(this));
-    }
+  /** @override — delegate once on the sheet element so re-renders never duplicate listeners. */
+  async _onFirstRender(context, options) {
+    await super._onFirstRender(context, options);
+    this.element.addEventListener("change", event => {
+      const el = event.target.closest?.("[data-item-property]");
+      if (el && this.element.contains(el)) this.#onItemPropertyChange(el);
+    });
   }
 
   // Inside a static action handler, `this` is the sheet instance.
@@ -120,7 +121,7 @@ const ok = await foundry.applications.api.DialogV2.confirm({ window: { title }, 
 Source: `module/apps/clash-roller.mjs`
 
 ```javascript
-const roll = new Roll("3d8 - 1", actor.getRollData()); // `${diceCount}${die}` plus any flat modifier
+const roll = new foundry.dice.Roll("3d8 - 1", actor.getRollData()); // `${diceCount}${die}` plus any flat modifier
 await roll.evaluate();                                // always awaited
 const tooltip = await roll.render();                  // HTML for the chat card
 

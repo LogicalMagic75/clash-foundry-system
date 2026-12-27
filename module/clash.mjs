@@ -27,6 +27,7 @@ import { registerChatHooks } from "./chat.mjs";
 import { registerDiceSoNiceHooks } from "./dice-appearance.mjs";
 import { registerHotbarHooks } from "./hotbar.mjs";
 import { HighStakes, registerHighStakesHooks } from "./high-stakes.mjs";
+import { GmShine, registerGmShineHooks } from "./gm-shine.mjs";
 
 
 Hooks.once("init", () => {
@@ -59,6 +60,15 @@ Hooks.once("init", () => {
       },
       set: on => HighStakes.set(on),
       toggle: () => HighStakes.toggle()
+    },
+    GmShine,
+    gmShine: {
+      get used() {
+        return GmShine.used;
+      },
+      use: () => GmShine.use(),
+      reset: () => GmShine.reset(),
+      prompt: () => GmShine.prompt()
     }
   };
   CONFIG.CLASH = CLASH;
@@ -113,6 +123,7 @@ Hooks.once("init", () => {
   registerDiceSoNiceHooks();
   registerHotbarHooks();
   registerHighStakesHooks();
+  registerGmShineHooks();
   registerCreationHooks();
 
   // Preload templates referenced as partials or rendered frequently.
@@ -135,7 +146,8 @@ Hooks.once("init", () => {
     `systems/${SYS}/templates/dialog/secret-clash-dialog.hbs`,
     `systems/${SYS}/templates/dialog/multi-target-defense-dialog.hbs`,
     `systems/${SYS}/templates/dialog/initiative-group-dialog.hbs`,
-    `systems/${SYS}/templates/dialog/opposition-dialog.hbs`
+    `systems/${SYS}/templates/dialog/opposition-dialog.hbs`,
+    `systems/${SYS}/templates/dialog/restoration-dialog.hbs`
   ]);
 });
 
@@ -184,6 +196,15 @@ Hooks.on("getSceneControlButtons", controls => {
     visible: game.user.isGM,
     onChange: (event, active) => HighStakes.set(active)
   };
+  tools.gmShine = {
+    name: "gmShine",
+    title: GmShine.used ? "CLASH.Shine.GMUsedTitle" : "CLASH.Shine.GMAvailableTitle",
+    icon: GmShine.used ? "fa-regular fa-star" : "fa-solid fa-star",
+    order: Object.keys(tools).length,
+    button: true,
+    visible: game.user.isGM,
+    onChange: () => GmShine.prompt()
+  };
   tools.endOfSession = {
     name: "endOfSession",
     title: "CLASH.EndOfSession.Title",
@@ -209,11 +230,20 @@ function registerHandlebarsHelpers() {
  * player built it without the wizard; the GM can reopen the wizard later.
  */
 function registerCreationHooks() {
-  Hooks.on("createItem", item => {
+  const updating = new Set();
+  Hooks.on("createItem", async (item, _options, userId) => {
+    if (userId !== game.user.id) return;
     const actor = item.parent;
     if (actor?.type !== "character" || item.type !== "skill") return;
-    if (actor.system.creationComplete) return;
+    if (actor.system.creationComplete || updating.has(actor.id)) return;
+    if (!actor.canUserModify(game.user, "update")) return;
     if (actor.items.filter(entry => entry.type === "skill").length < CREATION_SKILL_COUNT) return;
-    actor.update({ "system.creationComplete": true });
+
+    updating.add(actor.id);
+    try {
+      await actor.update({ "system.creationComplete": true });
+    } finally {
+      updating.delete(actor.id);
+    }
   });
 }

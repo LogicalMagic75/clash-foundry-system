@@ -34,7 +34,7 @@ export function scaleTargetCap(charges) {
   return Math.max(1, Math.trunc(Number(charges) || 0)) * 4;
 }
 
-const DEFENDER_TYPES = new Set(["character", "npc"]);
+export const DEFENDER_TYPES = new Set(["character", "npc"]);
 
 /**
  * Pick the defenders of a Scale attack: unique defender actors other than the

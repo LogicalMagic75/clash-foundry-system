@@ -1,5 +1,6 @@
 import { SYS } from "../constants.mjs";
-import { chooseBreakthrough, sessionResetUpdates } from "../advancement.mjs";
+import { chooseBreakthrough, sessionResetUpdates, sessionShineResetUpdates } from "../advancement.mjs";
+import { GmShine } from "../gm-shine.mjs";
 import { Training } from "./training.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -29,6 +30,7 @@ export class EndOfSession extends HandlebarsApplicationMixin(ApplicationV2) {
       toggleSuccess: EndOfSession.#onToggleSuccess,
       clearTrainable: EndOfSession.#onClearTrainable,
       offerTraining: EndOfSession.#onOfferTraining,
+      toggleGmShine: EndOfSession.#onToggleGmShine,
       finalize: EndOfSession.#onFinalize
     }
   };
@@ -40,8 +42,10 @@ export class EndOfSession extends HandlebarsApplicationMixin(ApplicationV2) {
   /** @type {Map<string, string>} Actor id -> skill id the GM chose to keep. */
   kept = new Map();
 
-  /** @type {number|null} Hook id for live advancement updates. */
+  /** @type {number|null} Hook ids for live advancement and Shine updates. */
   #itemHook = null;
+  #actorHook = null;
+  #settingHook = null;
 
   /**
    * Open (or focus) the harness.
@@ -60,7 +64,7 @@ export class EndOfSession extends HandlebarsApplicationMixin(ApplicationV2) {
   /*  Rendering                                   */
   /* -------------------------------------------- */
 
-  /** Re-render when a player's sheet changes an advancement flag. @override */
+  /** Re-render when a player's sheet changes an advancement or Shine flag. @override */
   async _onFirstRender(context, options) {
     await super._onFirstRender(context, options);
     this.#itemHook ??= Hooks.on("updateItem", (item, changed) => {
@@ -69,12 +73,23 @@ export class EndOfSession extends HandlebarsApplicationMixin(ApplicationV2) {
       const relevant = "success" in system || "breakthrough" in system || "trainable" in system;
       if (relevant) this.render();
     });
+    this.#actorHook ??= Hooks.on("updateActor", (actor, changed) => {
+      if (actor.type !== "character") return;
+      if ("shine" in (changed.system ?? {})) this.render();
+    });
+    this.#settingHook ??= Hooks.on("updateSetting", setting => {
+      if (setting.key === `${SYS}.gmShineUsed`) this.render();
+    });
   }
 
   /** @override */
   _onClose(options) {
     if (this.#itemHook !== null) Hooks.off("updateItem", this.#itemHook);
+    if (this.#actorHook !== null) Hooks.off("updateActor", this.#actorHook);
+    if (this.#settingHook !== null) Hooks.off("updateSetting", this.#settingHook);
     this.#itemHook = null;
+    this.#actorHook = null;
+    this.#settingHook = null;
     super._onClose(options);
   }
 
@@ -98,6 +113,7 @@ export class EndOfSession extends HandlebarsApplicationMixin(ApplicationV2) {
         id: actor.id,
         name: actor.name,
         img: actor.img,
+        shineUsed: Boolean(actor.system.shine?.used),
         skills: skills.map(skill => ({
           id: skill.id,
           name: skill.name,
@@ -114,7 +130,7 @@ export class EndOfSession extends HandlebarsApplicationMixin(ApplicationV2) {
         multiple: achieved.length > 1
       };
     });
-    return { ...context, characters };
+    return { ...context, characters, gmShineUsed: GmShine.used };
   }
 
   /** Every player character, in name order. */
@@ -163,9 +179,15 @@ export class EndOfSession extends HandlebarsApplicationMixin(ApplicationV2) {
     await Training.offer(actor, skill);
   }
 
+  static async #onToggleGmShine() {
+    await GmShine.prompt();
+    await this.render();
+  }
+
   static async #onFinalize() {
+    const characters = this.#characters();
     const plans = [];
-    for (const actor of this.#characters()) {
+    for (const actor of characters) {
       const skills = actor.items.filter(item => item.type === "skill");
       const keepId = chooseBreakthrough(
         skills.map(skill => ({ id: skill.id, breakthrough: skill.system.breakthrough })),
@@ -190,6 +212,13 @@ export class EndOfSession extends HandlebarsApplicationMixin(ApplicationV2) {
     for (const { actor, updates } of plans) {
       await actor.updateEmbeddedDocuments("Item", updates);
     }
+
+    const shineUpdates = sessionShineResetUpdates(
+      characters.map(actor => ({ id: actor.id, shineUsed: Boolean(actor.system.shine?.used) }))
+    );
+    if (shineUpdates.length) await Actor.updateDocuments(shineUpdates);
+    if (GmShine.used) await GmShine.reset();
+
     this.kept.clear();
     ui.notifications.info(game.i18n.localize("CLASH.EndOfSession.ResetDone"));
     await this.render();

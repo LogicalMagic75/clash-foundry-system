@@ -9,7 +9,7 @@
       "system": {
         "rarity": "common", "effectType": "recovery", "equipped": false,
         "usage": { "type": "charges", "value": 1, "max": 1 },
-        "description": "<p><strong>Recovery.</strong> Single-use. Instantly stabilizes one injury without a Treatment CLASH.</p>"
+        "description": "<p><strong>Recovery.</strong> Sci-Fi consumable (1 Charge). Instantly heals 1 Injury Level.</p>"
       }
     },
     {
@@ -20,7 +20,7 @@
       "system": {
         "rarity": "common", "effectType": "bonus", "equipped": false,
         "usage": { "type": "charges", "value": 1, "max": 1 },
-        "description": "<p><strong>Bonus.</strong> Single-use. Grants The Upper Hand (+1 die) on all Force-based CLASHes for one scene.</p>"
+        "description": "<p><strong>Bonus.</strong> Fantasy consumable (1 Charge). Grants +1d6 to Force rolls for the next minute.</p>"
       }
     },
     {
@@ -31,7 +31,7 @@
       "system": {
         "rarity": "common", "effectType": "empowerment", "equipped": false,
         "usage": { "type": "charges", "value": 1, "max": 1 },
-        "description": "<p><strong>Empowerment.</strong> Single-use. Make one Distant attack with a free Scale Burn (up to 4 targets) at no Burn Charge cost.</p>"
+        "description": "<p><strong>Empowerment.</strong> Modern consumable (1 Charge). Performs a &ldquo;Scale&rdquo; Burn on a Distant Attack capability without spending a Burn Charge.</p>"
       }
     },
     {
@@ -42,7 +42,7 @@
       "system": {
         "rarity": "rare", "effectType": "protection", "equipped": false,
         "usage": { "type": "passive", "value": 1, "max": 1 },
-        "description": "<p><strong>Protection.</strong> Passive while equipped. Reduce the severity of any injury you suffer by one level (a Minor injury is negated entirely).</p>"
+        "description": "<p><strong>Protection.</strong> Modern equipment (Passive). Reduces incoming Distant Damage by 2.</p>"
       }
     },
     {
@@ -53,7 +53,7 @@
       "system": {
         "rarity": "rare", "effectType": "bonus", "equipped": false,
         "usage": { "type": "passive", "value": 1, "max": 1 },
-        "description": "<p><strong>Bonus.</strong> Passive while equipped. Grants The Upper Hand (+1 die) on Sneaking CLASHes.</p>"
+        "description": "<p><strong>Bonus.</strong> Fantasy equipment (Passive). Adds +1d6 to Stealth (Deftness) rolls.</p>"
       }
     },
     {
@@ -64,7 +64,7 @@
       "system": {
         "rarity": "rare", "effectType": "grant", "equipped": false,
         "usage": { "type": "passive", "value": 1, "max": 1 },
-        "description": "<p><strong>Grant.</strong> Passive while equipped. Grants the Examination skill at Level 2 (or +1 Level if already known), and darkvision.</p>"
+        "description": "<p><strong>Grant.</strong> Cyberpunk equipment (Passive). Grants Night Vision and Thermal Vision (Utility).</p>"
       }
     },
     {
@@ -75,7 +75,7 @@
       "system": {
         "rarity": "rare", "effectType": "advantage", "equipped": false,
         "usage": { "type": "refresh", "value": 1, "max": 1 },
-        "description": "<p><strong>Advantage.</strong> Once per rest. Reroll your entire dice pool and keep the better result.</p>"
+        "description": "<p><strong>Advantage.</strong> Noir equipment (1/Rest). Flip the coin to gain The Upper Hand (+1 die) on any single roll.</p>"
       }
     },
     {
@@ -86,7 +86,7 @@
       "system": {
         "rarity": "legendary", "effectType": "enhancement", "equipped": false,
         "usage": { "type": "refresh", "value": 3, "max": 3 },
-        "description": "<p><strong>Enhancement.</strong> Passive: your Swordplay pool rolls one die size larger. Three times per rest: add +3 to a Swordplay CLASH total after rolling.</p>"
+        "description": "<p><strong>Enhancement (Passive).</strong> Mythic artifact. Increases Force Die Size by +1 step (e.g., d8 &rarr; d10).</p><p><strong>Empowerment (3/Rest).</strong> Spend a use to activate a &ldquo;Potency&rdquo; Burn on an attack for free.</p>"
       }
     },
     {
@@ -97,7 +97,7 @@
       "system": {
         "rarity": "legendary", "effectType": "utility", "equipped": false,
         "usage": { "type": "refresh", "value": 3, "max": 3 },
-        "description": "<p><strong>Utility.</strong> Three times per rest: seize and hurl a massive object or creature — resolve as a Distant attack using Reason, with The Upper Hand.</p>"
+        "description": "<p><strong>Utility (Passive).</strong> Sci-Fi artifact. Can lift and move heavy objects at range.</p><p><strong>Advantage (3/Rest).</strong> Grant The Upper Hand (+1 die) when using the environment to attack enemies.</p>"
       }
     }
   ]

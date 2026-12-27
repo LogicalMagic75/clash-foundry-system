@@ -34,6 +34,11 @@
           {{#if rerolls}} <i class="fa-solid fa-rotate" title="{{clashLoc 'CLASH.Called.Rerolled'}}"></i>{{/if}}
           {{/if}}
         </span>
+        {{#if canMarkSuccess}}
+        <button type="button" class="clash-multi-button" data-clash-action="mark-row-success" data-row-index="{{index}}">
+          <i class="fa-solid fa-check-circle"></i> {{clashLoc "CLASH.Chat.MarkSuccess"}}
+        </button>
+        {{/if}}
       </div>
       <span class="clash-multi-row-state">
         {{#if passed}}<i class="fa-solid fa-check"></i> {{clashLoc "CLASH.Called.Pass"}}{{else}}<i class="fa-solid fa-xmark"></i> {{clashLoc "CLASH.Called.Fail"}}{{/if}}

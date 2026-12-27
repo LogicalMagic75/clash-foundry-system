@@ -31,9 +31,21 @@
           {{#if damage}} &bull; {{clashLoc "CLASH.MultiTarget.Damage"}} <strong>{{damage}}</strong> &bull; <span class="clash-severity severity-{{severity}}">{{severityLabel}}</span>{{/if}}
           {{#if rerolls}} <i class="fa-solid fa-rotate" title="{{clashLoc 'CLASH.MultiTarget.Rerolled'}}"></i>{{/if}}
         </span>
+        {{#if canMarkSuccess}}
+        <button type="button" class="clash-multi-button" data-clash-action="mark-row-success" data-row-index="{{index}}">
+          <i class="fa-solid fa-check-circle"></i> {{clashLoc "CLASH.Chat.MarkSuccess"}}
+        </button>
+        {{/if}}
       </div>
       <span class="clash-multi-row-state">
-        {{#if applied}}<i class="fa-solid fa-check"></i> {{clashLoc "CLASH.Chat.Applied"}}{{else}}{{#if passed}}<i class="fa-solid fa-shield-halved"></i>{{/if}}{{/if}}
+        {{#if damage}}
+        <button type="button" class="clash-multi-button" data-gm-only
+                data-clash-action="apply-multi-injury" data-row-index="{{index}}">
+          <i class="fa-solid fa-heart-crack"></i> {{clashLoc "CLASH.Chat.ApplyInjury"}}
+        </button>
+        {{else}}
+          {{#if passed}}<i class="fa-solid fa-shield-halved"></i>{{/if}}
+        {{/if}}
       </span>
     </div>
     {{#if rollHTML}}
@@ -47,5 +59,17 @@
 
   <p class="clash-multi-summary">{{summary}}</p>
   {{#if allDefended}}<p class="clash-outcome">{{clashLoc "CLASH.MultiTarget.AllDefended"}}</p>{{/if}}
+  {{#if hasHits}}
+  <div class="clash-card-buttons">
+    <button type="button" data-gm-only data-clash-action="apply-all-multi-injury">
+      <i class="fa-solid fa-heart-crack"></i> {{clashLoc "CLASH.MultiTarget.ApplyAll"}}
+    </button>
+    {{#if canMarkAttackerSuccess}}
+    <button type="button" data-clash-action="mark-success">
+      <i class="fa-solid fa-check-circle"></i> {{clashLoc "CLASH.Chat.MarkSuccess"}}
+    </button>
+    {{/if}}
+  </div>
+  {{/if}}
   <p class="clash-hint">{{clashLoc "CLASH.MultiTarget.ResultHint"}}</p>
 </div>

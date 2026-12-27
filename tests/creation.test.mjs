@@ -7,6 +7,7 @@ import {
   canLowerAttribute,
   canRaiseAttribute,
   grantedPowerAttacks,
+  seedCreationSkills,
   skillUsage,
   slotsForAttributes,
   syncGatewaySkill,
@@ -177,4 +178,43 @@ test("granted Power Attacks count against the Empower attribute's slots", () => 
   assert.equal(overflow.params.attribute, "force");
   assert.equal(overflow.params.used, 8);
   assert.equal(overflow.params.max, 6);
+});
+
+test("reopening creation preserves chosen Power skills and custom granted Power Attacks", () => {
+  const item = (name, system, flags = {}) => ({ name, type: "skill", system, flags });
+  const wizardItems = [
+    item("Wizardry", { attribute: "reason", type: "other", range: "adjacent", source: "empower", description: "<p>Arcane arts.</p>" }),
+    item("Fireshot", { attribute: "reason", type: "attack", range: "distant", source: "power", description: "<p>Fiery bolt.</p>" }),
+    item("Arcana", { attribute: "reason", type: "other", range: "adjacent", source: "mundane", description: "" }),
+    item("History", { attribute: "reason", type: "other", range: "adjacent", source: "mundane", description: "" }),
+    item("Resolve", { attribute: "will", type: "defense", range: "adjacent", source: "mundane", description: "" }),
+    item("Quarterstaff", { attribute: "force", type: "attack", range: "adjacent", source: "mundane", description: "" }),
+    item("Shocking Touch", { attribute: "reason", type: "attack", range: "adjacent", source: "power", description: "<p>Melee shock.</p>" }, { "clash-system": { grantedPowerAttack: "adjacent" } }),
+    item("Arcing Bolt", { attribute: "reason", type: "attack", range: "distant", source: "power", description: "<p>Ranged lightning.</p>" }, { "clash-system": { grantedPowerAttack: "distant" } })
+  ];
+
+  const seeded = seedCreationSkills(wizardItems);
+  assert.equal(seeded.gateway?.name, "Wizardry");
+  assert.deepEqual(
+    seeded.skills.map(entry => entry.name),
+    ["Wizardry", "Arcana", "Fireshot", "History", "Quarterstaff", "Resolve"]
+  );
+  assert.equal(seeded.skills.find(entry => entry.name === "Fireshot")?.source, "power");
+  assert.deepEqual(seeded.grants, {
+    "0-adjacent": { name: "Shocking Touch", description: "Melee shock." },
+    "0-distant": { name: "Arcing Bolt", description: "Ranged lightning." }
+  });
+
+  // Unflagged characters with default granted names also keep chosen Power skills.
+  const legacyItems = [
+    item("Wizardry", { attribute: "reason", type: "other", range: "adjacent", source: "empower", description: "" }),
+    item("Fireshot", { attribute: "reason", type: "attack", range: "distant", source: "power", description: "" }),
+    item("Arcana", { attribute: "reason", type: "other", range: "adjacent", source: "mundane", description: "" }),
+    item("Power Attack (Adjacent)", { attribute: "reason", type: "attack", range: "adjacent", source: "power", description: "<p>Close strike.</p>" }),
+    item("Power Attack (Distant)", { attribute: "reason", type: "attack", range: "distant", source: "power", description: "<p>Ranged blast.</p>" })
+  ];
+  const legacy = seedCreationSkills(legacyItems);
+  assert.deepEqual(legacy.skills.slice(0, 3).map(entry => entry.name), ["Wizardry", "Arcana", "Fireshot"]);
+  assert.equal(legacy.grants["0-adjacent"].name, "Power Attack (Adjacent)");
+  assert.equal(legacy.grants["0-distant"].description, "Ranged blast.");
 });

@@ -155,7 +155,7 @@ export class SecretClash {
     const safeAttribute = Object.hasOwn(CLASH.attributes, attribute) ? attribute : DEFAULT_ATTRIBUTE;
     const safeDie = CLASH.dieSteps.includes(die) ? die : "d8";
     const oppositionFormula = poolFormula(Math.clamp(Number(count) || 3, 1, 12), safeDie, modifier);
-    const oppositionRoll = await new Roll(oppositionFormula).evaluate();
+    const oppositionRoll = await attributeRoll(new foundry.dice.Roll(oppositionFormula), null, game.users.activeGM ?? game.user).evaluate();
     const oppositionTotal = oppositionRoll.total;
     const rolls = [oppositionRoll];
     const entries = [];
@@ -164,11 +164,11 @@ export class SecretClash {
       const actorDie = actor.system.attributes?.[safeAttribute] ?? "d4";
       const formula = actorPoolFormula(actorDie, actor.system.injuryPenalty ?? 0);
 
-      let roll = await attributeRoll(new Roll(formula), actor).evaluate();
+      let roll = await attributeRoll(new foundry.dice.Roll(formula), actor).evaluate();
       let rerolls = 0;
       let guard = 0;
       while (roll.total === oppositionTotal && guard++ < 20) {
-        roll = await attributeRoll(new Roll(formula), actor).evaluate();
+        roll = await attributeRoll(new foundry.dice.Roll(formula), actor).evaluate();
         rerolls++;
       }
 

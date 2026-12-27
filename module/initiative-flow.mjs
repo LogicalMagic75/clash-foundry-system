@@ -1,6 +1,6 @@
 import { SYS } from "./constants.mjs";
 import { ClashCombat } from "./documents/combat.mjs";
-import { buildInitiativeRows, groupOf, hasInitiative, needsInitiative } from "./initiative.mjs";
+import { buildInitiativeRows, groupOf, hasInitiative, needsInitiative, publicInitiativeRolls } from "./initiative.mjs";
 import { ClashRoller } from "./apps/clash-roller.mjs";
 import { InitiativeGroups } from "./apps/initiative-groups.mjs";
 
@@ -121,7 +121,7 @@ export class ClashInitiative {
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker(),
       content,
-      rolls: rolls.map(rolled => rolled.roll),
+      rolls: publicInitiativeRolls(rolls, combat.combatants),
       flags: { [SYS]: { card: "initiative", round: combat.round } }
     });
   }

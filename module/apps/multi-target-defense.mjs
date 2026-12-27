@@ -1,9 +1,9 @@
 import { SYS } from "../constants.mjs";
 import { CLASH, severityForDamage } from "../config.mjs";
-import { attributeRoll } from "../dice-appearance.mjs";
-import { isPoolFormula, poolFormula } from "../pools.mjs";
+import { DEFENDER_TYPES, isPoolFormula, poolFormula } from "../pools.mjs";
 import { acquire, serialize } from "../utils.mjs";
 import { ClashRoller } from "./clash-roller.mjs";
+import { evaluatePool, validPoolFormula } from "./roll-utils.mjs";
 
 const TEMPLATES = {
   dialog: `systems/${SYS}/templates/dialog/multi-target-defense-dialog.hbs`,
@@ -151,11 +151,12 @@ export class MultiTargetDefense {
    * @param {string} [options.die]
    * @param {number} [options.modifier]
    * @param {Actor|null} [options.attacker]        The attacking actor when a player starts the card.
+   * @param {string|null} [options.attackerSkillId]  The attacker's skill id (if trained), for Mark Success.
    * @param {string|null} [options.attackerFormula]  The already-built attacker pool to hold.
    * @param {object|null} [options.burns]          Burns paid for the attack, for the card tags.
    * @returns {Promise<ChatMessage|null>}
    */
-  static async start({ actorUuids, label = "", attackerName = "", total = "", count = 3, die = "d8", modifier = 0, attacker = null, attackerFormula = null, burns = null }) {
+  static async start({ actorUuids, label = "", attackerName = "", total = "", count = 3, die = "d8", modifier = 0, attacker = null, attackerSkillId = null, attackerFormula = null, burns = null }) {
     if (!game.user.isGM && !attacker?.isOwner) {
       ui.notifications.warn(game.i18n.localize("CLASH.MultiTarget.NotGM"));
       return null;
@@ -181,7 +182,9 @@ export class MultiTargetDefense {
     let heldFormula = attackerFormula;
     if (fixedRaw !== "") {
       attackerTotal = Math.trunc(Number(fixedRaw));
-    } else if (!heldFormula) {
+    } else if (heldFormula) {
+      if (!validPoolFormula(heldFormula)) return null;
+    } else {
       const safeDie = CLASH.dieSteps.includes(die) ? die : "d8";
       heldFormula = poolFormula(Math.clamp(Number(count) || 3, 1, 12), safeDie, modifier);
     }
@@ -193,6 +196,7 @@ export class MultiTargetDefense {
       label,
       attackerName: attackerName || attacker?.name || game.i18n.localize("CLASH.MultiTarget.DefaultAttacker"),
       attackerUuid: attacker?.uuid ?? null,
+      attackerSkillId: attackerSkillId ?? null,
       attackerImg: attacker?.img ?? null,
       attackerFormula: heldFormula,
       attackerTotal,
@@ -204,6 +208,7 @@ export class MultiTargetDefense {
         name: actor.name,
         img: actor.img,
         formula: null,
+        skillId: null,
         skillName: null,
         attribute: null,
         total: null,
@@ -252,7 +257,6 @@ export class MultiTargetDefense {
         skill: defaultSkill,
         attribute: defaultSkill?.system.attribute ?? "deftness",
         isDefense: true,
-        defenseOnly: true,
         confirmLabel: "CLASH.MultiTarget.LockIn",
         title: flags.attackerTotal === null
           ? game.i18n.format("CLASH.MultiTarget.DefendAgainstHeld", { name: flags.attackerName })
@@ -265,6 +269,7 @@ export class MultiTargetDefense {
 
       const choice = {
         formula: pkg.formula,
+        skillId: pkg.skill?.id ?? null,
         skillName: pkg.skill?.name ?? game.i18n.format("CLASH.Roll.UntrainedLabel", {
           attribute: game.i18n.localize(CLASH.attributes[pkg.attribute])
         }),
@@ -294,19 +299,38 @@ export class MultiTargetDefense {
    * the last defender is ready. Runs on the GM's client, serialised per card.
    * @param {ChatMessage} message
    * @param {string} actorUuid
-   * @param {{formula: string, skillName?: string, attribute?: string}} choice
+   * @param {{formula: string, skillId?: string|null, skillName?: string, attribute?: string}} choice
    * @returns {Promise<ChatMessage|null>}
    */
-  static async applyChoice(message, actorUuid, { formula, skillName = null, attribute = null } = {}) {
+  static async applyChoice(message, actorUuid, { formula, skillId = null, skillName = null, attribute = null } = {}) {
     if (!game.user.isGM) return null;
     if (!isPoolFormula(formula)) return null;
 
     return serialize(this.#queue, message.id,
-      () => this.#applyChoice(message, actorUuid, { formula, skillName, attribute }));
+      () => this.#applyChoice(message, actorUuid, { formula, skillId, skillName, attribute }));
+  }
+
+  /**
+   * Resolve early with only the defenses locked in so far. Lets the GM proceed
+   * when an affected player is absent so the card cannot deadlock.
+   * @param {ChatMessage} message
+   * @returns {Promise<ChatMessage|null>}
+   */
+  static async resolveEarly(message) {
+    if (!game.user.isGM) return null;
+    const flags = message.flags?.[SYS];
+    if (!flags || flags.card !== "multi-defense" || flags.resolved) return null;
+
+    const ready = (flags.defenders ?? []).filter(defender => defender.formula);
+    if (!ready.length) {
+      ui.notifications.warn(game.i18n.localize("CLASH.MultiTarget.NoDefenses"));
+      return null;
+    }
+    return serialize(this.#queue, message.id, () => this.#resolveAll(message, { defenders: ready }));
   }
 
   /** Apply one locked-in defense. Runs serialised via {@link applyChoice}. */
-  static async #applyChoice(message, actorUuid, { formula, skillName, attribute }) {
+  static async #applyChoice(message, actorUuid, { formula, skillId, skillName, attribute }) {
     const flags = message.flags?.[SYS];
     if (!flags || flags.card !== "multi-defense" || flags.resolved) return null;
 
@@ -314,7 +338,7 @@ export class MultiTargetDefense {
     if (!row || row.formula) return null;
 
     const defenders = flags.defenders.map(defender => defender.uuid === actorUuid
-      ? { ...defender, formula, skillName, attribute }
+      ? { ...defender, formula, skillId: skillId ?? null, skillName, attribute }
       : defender);
     const next = { ...flags, defenders };
     const content = await this.#renderCard(next);
@@ -353,7 +377,12 @@ export class MultiTargetDefense {
     if (hasFixed) {
       attackTotal = Math.trunc(Number(flags.attackerTotal));
     } else {
-      attackRoll = await this.#rollPool(flags.attackerFormula, attacker);
+      attackRoll = await evaluatePool(
+        flags.attackerFormula,
+        attacker,
+        attacker ? null : (game.users.activeGM ?? game.user)
+      );
+      if (!attackRoll) return null;
       attackTotal = attackRoll.total;
       rolls.push(attackRoll);
     }
@@ -361,11 +390,14 @@ export class MultiTargetDefense {
     const entries = [];
     for (const defender of rowsToRoll) {
       const actor = await fromUuid(defender.uuid);
-      let roll = await this.#rollPool(defender.formula, actor);
+      let roll = await evaluatePool(defender.formula, actor);
+      if (!roll) return null;
       rolls.push(roll);
       let rerolls = 0;
       while (roll.total === attackTotal && rerolls < 20) {
-        roll = await this.#rollPool(defender.formula, actor);
+        const next = await evaluatePool(defender.formula, actor);
+        if (!next) return null;
+        roll = next;
         rolls.push(roll);
         rerolls++;
       }
@@ -375,18 +407,11 @@ export class MultiTargetDefense {
     const rows = buildDefenseRows(entries, attackTotal).map(row => ({
       ...row,
       severityLabel: row.severity ? game.i18n.localize(CLASH.injuries[row.severity].label) : null,
-      applied: row.damage > 0
+      canMarkSuccess: row.passed && !!row.skillId
     }));
     const hit = rows.filter(row => !row.passed).length;
     const defended = rows.length - hit;
-
-    // Every hit lands now: the table resolves in one step, not a chain of buttons.
-    for (const row of rows) {
-      if (!row.damage) continue;
-      const target = await fromUuid(row.uuid);
-      if (!target) continue;
-      await target.addInjury(row.severity);
-    }
+    const canMarkAttackerSuccess = hit > 0 && !!flags.attackerUuid && !!flags.attackerSkillId;
 
     const content = await foundry.applications.handlebars.renderTemplate(TEMPLATES.result, {
       label: flags.label,
@@ -398,7 +423,9 @@ export class MultiTargetDefense {
       rows,
       defended,
       hit,
+      hasHits: hit > 0,
       allDefended: hit === 0,
+      canMarkAttackerSuccess,
       summary: game.i18n.format("CLASH.MultiTarget.Summary", { defended, hit, total: rows.length })
     });
 
@@ -410,11 +437,15 @@ export class MultiTargetDefense {
         [SYS]: {
           card: "multi-defense-result",
           resolves: message.id,
-          appliedRows: rows.filter(row => row.applied).map(row => row.index),
+          actorUuid: flags.attackerUuid ?? null,
+          skillId: flags.attackerSkillId ?? null,
+          appliedRows: [],
+          markedSuccessRows: [],
           rows: rows.map(row => ({
             index: row.index,
             uuid: row.uuid,
             name: row.name,
+            skillId: row.skillId ?? null,
             total: row.total,
             damage: row.damage,
             severity: row.severity,
@@ -434,9 +465,54 @@ export class MultiTargetDefense {
     return result;
   }
 
-  /** Evaluate one held pool, keeping the actor's dice identity. */
-  static async #rollPool(formula, actor) {
-    return attributeRoll(new Roll(formula), actor).evaluate();
+  /**
+   * Apply one hit row's injury from a multi-target result card (GM only).
+   * @param {ChatMessage} message
+   * @param {number} rowIndex
+   */
+  static async applyRow(message, rowIndex) {
+    if (!game.user.isGM) return;
+    return serialize(this.#queue, message.id, async () => {
+      const flags = message.flags?.[SYS];
+      if (!flags || flags.card !== "multi-defense-result") return;
+      const applied = new Set(flags.appliedRows ?? []);
+      const row = flags.rows?.find(entry => entry.index === Number(rowIndex));
+      if (!row || !row.severity || applied.has(row.index)) return;
+
+      const target = await fromUuid(row.uuid);
+      if (!target) return ui.notifications.error(game.i18n.localize("CLASH.Warn.TargetMissing"));
+      await target.addInjury(row.severity);
+      applied.add(row.index);
+      await message.update({ [`flags.${SYS}.appliedRows`]: [...applied] });
+    });
+  }
+
+  /**
+   * Apply every unapplied hit on a multi-target result card in one click (GM only).
+   * @param {ChatMessage} message
+   */
+  static async applyAll(message) {
+    if (!game.user.isGM) return;
+    return serialize(this.#queue, message.id, async () => {
+      const flags = message.flags?.[SYS];
+      if (!flags || flags.card !== "multi-defense-result") return;
+      const applied = new Set(flags.appliedRows ?? []);
+      const pending = (flags.rows ?? []).filter(row => row.severity > 0 && !applied.has(row.index));
+      if (!pending.length) return;
+
+      let missing = false;
+      for (const row of pending) {
+        const target = await fromUuid(row.uuid);
+        if (!target) {
+          missing = true;
+          continue;
+        }
+        await target.addInjury(row.severity);
+        applied.add(row.index);
+      }
+      if (missing) ui.notifications.error(game.i18n.localize("CLASH.Warn.TargetMissing"));
+      await message.update({ [`flags.${SYS}.appliedRows`]: [...applied] });
+    });
   }
 
   /** Render the pending/resolved state of the challenge card. */

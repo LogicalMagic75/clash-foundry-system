@@ -110,7 +110,7 @@ class MockCombatant {
   }
 
   getInitiativeRoll(formula) {
-    const roll = Roll.create(formula || this._getInitiativeFormula(), {});
+    const roll = foundry.dice.Roll.create(formula || this._getInitiativeFormula(), {});
     const record = { user: game.user.id, combatant: this.id, formula: roll.formula, total: null };
     current().rolls.push(record);
     roll.record = record;
@@ -308,6 +308,7 @@ globalThis.ChatMessage = {
   }
 };
 globalThis.foundry = {
+  dice: { Roll: MockRoll },
   utils: { escapeHTML: text => String(text), randomID: () => `id${serial++}` },
   applications: {
     handlebars: {
@@ -638,4 +639,28 @@ test("an initiative group shares one roll, keeps its members together, and disso
     assert.notEqual(combat.combatants.get("goblin-a").initiative, null);
     assert.notEqual(combat.combatants.get("goblin-b").initiative, null);
   });
+});
+
+test("hidden combatants and fully hidden groups do not leak rolls onto the public summary card", async () => {
+  const { table, gm } = await openTable();
+  table.addCombatant({ id: "assassin", name: "Assassin", hidden: true, actor: hero(3, "deftness", "d12") });
+  table.addCombatant({ id: "stalker-1", name: "Stalker 1", hidden: true, actor: hero(2, "deftness", "d8") });
+  table.addCombatant({ id: "stalker-2", name: "Stalker 2", hidden: true, actor: hero(2, "deftness", "d8") });
+  await table.act(gm, () => gm.combat.setInitiativeGroup(["stalker-1", "stalker-2"], { name: "Ambushers" }));
+
+  await table.act(gm, () => gm.combat.startCombat());
+
+  // Hidden combatants still receive initiative scores on the GM's tracker.
+  assert.ok(Number.isFinite(gm.combat.combatants.get("assassin").initiative));
+  assert.ok(Number.isFinite(gm.combat.combatants.get("stalker-1").initiative));
+  assert.ok(Number.isFinite(gm.combat.combatants.get("stalker-2").initiative));
+
+  // Only the two visible goblins' rolls appear on the public summary message.
+  const [card] = summaryCards(gm);
+  assert.deepEqual(card.rolls.map(roll => roll.record.combatant).sort(), ["goblin-a", "goblin-b"]);
+  const summaryTemplate = gm.templates.at(-1);
+  assert.deepEqual(
+    summaryTemplate.data.rows.map(row => row.id).sort(),
+    ["borin", "goblin-a", "goblin-b", "kael"]
+  );
 });

@@ -1,6 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { breakthroughUpdates, chooseBreakthrough, migrateLegacySuccess, sessionResetUpdates } from "../module/advancement.mjs";
+import {
+  breakthroughUpdates,
+  chooseBreakthrough,
+  migrateLegacySuccess,
+  sessionResetUpdates,
+  sessionShineResetUpdates
+} from "../module/advancement.mjs";
 
 const skill = (id, overrides = {}) => ({
   id,
@@ -70,5 +76,17 @@ test("the reset leaves untouched skills and existing trainable state alone", () 
   ];
   assert.deepEqual(sessionResetUpdates(skills, "b"), [
     { _id: "b", "system.success": false, "system.breakthrough": false, "system.trainable": true }
+  ]);
+});
+
+test("sessionShineResetUpdates resets only characters whose Shine was used", () => {
+  const characters = [
+    { id: "a", shineUsed: true },
+    { id: "b", shineUsed: false },
+    { id: "c", shineUsed: true }
+  ];
+  assert.deepEqual(sessionShineResetUpdates(characters), [
+    { _id: "a", "system.shine.used": false },
+    { _id: "c", "system.shine.used": false }
   ]);
 });

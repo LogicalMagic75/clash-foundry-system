@@ -14,7 +14,7 @@
       <select name="opposition">
         <option value="" data-hint="{{chooseHint}}" {{#unless hasOpposition}}selected{{/unless}}>{{clashLoc "CLASH.Roll.OppositionChoose"}}</option>
         {{#each oppositionOptions}}
-        <option value="{{value}}" data-hint="{{hint}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+        <option value="{{value}}" data-hint="{{hint}}" {{#if invalid}}data-invalid="true"{{/if}} {{#if selected}}selected{{/if}}>{{label}}</option>
         {{/each}}
       </select>
     </div>
@@ -105,7 +105,8 @@
         <button type="button" class="clash-step" data-clash-step="1" title="{{clashLoc 'CLASH.Roll.Increment'}}" aria-label="{{clashLoc 'CLASH.Roll.Increment'}}">+</button>
       </div>
     </div>
-    <div class="form-group slim">
+    {{#if showActionBurns}}
+    <div class="form-group slim" data-scale-row>
       <label title="{{clashLoc 'CLASH.Burn.ScaleHint'}}">{{clashLoc "CLASH.Burn.scale"}}</label>
       <div class="clash-stepper">
         <button type="button" class="clash-step" data-clash-step="-1" title="{{clashLoc 'CLASH.Roll.Decrement'}}" aria-label="{{clashLoc 'CLASH.Roll.Decrement'}}">&minus;</button>
@@ -126,6 +127,7 @@
       <label title="{{clashLoc 'CLASH.Burn.ReachHint'}}">{{clashLoc "CLASH.Burn.reach"}}</label>
       <input type="checkbox" name="reach"/>
     </div>
+    {{/if}}
     <div class="clash-burn-cost-line">
       {{clashLoc "CLASH.Burn.Cost"}}: <span class="clash-burn-cost" data-burn-cost>0</span>
     </div>
@@ -133,6 +135,7 @@
       <label title="{{clashLoc 'CLASH.Burn.GambitHint'}}"><i class="fa-solid fa-dice"></i> {{clashLoc "CLASH.Burn.Gambit"}}</label>
       <input type="checkbox" name="gambit"/>
     </div>
+    <p class="clash-hint hidden" data-gambit-zero-hint>{{clashLoc "CLASH.Burn.GambitZeroOnly"}}</p>
     <div class="form-group hidden" data-tradeoff-row>
       <label>{{clashLoc "CLASH.Burn.Tradeoff"}}</label>
       <input type="text" name="tradeoff" placeholder="{{clashLoc 'CLASH.Burn.TradeoffPlaceholder'}}"/>

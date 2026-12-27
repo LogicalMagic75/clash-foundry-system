@@ -70,6 +70,7 @@ export class OpposedClash {
 
     // Roll both sides at the same instant, each pool keeping its own identity.
     let attackRoll = await evaluatePool(flags.formula, attacker);
+    if (!attackRoll) return;
     let defenseRoll = await defensePkg.roll.evaluate();
     let attackTotal = attackRoll.total;
     let defenseTotal = defenseRoll.total;
@@ -81,6 +82,7 @@ export class OpposedClash {
     while (attackTotal === defenseTotal && guard++ < 20) {
       const ra = await evaluatePool(flags.formula, attacker);
       const rd = await evaluatePool(defensePkg.formula, defensePkg.actor);
+      if (!ra || !rd) return;
       rolls.push(ra, rd);
       rerolls.push({ attack: ra.total, defense: rd.total });
       attackRoll = ra;
@@ -91,7 +93,7 @@ export class OpposedClash {
 
     const attackerWins = attackTotal > defenseTotal;
     const isAttack = flags.isAttack !== false && !!defenderActor;
-    const damage = attackerWins && isAttack ? attackTotal - defenseTotal : 0;
+    const damage = attackerWins && defenderActor ? attackTotal - defenseTotal : 0;
     const severity = severityForDamage(damage);
     const successActorUuid = attackerWins ? flags.attackerUuid : (defenderActor?.uuid ?? flags.targetUuid ?? null);
     const successSkillId = attackerWins ? flags.skillId : (defensePkg.skill?.id ?? null);
@@ -201,6 +203,7 @@ export class OpposedClash {
 
     let attackRoll = await evaluatePool(flags.formula, attacker);
     let oppositionRoll = await evaluatePool(opposition.formula, null, game.users.activeGM);
+    if (!attackRoll || !oppositionRoll) return;
     let attackTotal = attackRoll.total;
     let oppositionTotal = oppositionRoll.total;
     const rolls = [attackRoll, oppositionRoll];
@@ -210,6 +213,7 @@ export class OpposedClash {
     while (attackTotal === oppositionTotal && guard++ < 20) {
       const ra = await evaluatePool(flags.formula, attacker);
       const ro = await evaluatePool(opposition.formula, null, game.users.activeGM);
+      if (!ra || !ro) return;
       rolls.push(ra, ro);
       rerolls.push({ attack: ra.total, defense: ro.total });
       attackRoll = ra;
@@ -279,7 +283,7 @@ export class OpposedClash {
     const attacker = await fromUuid(flags.attackerUuid);
     if (!attacker) return ui.notifications.error(game.i18n.localize("CLASH.Warn.TargetMissing"));
 
-    const roll = attributeRoll(new Roll(flags.formula, attacker.getRollData()), attacker);
+    const roll = attributeRoll(new foundry.dice.Roll(flags.formula, attacker.getRollData()), attacker);
     await roll.evaluate();
     const skill = flags.skillId ? attacker.items.get(flags.skillId) ?? null : null;
     const context = {

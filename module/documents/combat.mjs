@@ -9,12 +9,13 @@ import { attributeRoll } from "../dice-appearance.mjs";
  * Post one automatic initiative roll to chat, the way Foundry posts a core
  * initiative roll. Hidden combatants roll privately to the GM.
  */
-async function postInitiativeRoll({ roll, name, combatant }) {
+async function postInitiativeRoll({ roll, name, combatant, hidden }) {
+  const isHidden = hidden ?? !!combatant?.hidden;
   const chatData = await roll.toMessage({
     speaker: ChatMessage.getSpeaker({ actor: combatant?.actor, token: combatant?.token, alias: name }),
     flavor: game.i18n.format("COMBAT.RollsInitiative", { name: foundry.utils.escapeHTML(name) }),
     flags: { "core.initiativeRoll": true }
-  }, { messageMode: combatant?.hidden ? "gm" : undefined, create: false });
+  }, { messageMode: isHidden ? "gm" : undefined, create: false });
   return ChatMessage.create(chatData);
 }
 
@@ -246,7 +247,13 @@ export class ClashCombat extends Combat {
     const roller = this.#groupRoller(group);
     if (!roller) return null;
     const rolled = await this.#rollCombatant(roller);
-    return { ...rolled, name: group.name || rolled.name, combatantIds: [...group.members].map(member => member.id) };
+    const members = [...group.members];
+    return {
+      ...rolled,
+      name: group.name || rolled.name,
+      hidden: members.every(member => member.hidden),
+      combatantIds: members.map(member => member.id)
+    };
   }
 
   /**
@@ -302,7 +309,7 @@ export class ClashCombatant extends Combatant {
   getInitiativeRoll(formula) {
     formula = formula || this._getInitiativeFormula();
     const rollData = this.actor?.getRollData() ?? {};
-    return attributeRoll(Roll.create(formula, rollData), this.actor);
+    return attributeRoll(foundry.dice.Roll.create(formula, rollData), this.actor);
   }
 
   /**

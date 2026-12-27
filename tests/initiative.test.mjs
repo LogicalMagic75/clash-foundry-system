@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   buildInitiativeRows, compareInitiative, expectedInitiative, groupOf, hasInitiative, initiativeFormula,
-  initiativePool, needsInitiative, pendingInitiative, pickGroupRoller
+  initiativePool, needsInitiative, pendingInitiative, pickGroupRoller, publicInitiativeRolls
 } from "../module/initiative.mjs";
 
 /** A combatant-shaped stand-in. */
@@ -62,6 +62,27 @@ test("group members stay consecutive on tied initiative", () => {
   assert.deepEqual(order.map(c => c.name), ["Goblin A", "Goblin B", "Pack A", "Aargh", "Zed"]);
   const positions = name => order.map(c => c.name).indexOf(name);
   assert.equal(positions("Goblin B") - positions("Goblin A"), 1, "Gang members act one after the other");
+});
+
+test("player characters beat NPC groups on a tie while keeping group members consecutive", () => {
+  const npcGang = { id: "g1", name: "Gang", initiative: 8, members: new Set() };
+  const goblinA = combatant("Goblin A", 8, { group: npcGang });
+  const goblinB = combatant("Goblin B", 8, { group: npcGang });
+  npcGang.members.add(goblinA);
+  npcGang.members.add(goblinB);
+
+  const pcSquad = { id: "g2", name: "Squad", initiative: 8, members: new Set() };
+  const pc1 = combatant("Cara", 8, { hasPlayerOwner: true, group: pcSquad });
+  const allyNpc = combatant("Scout", 8, { hasPlayerOwner: false, group: pcSquad });
+  pcSquad.members.add(pc1);
+  pcSquad.members.add(allyNpc);
+
+  const soloPc = combatant("Zed", 8, { hasPlayerOwner: true });
+  const soloNpc = combatant("Aargh", 8, { hasPlayerOwner: false });
+
+  const order = [soloNpc, goblinB, soloPc, allyNpc, goblinA, pc1].sort(compareInitiative);
+
+  assert.deepEqual(order.map(c => c.name), ["Cara", "Scout", "Zed", "Goblin A", "Goblin B", "Aargh"]);
 });
 
 test("an untrained initiative roll is one Deftness die minus the injury penalty", () => {
@@ -125,4 +146,27 @@ test("summary rows follow tracker order, skip hidden and unrolled combatants, an
     { id: "Goblin", name: "Goblin", img: undefined, initiative: 4, first: false, playerOwned: false, formula: "2d6 - 1", group: "Gang" },
     { id: "Goblin 2", name: "Goblin 2", img: undefined, initiative: 4, first: false, playerOwned: false, formula: null, group: "Gang" }
   ]);
+});
+
+test("publicInitiativeRolls excludes hidden combatants and fully hidden groups", () => {
+  const combatants = [
+    combatant("visible", 8),
+    combatant("hidden-solo", 10, { hidden: true }),
+    combatant("ambush-1", 6, { hidden: true }),
+    combatant("ambush-2", 6, { hidden: true }),
+    combatant("mixed-hidden", 5, { hidden: true }),
+    combatant("mixed-visible", 5, { hidden: false })
+  ];
+  const rolled = [
+    { roll: { id: "r-visible" }, combatantIds: ["visible"] },
+    { roll: { id: "r-hidden" }, combatantIds: ["hidden-solo"] },
+    { roll: { id: "r-ambush" }, combatantIds: ["ambush-1", "ambush-2"] },
+    { roll: { id: "r-mixed" }, combatantIds: ["mixed-hidden", "mixed-visible"] },
+    { roll: { id: "r-removed" }, combatantIds: ["deleted-id"] }
+  ];
+
+  assert.deepEqual(
+    publicInitiativeRolls(rolled, combatants).map(roll => roll.id),
+    ["r-visible", "r-mixed"]
+  );
 });

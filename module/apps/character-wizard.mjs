@@ -9,6 +9,7 @@ import {
   canRaiseAttribute,
   grantedPowerAttacks,
   plainDescription,
+  seedCreationSkills,
   skillUsage,
   slotsForAttributes,
   syncGatewaySkill,
@@ -99,27 +100,9 @@ export class CharacterWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     const attributes = Object.fromEntries(
       Object.keys(CLASH.attributes).map(key => [key, actor.system.attributes?.[key] ?? "d4"])
     );
-    // Power skills are granted by Empower skills, so they do not fill the six
-    // player-chosen rows when the wizard is reopened on a finished character.
-    // The Empower gateway leads the list so it is always row one.
-    const existing = actor.items
-      .filter(item => item.type === "skill" && item.system.source !== "power")
-      .sort((a, b) => a.name.localeCompare(b.name));
-    const gateway = existing.find(item => item.system.source === "empower") ?? null;
-    const ordered = gateway ? [gateway, ...existing.filter(item => item !== gateway)] : existing;
-    const skills = Array.from({ length: CREATION_SKILL_COUNT }, (_, index) => {
-      const item = ordered[index];
-      return item
-        ? {
-            name: item.name,
-            attribute: item.system.attribute,
-            type: item.system.type,
-            range: item.system.range,
-            source: item.system.source,
-            description: plainDescription(item.system.description)
-          }
-        : { name: "", attribute: "force", type: "other", range: "adjacent", source: "mundane", description: "" };
-    });
+    const { gateway, skills, grants } = seedCreationSkills(
+      actor.items.filter(item => item.type === "skill")
+    );
     return {
       name: actor.name,
       concept: actor.system.concept ?? "",
@@ -130,7 +113,7 @@ export class CharacterWizard extends HandlebarsApplicationMixin(ApplicationV2) {
         attribute: gateway?.system.attribute ?? "reason",
         description: plainDescription(gateway?.system.description)
       },
-      grants: {},
+      grants,
       skills
     };
   }
@@ -183,10 +166,10 @@ export class CharacterWizard extends HandlebarsApplicationMixin(ApplicationV2) {
       .map(([value, label]) => ({ value, label: game.i18n.localize(label) }));
     const rangeChoices = Object.entries(CLASH.skillRanges)
       .map(([value, label]) => ({ value, label: game.i18n.localize(label) }));
-    // The Path step owns the first Empower gateway; extra Empower skills are
-    // still legal in the remaining rows (the book sets no limit).
+    // The Path step owns the Empower gateway; the remaining rows offer Mundane,
+    // or Power when the Empowered path was chosen.
     const sourceChoices = Object.entries(CLASH.skillSources)
-      .filter(([value]) => empowered || value === "mundane")
+      .filter(([value]) => value === "mundane" || (empowered && value === "power"))
       .map(([value, label]) => ({ value, label: game.i18n.localize(label) }));
     const withSelected = (choices, selected) => choices.map(choice => ({ ...choice, selected: choice.value === selected }));
 
@@ -242,7 +225,7 @@ export class CharacterWizard extends HandlebarsApplicationMixin(ApplicationV2) {
       gateway: gatewaySkill ? {
         name: gatewaySkill.name,
         attributeLabel: game.i18n.localize(CLASH.attributes[gatewaySkill.attribute] ?? gatewaySkill.attribute),
-        pool: `${gatewaySkill.level ?? 2}${draft.attributes[gatewaySkill.attribute] ?? "d4"}`
+        die: draft.attributes[gatewaySkill.attribute] ?? "d4"
       } : null,
       skills: mappedSkills,
       editableSkills: mappedSkills.filter(skill => !empowered || skill.index > 0),
@@ -421,7 +404,12 @@ export class CharacterWizard extends HandlebarsApplicationMixin(ApplicationV2) {
       const updates = [];
       const creates = [];
 
-      for (const entry of [...this.draft.skills, ...granted]) {
+      const entries = [
+        ...this.draft.skills.map(entry => ({ ...entry, isGranted: false })),
+        ...granted.map(entry => ({ ...entry, isGranted: true }))
+      ];
+
+      for (const entry of entries) {
         const name = entry.name.trim();
         if (!name) continue;
         const fields = {
@@ -435,7 +423,8 @@ export class CharacterWizard extends HandlebarsApplicationMixin(ApplicationV2) {
         if (match) {
           const update = {
             _id: match.id,
-            ...Object.fromEntries(Object.entries(fields).map(([key, value]) => [`system.${key}`, value]))
+            ...Object.fromEntries(Object.entries(fields).map(([key, value]) => [`system.${key}`, value])),
+            [`flags.${SYS}.grantedPowerAttack`]: entry.isGranted ? entry.range : null
           };
           if (description) update["system.description"] = description;
           updates.push(update);
@@ -444,11 +433,13 @@ export class CharacterWizard extends HandlebarsApplicationMixin(ApplicationV2) {
           let suffix = 2;
           while (usedNames.has(unique.toLowerCase())) unique = `${name} (${suffix++})`;
           usedNames.add(unique.toLowerCase());
-          creates.push({
+          const create = {
             name: unique,
             type: "skill",
             system: { level: 2, ...fields, description }
-          });
+          };
+          if (entry.isGranted) create.flags = { [SYS]: { grantedPowerAttack: entry.range } };
+          creates.push(create);
         }
       }
 

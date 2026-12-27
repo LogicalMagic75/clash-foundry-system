@@ -71,3 +71,15 @@ export function sessionResetUpdates(skills, keepId = null) {
     return [update];
   });
 }
+
+/**
+ * Build the actor updates that reset spent Shine flags at End of Session
+ * (Core Rules p. 4: Shine is once per session).
+ * @param {object[]} characters  `{ id, shineUsed }`
+ * @returns {object[]}  Updates suitable for `Actor.updateDocuments`.
+ */
+export function sessionShineResetUpdates(characters) {
+  return characters
+    .filter(character => character.shineUsed)
+    .map(character => ({ _id: character.id, "system.shine.used": false }));
+}

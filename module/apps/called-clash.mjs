@@ -1,9 +1,9 @@
 import { SYS } from "../constants.mjs";
 import { CLASH } from "../config.mjs";
-import { attributeRoll } from "../dice-appearance.mjs";
 import { isPoolFormula, poolFormula } from "../pools.mjs";
-import { acquire, serialize } from "../utils.mjs";
+import { acquire, escapeHTML, serialize } from "../utils.mjs";
 import { ClashRoller } from "./clash-roller.mjs";
+import { evaluatePool } from "./roll-utils.mjs";
 
 const TEMPLATES = {
   dialog: `systems/${SYS}/templates/dialog/called-clash-dialog.hbs`,
@@ -214,6 +214,7 @@ export class CalledClash {
         name: actor.name,
         img: actor.img,
         formula: null,
+        skillId: null,
         skillName: null,
         attribute: null,
         shine: false,
@@ -256,38 +257,47 @@ export class CalledClash {
     const release = acquire(this.#choosing, `${message.id}:${actorUuid}`);
     if (!release) return null;
 
+    let wantShine = false;
     try {
+      const allowShine = canDeclareShine(flags.responders, actorUuid) && !actor.system.shine?.used;
       const pkg = await ClashRoller.prompt(actor, {
         isDefense: true,
+        allowShine,
         pickerLabel: "CLASH.Called.SkillPicker",
         confirmLabel: "CLASH.Called.LockIn",
         title: game.i18n.format("CLASH.Called.RespondTitle", { name: flags.oppositionName })
       });
       if (!pkg) return null;
+      if (pkg.shine) {
+        wantShine = true;
+      } else {
+        const choice = {
+          formula: pkg.formula,
+          skillId: pkg.skill?.id ?? null,
+          skillName: pkg.skill?.name ?? game.i18n.format("CLASH.Roll.UntrainedLabel", {
+            attribute: game.i18n.localize(CLASH.attributes[pkg.attribute])
+          }),
+          attribute: pkg.attribute
+        };
 
-      const choice = {
-        formula: pkg.formula,
-        skillName: pkg.skill?.name ?? game.i18n.format("CLASH.Roll.UntrainedLabel", {
-          attribute: game.i18n.localize(CLASH.attributes[pkg.attribute])
-        }),
-        attribute: pkg.attribute
-      };
-
-      if (message.canUserModify(game.user, "update")) {
-        return this.applyResponse(message, actorUuid, choice);
+        if (message.canUserModify(game.user, "update")) {
+          return this.applyResponse(message, actorUuid, choice);
+        }
+        game.socket.emit(`system.${SYS}`, {
+          type: "calledClashResponse",
+          messageId: message.id,
+          actorUuid,
+          userId: game.user.id,
+          ...choice
+        });
+        ui.notifications.info(game.i18n.localize("CLASH.Called.ChoiceSent"));
+        return null;
       }
-      game.socket.emit(`system.${SYS}`, {
-        type: "calledClashResponse",
-        messageId: message.id,
-        actorUuid,
-        userId: game.user.id,
-        ...choice
-      });
-      ui.notifications.info(game.i18n.localize("CLASH.Called.ChoiceSent"));
-      return null;
     } finally {
       release();
     }
+    if (wantShine) return this.declareShine(message, actorUuid);
+    return null;
   }
 
   /**
@@ -318,7 +328,7 @@ export class CalledClash {
 
     const confirmed = await foundry.applications.api.DialogV2.confirm({
       window: { title: game.i18n.localize("CLASH.Called.ShineTitle") },
-      content: `<p>${game.i18n.format("CLASH.Called.ShineConfirm", { name: actor.name })}</p>`,
+      content: `<p>${game.i18n.format("CLASH.Called.ShineConfirm", { name: escapeHTML(actor.name) })}</p>`,
       rejectClose: false
     });
     if (!confirmed) return null;
@@ -341,13 +351,13 @@ export class CalledClash {
    * Runs on the GM's client, serialised per card.
    * @param {ChatMessage} message
    * @param {string} actorUuid
-   * @param {{formula: string, skillName?: string, attribute?: string}} choice
+   * @param {{formula: string, skillId?: string|null, skillName?: string, attribute?: string}} choice
    * @returns {Promise<ChatMessage|null>}
    */
-  static async applyResponse(message, actorUuid, { formula, skillName = null, attribute = null } = {}) {
+  static async applyResponse(message, actorUuid, { formula, skillId = null, skillName = null, attribute = null } = {}) {
     if (!game.user.isGM) return null;
     if (!isPoolFormula(formula)) return null;
-    return this.#serialize(message.id, () => this.#applyResponse(message, actorUuid, { formula, skillName, attribute }));
+    return this.#serialize(message.id, () => this.#applyResponse(message, actorUuid, { formula, skillId, skillName, attribute }));
   }
 
   /**
@@ -387,7 +397,7 @@ export class CalledClash {
   }
 
   /** Apply one locked-in response. Runs serialised via {@link applyResponse}. */
-  static async #applyResponse(message, actorUuid, { formula, skillName, attribute }) {
+  static async #applyResponse(message, actorUuid, { formula, skillId, skillName, attribute }) {
     const flags = message.flags?.[SYS];
     if (!flags || flags.card !== "called-clash" || flags.resolved) return null;
 
@@ -395,7 +405,7 @@ export class CalledClash {
     if (!row || row.formula || row.shine) return null;
 
     const responders = flags.responders.map(responder => responder.uuid === actorUuid
-      ? { ...responder, formula, skillName, attribute }
+      ? { ...responder, formula, skillId: skillId ?? null, skillName, attribute }
       : responder);
     await message.update({
       content: await this.#renderCard({ ...flags, responders }),
@@ -461,7 +471,8 @@ export class CalledClash {
     if (fixed) {
       oppositionTotal = Math.trunc(Number(flags.oppositionTotal));
     } else {
-      oppositionRoll = await this.#rollPool(flags.oppositionFormula, null, game.users.activeGM ?? game.user);
+      oppositionRoll = await evaluatePool(flags.oppositionFormula, null, game.users.activeGM ?? game.user);
+      if (!oppositionRoll) return null;
       oppositionTotal = oppositionRoll.total;
       rolls.push(oppositionRoll);
     }
@@ -473,18 +484,24 @@ export class CalledClash {
         continue;
       }
       const actor = await fromUuid(responder.uuid);
-      let roll = await this.#rollPool(responder.formula, actor);
+      let roll = await evaluatePool(responder.formula, actor);
+      if (!roll) return null;
       rolls.push(roll);
       let rerolls = 0;
       while (roll.total === oppositionTotal && rerolls < 20) {
-        roll = await this.#rollPool(responder.formula, actor);
+        const next = await evaluatePool(responder.formula, actor);
+        if (!next) return null;
+        roll = next;
         rolls.push(roll);
         rerolls++;
       }
       entries.push({ ...responder, total: roll.total, rerolls, rollHTML: await roll.render() });
     }
 
-    const rows = buildCalledClashRows(entries, oppositionTotal);
+    const rows = buildCalledClashRows(entries, oppositionTotal).map(row => ({
+      ...row,
+      canMarkSuccess: row.passed && !row.shine && !!row.skillId
+    }));
     const wins = rows.filter(row => row.passed).length;
 
     const content = await foundry.applications.handlebars.renderTemplate(TEMPLATES.result, {
@@ -508,9 +525,12 @@ export class CalledClash {
           card: "called-clash-result",
           resolves: message.id,
           oppositionTotal,
+          markedSuccessRows: [],
           rows: rows.map(row => ({
+            index: row.index,
             uuid: row.uuid,
             name: row.name,
+            skillId: row.skillId ?? null,
             total: row.total,
             passed: row.passed,
             shine: row.shine
@@ -525,11 +545,6 @@ export class CalledClash {
     });
 
     return result;
-  }
-
-  /** Evaluate one pool, keeping the actor's dice identity. */
-  static async #rollPool(formula, actor = null, user = null) {
-    return attributeRoll(new Roll(formula), actor, user).evaluate();
   }
 
   /** Render the pending/resolved state of the challenge card. */

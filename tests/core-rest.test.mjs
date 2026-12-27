@@ -76,3 +76,14 @@ test("Core Rest warns when an unstabilized injury reaches the death threshold", 
   assert.equal(update["system.injury.level"], 6);
   assert.match(content, /CLASH\.Chat\.DeathBody/);
 });
+
+test("Core Rest escapes actor names and stamps clash-system card flags", async () => {
+  messages.length = 0;
+  const { actor } = makeActor(0, true);
+  actor.name = "<img src=x onerror=alert(1)> & 'Bob'";
+  await actor.coreRest();
+  const msg = messages[0];
+  assert.equal(msg?.flags?.["clash-system"]?.card, "rest");
+  assert.doesNotMatch(msg?.content ?? "", /<img src=x/);
+  assert.match(msg?.content ?? "", /&lt;img src=x onerror=alert\(1\)&gt; &amp; &#x27;Bob&#x27;/);
+});

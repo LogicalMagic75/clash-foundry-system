@@ -1,6 +1,6 @@
 import { SYS } from "../constants.mjs";
 import { CLASH } from "../config.mjs";
-import { selectOptions } from "../utils.mjs";
+import { acquire, escapeHTML, selectOptions } from "../utils.mjs";
 
 const CARD = `systems/${SYS}/templates/chat/training-card.hbs`;
 const DIALOG = `systems/${SYS}/templates/dialog/training-dialog.hbs`;
@@ -11,6 +11,9 @@ const DIALOG = `systems/${SYS}/templates/dialog/training-dialog.hbs`;
  * owning player chooses one legal advancement from the whispered card.
  */
 export class Training {
+
+  /** In-flight guards so double-clicking cannot open two training dialogs. */
+  static #opening = new Set();
 
   /**
    * GM trigger: whisper a training offer for one trainable skill.
@@ -83,108 +86,144 @@ export class Training {
       return null;
     }
 
-    const attribute = skill.system.attribute;
-    const attributeLabel = game.i18n.localize(CLASH.attributes[attribute]);
-    const die = actor.attributeDie(attribute);
-    const dieIndex = CLASH.dieSteps.indexOf(die);
-    const nextDie = dieIndex >= 0 ? CLASH.dieSteps[dieIndex + 1] ?? null : null;
-    const slots = actor.system.slots?.[attribute] ?? { used: 0, max: 0 };
-    const canAttribute = !!nextDie;
-    const canLevel = skill.system.level < 6;
-    const canSkill = slots.used < slots.max;
+    const release = acquire(this.#opening, message.id);
+    if (!release) return null;
 
-    const options = [
-      {
-        key: "attribute",
-        enabled: canAttribute,
-        selected: canAttribute,
-        label: game.i18n.localize("CLASH.Training.Attribute"),
-        detail: canAttribute
-          ? game.i18n.format("CLASH.Training.AttributeDetail", {
-              attribute: attributeLabel,
-              from: die,
-              to: nextDie,
-              slotsFrom: slots.max,
-              slotsTo: CLASH.slotsForDie[nextDie] ?? slots.max
-            })
-          : game.i18n.format("CLASH.Training.AttributeMax", { attribute: attributeLabel })
-      },
-      {
-        key: "level",
-        enabled: canLevel,
-        selected: !canAttribute && canLevel,
-        label: game.i18n.localize("CLASH.Training.Level"),
-        detail: canLevel
-          ? game.i18n.format("CLASH.Training.LevelDetail", {
-              skill: skill.name,
-              from: skill.system.level,
-              to: skill.system.level + 1
-            })
-          : game.i18n.localize("CLASH.Training.LevelMax")
-      },
-      {
-        key: "skill",
-        enabled: canSkill,
-        selected: !canAttribute && !canLevel && canSkill,
-        label: game.i18n.localize("CLASH.Training.NewSkill"),
-        detail: canSkill
-          ? game.i18n.format("CLASH.Training.NewSkillDetail", {
-              attribute: attributeLabel,
-              used: slots.used,
-              max: slots.max
-            })
-          : game.i18n.format("CLASH.Training.NoSlots", { attribute: attributeLabel })
-      }
-    ];
+    try {
+      const attribute = skill.system.attribute;
+      const attributeLabel = game.i18n.localize(CLASH.attributes[attribute]);
+      const die = actor.attributeDie(attribute);
+      const dieIndex = CLASH.dieSteps.indexOf(die);
+      const nextDie = dieIndex >= 0 ? CLASH.dieSteps[dieIndex + 1] ?? null : null;
+      const slots = actor.system.slots?.[attribute] ?? { used: 0, max: 0 };
+      const canAttribute = !!nextDie;
+      const canLevel = skill.system.level < 6;
+      const canSkill = slots.used < slots.max;
 
-    if (!options.some(option => option.enabled)) {
-      ui.notifications.warn(game.i18n.localize("CLASH.Training.NoOptions"));
-      return null;
-    }
-
-    const content = await foundry.applications.handlebars.renderTemplate(DIALOG, {
-      actorName: actor.name,
-      skillName: skill.name,
-      attributeLabel,
-      pool: `${skill.system.level}${die}`,
-      hint: game.i18n.localize("CLASH.Training.Hint"),
-      chooseOne: game.i18n.localize("CLASH.Training.ChooseOne"),
-      options,
-      nameLabel: game.i18n.localize("CLASH.Skill.Name"),
-      typeLabel: game.i18n.localize("CLASH.Skill.Type"),
-      rangeLabel: game.i18n.localize("CLASH.Skill.Range"),
-      sourceLabel: game.i18n.localize("CLASH.Skill.Source"),
-      namePlaceholder: game.i18n.localize("CLASH.Training.NewSkillPlaceholder"),
-      typeOptions: selectOptions(CLASH.skillTypes, "other"),
-      rangeOptions: selectOptions(CLASH.skillRanges, "adjacent"),
-      sourceOptions: selectOptions(CLASH.skillSources, "mundane")
-    });
-
-    const result = await foundry.applications.api.DialogV2.wait({
-      window: { title: game.i18n.localize("CLASH.Training.Title"), icon: "fa-solid fa-graduation-cap" },
-      position: { width: 560 },
-      classes: ["clash", "clash-training-dialog"],
-      content,
-      rejectClose: false,
-      render: (event, dialog) => this.#syncDialog(dialog.element),
-      buttons: [
+      const options = [
         {
-          action: "train",
-          label: game.i18n.localize("CLASH.Training.Complete"),
-          icon: "fa-solid fa-graduation-cap",
-          default: true,
-          callback: (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object
+          key: "attribute",
+          enabled: canAttribute,
+          selected: canAttribute,
+          label: game.i18n.localize("CLASH.Training.Attribute"),
+          detail: canAttribute
+            ? game.i18n.format("CLASH.Training.AttributeDetail", {
+                attribute: attributeLabel,
+                from: die,
+                to: nextDie,
+                slotsFrom: slots.max,
+                slotsTo: CLASH.slotsForDie[nextDie] ?? slots.max
+              })
+            : game.i18n.format("CLASH.Training.AttributeMax", { attribute: attributeLabel })
         },
         {
-          action: "cancel",
-          label: game.i18n.localize("CLASH.Cancel"),
-          icon: "fa-solid fa-times",
-          callback: () => null
+          key: "level",
+          enabled: canLevel,
+          selected: !canAttribute && canLevel,
+          label: game.i18n.localize("CLASH.Training.Level"),
+          detail: canLevel
+            ? game.i18n.format("CLASH.Training.LevelDetail", {
+                skill: skill.name,
+                from: skill.system.level,
+                to: skill.system.level + 1
+              })
+            : game.i18n.localize("CLASH.Training.LevelMax")
+        },
+        {
+          key: "skill",
+          enabled: canSkill,
+          selected: !canAttribute && !canLevel && canSkill,
+          label: game.i18n.localize("CLASH.Training.NewSkill"),
+          detail: canSkill
+            ? game.i18n.format("CLASH.Training.NewSkillDetail", {
+                attribute: attributeLabel,
+                used: slots.used,
+                max: slots.max
+              })
+            : game.i18n.format("CLASH.Training.NoSlots", { attribute: attributeLabel })
         }
-      ]
-    });
-    if (!result || typeof result !== "object") return null;
-    return this.apply(actor, skill, result);
+      ];
+
+      if (!options.some(option => option.enabled)) {
+        ui.notifications.warn(game.i18n.localize("CLASH.Training.NoOptions"));
+        return null;
+      }
+
+      const content = await foundry.applications.handlebars.renderTemplate(DIALOG, {
+        actorName: actor.name,
+        skillName: skill.name,
+        attributeLabel,
+        pool: `${skill.system.level}${die}`,
+        hint: game.i18n.localize("CLASH.Training.Hint"),
+        chooseOne: game.i18n.localize("CLASH.Training.ChooseOne"),
+        options,
+        nameLabel: game.i18n.localize("CLASH.Skill.Name"),
+        typeLabel: game.i18n.localize("CLASH.Skill.Type"),
+        rangeLabel: game.i18n.localize("CLASH.Skill.Range"),
+        sourceLabel: game.i18n.localize("CLASH.Skill.Source"),
+        namePlaceholder: game.i18n.localize("CLASH.Training.NewSkillPlaceholder"),
+        typeOptions: selectOptions(CLASH.skillTypes, "other"),
+        rangeOptions: selectOptions(CLASH.skillRanges, "adjacent"),
+        sourceOptions: selectOptions(CLASH.skillSources, "mundane")
+      });
+
+      const result = await foundry.applications.api.DialogV2.wait({
+        window: { title: game.i18n.localize("CLASH.Training.Title"), icon: "fa-solid fa-graduation-cap" },
+        position: { width: 560 },
+        classes: ["clash", "clash-training-dialog"],
+        content,
+        rejectClose: false,
+        render: (event, dialog) => this.#syncDialog(dialog.element),
+        buttons: [
+          {
+            action: "train",
+            label: game.i18n.localize("CLASH.Training.Complete"),
+            icon: "fa-solid fa-graduation-cap",
+            default: true,
+            callback: (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object
+          },
+          {
+            action: "cancel",
+            label: game.i18n.localize("CLASH.Cancel"),
+            icon: "fa-solid fa-times",
+            callback: () => null
+          }
+        ]
+      });
+      if (!result || typeof result !== "object") return null;
+      const summary = await this.apply(actor, skill, result);
+      if (!summary) return null;
+
+      if (message.canUserModify(game.user, "update")) {
+        await this.markCompleted(message, actor.uuid);
+      } else {
+        game.socket.emit(`system.${SYS}`, {
+          type: "trainingComplete",
+          messageId: message.id,
+          actorUuid: actor.uuid,
+          userId: game.user.id
+        });
+      }
+      return summary;
+    } finally {
+      release();
+    }
+  }
+
+  /**
+   * Mark a whispered training offer card completed so its button stays disabled.
+   * Runs directly when this user can update the message (GM), or via the GM
+   * socket relay when a player completes training on a GM-authored card.
+   * @param {ChatMessage} message
+   * @param {string|null} [actorUuid]
+   * @returns {Promise<void>}
+   */
+  static async markCompleted(message, actorUuid = null) {
+    const flags = message?.flags?.[SYS];
+    if (!flags || flags.card !== "training" || flags.completed) return;
+    if (actorUuid && flags.actorUuid !== actorUuid) return;
+    if (!message.canUserModify(game.user, "update")) return;
+    await message.update({ [`flags.${SYS}.completed`]: true });
   }
 
   /** Show the new-skill fields only when that option is selected. */
@@ -212,6 +251,10 @@ export class Training {
    * @returns {Promise<string|null>}  A summary of the applied advancement.
    */
   static async apply(actor, skill, { option, name = "", type = "other", range = "adjacent", source = "mundane" } = {}) {
+    if (!skill?.system?.trainable) {
+      ui.notifications.warn(game.i18n.localize("CLASH.Training.NothingToTrain"));
+      return null;
+    }
     const attribute = skill.system.attribute;
     const attributeLabel = game.i18n.localize(CLASH.attributes[attribute]);
     let summary = null;
@@ -265,8 +308,15 @@ export class Training {
       speaker: ChatMessage.getSpeaker({ actor }),
       content: `<div class="clash-card clash-training-result">
         <h3><i class="fa-solid fa-graduation-cap"></i> ${game.i18n.localize("CLASH.Training.Title")}</h3>
-        <p>${summary}</p>
-      </div>`
+        <p>${escapeHTML(summary)}</p>
+      </div>`,
+      flags: {
+        [SYS]: {
+          card: "training-result",
+          actorUuid: actor.uuid,
+          skillId: skill.id
+        }
+      }
     });
     return summary;
   }

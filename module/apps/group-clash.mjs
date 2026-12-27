@@ -3,6 +3,7 @@
  */
 import { SYS } from "../constants.mjs";
 import { CLASH, severityForDamage, dieSize } from "../config.mjs";
+import { serialize } from "../utils.mjs";
 import { promptDefenseOpposition } from "./defense-prompt.mjs";
 import { OppositionDialog } from "./opposition-dialog.mjs";
 import { evaluatePool, findResult, validPoolFormula } from "./roll-utils.mjs";
@@ -13,6 +14,9 @@ const TEMPLATES = {
 };
 
 export class GroupClash {
+
+  /** Serialise supporter joins per card so simultaneous clicks cannot overwrite each other. */
+  static #queue = new Map();
 
   /* -------------------------------------------- */
   /*  Group CLASH                                 */
@@ -39,7 +43,7 @@ export class GroupClash {
       skillName: pkg.skill?.name ?? game.i18n.format("CLASH.Roll.UntrainedLabel", {
         attribute: game.i18n.localize(CLASH.attributes[pkg.attribute])
       }),
-      isAttack: pkg.skill?.system.type === "attack",
+      isAttack: !pkg.skill || pkg.skill.system.type === "attack",
       formula: pkg.formula,
       burns: pkg.burns,
       hasBurns: pkg.burnCost > 0 || pkg.burns.gambit,
@@ -110,11 +114,16 @@ export class GroupClash {
 
   /**
    * Record a supporter on a group card and re-render it. Runs on a client
-   * allowed to update the message (author or GM).
+   * allowed to update the message (author or GM), serialised per card.
    * @param {ChatMessage} message
    * @param {string} actorUuid
    */
   static async applyGroupJoin(message, actorUuid) {
+    return serialize(this.#queue, message.id, () => this.#applyGroupJoin(message, actorUuid));
+  }
+
+  /** Apply one supporter join. Runs serialised via {@link applyGroupJoin}. */
+  static async #applyGroupJoin(message, actorUuid) {
     const flags = foundry.utils.deepClone(message.flags[SYS]);
     if (!flags || flags.card !== "group" || flags.resolved) return;
     if (flags.supporters.some(s => s.uuid === actorUuid) || actorUuid === flags.leadUuid) return;
@@ -152,10 +161,12 @@ export class GroupClash {
     let target = flags.targetUuid ? await fromUuid(flags.targetUuid) : null;
     let targetName = flags.targetName ?? target?.name ?? null;
     let opposition;
+    let defenseSkillId = null;
     if (target) {
       const defended = await promptDefenseOpposition(target, targetName, flags.skillName);
       if (!defended) return;
       opposition = defended.opposition;
+      defenseSkillId = defended.pkg.skill?.id ?? null;
     } else if (flags.oppositionKind === "gm") {
       const choice = await OppositionDialog.promptChoice({ allowUnopposed: false });
       if (!choice) return;
@@ -167,6 +178,7 @@ export class GroupClash {
         const defended = await promptDefenseOpposition(target, targetName, flags.skillName);
         if (!defended) return;
         opposition = defended.opposition;
+        defenseSkillId = defended.pkg.skill?.id ?? null;
       }
     } else {
       opposition = await OppositionDialog.promptTaskPool();
@@ -191,10 +203,12 @@ export class GroupClash {
     let guard = 0;
     do {
       leadRoll = await evaluatePool(flags.formula, lead);
-      oppositionRoll = await evaluatePool(opposition.formula, target, target ? null : game.users.activeGM);
+      oppositionRoll = await evaluatePool(opposition.formula, target, target ? null : (game.users.activeGM ?? game.user));
+      if (!leadRoll || !oppositionRoll) return;
       supportResults = [];
       for (const s of supporters) {
         const roll = await evaluatePool(`1${s.die}`, s.actor);
+        if (!roll) return;
         rolls.push(roll);
         supportResults.push({ uuid: s.uuid, name: s.name, img: s.img, die: s.die, total: roll.total, success: roll.total >= cutoff });
       }
@@ -207,8 +221,10 @@ export class GroupClash {
     const groupWins = groupTotal > oppositionTotal;
     const failedSupports = supportResults.filter(s => !s.success).length;
     const complication = flags.supporters.length > 0 && failedSupports > flags.supporters.length / 2;
-    const damage = groupWins && flags.isAttack && target ? groupTotal - oppositionTotal : 0;
+    const damage = groupWins && target ? groupTotal - oppositionTotal : 0;
     const severity = severityForDamage(damage);
+    const successActorUuid = groupWins ? flags.leadUuid : (target?.uuid ?? null);
+    const successSkillId = groupWins ? flags.skillId : defenseSkillId;
 
     const context = {
       leadName: flags.leadName,
@@ -233,7 +249,8 @@ export class GroupClash {
       damage,
       severity,
       severityLabel: severity ? game.i18n.localize(CLASH.injuries[severity].label) : null,
-      winnerName: groupWins ? flags.leadName : opposition.name
+      winnerName: groupWins ? flags.leadName : opposition.name,
+      canMarkSuccess: !!successSkillId
     };
     const content = await foundry.applications.handlebars.renderTemplate(TEMPLATES.groupResultCard, context);
 
@@ -251,8 +268,8 @@ export class GroupClash {
           damage,
           severity,
           skillName: flags.skillName,
-          successActorUuid: groupWins ? flags.leadUuid : null,
-          successSkillId: groupWins ? flags.skillId : null
+          successActorUuid,
+          successSkillId
         }
       }
     });

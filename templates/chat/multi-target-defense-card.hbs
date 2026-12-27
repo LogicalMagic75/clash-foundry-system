@@ -43,6 +43,15 @@
   {{#if resolved}}
   <p class="clash-outcome">{{clashLoc "CLASH.MultiTarget.CardResolved"}}</p>
   {{else}}
-  <p class="clash-hint">{{#if allReady}}{{clashLoc "CLASH.MultiTarget.RollingNow"}}{{else}}{{clashLoc "CLASH.MultiTarget.CardHint"}}{{/if}}</p>
+    {{#if allReady}}
+    <p class="clash-hint">{{clashLoc "CLASH.MultiTarget.RollingNow"}}</p>
+    {{else}}
+    <p class="clash-hint">{{clashLoc "CLASH.MultiTarget.CardHint"}}</p>
+      {{#if readyCount}}
+      <button type="button" class="clash-multi-button" data-gm-only data-clash-action="resolve-multi-defense">
+        <i class="fa-solid fa-dice"></i> {{clashLoc "CLASH.MultiTarget.Resolve"}}
+      </button>
+      {{/if}}
+    {{/if}}
   {{/if}}
 </div>

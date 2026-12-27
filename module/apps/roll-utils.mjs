@@ -29,7 +29,7 @@ export function validPoolFormula(formula) {
 export async function evaluatePool(formula, actor = null, user = null) {
   if (!validPoolFormula(formula)) return null;
   try {
-    return await attributeRoll(new Roll(formula), actor, user).evaluate();
+    return await attributeRoll(new foundry.dice.Roll(formula), actor, user).evaluate();
   } catch (err) {
     console.error("CLASH | Failed to evaluate pool", formula, err);
     ui.notifications?.error(game.i18n.localize("CLASH.Warn.InvalidPool"));

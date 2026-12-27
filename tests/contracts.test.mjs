@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { i18nKeys, readText, walk } from "./helpers.mjs";
+import { shouldSpotlightCard } from "../module/high-stakes.mjs";
 
 /**
  * Static contract checks for things the Foundry runtime normally enforces:
@@ -66,4 +67,20 @@ test("every dynamically assembled localization key family is defined", () => {
   }
 
   assert.deepEqual(missing, []);
+});
+
+test("High-Stakes Spotlight only forces public on combat and roll card types", () => {
+  for (const card of [
+    "roll", "attack", "result", "group", "group-result", "treatment",
+    "multi-defense", "multi-defense-result", "called-clash", "called-clash-result"
+  ]) {
+    assert.equal(shouldSpotlightCard(card), true, `${card} should be spotlighted`);
+  }
+  for (const card of [
+    "secret", "training", "training-result", "skill-request", "initiative",
+    "death", "restoration", "rest", "shine", "item", "breakthrough",
+    null, undefined, ""
+  ]) {
+    assert.equal(shouldSpotlightCard(card), false, `${String(card)} must not be forced public`);
+  }
 });
